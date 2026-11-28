@@ -62,7 +62,7 @@ From the maintainer's house standard, Code-OS `rules/writing-and-gates.md` (not 
 | `04_tools/` | No third-party dependencies, deliberately: checks must run identically on a laptop and in CI, with nothing to install or go stale |
 | GitHub Actions | SHA-pinned, not tagged, so a moved tag cannot change what runs. Git Crafter's `ci-standard.yml` conformance step checks its own pin |
 | `.github/workflows/actions.lock` | Each action `pages.yml` runs, and those they call, at its commit. `gh actions-lock --verify` checks it; a pin change updates it in the same pull request |
-| Dependabot | Proposes updates weekly, each at least 14 days old, all merged by hand |
+| Dependabot | Proposes updates weekly, after the cooldown in `.github/dependabot.yml`, all merged by hand |
 
 ## Secrets
 

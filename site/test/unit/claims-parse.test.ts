@@ -33,8 +33,8 @@ describe("claims register parser", () => {
   });
 
   it("types a row with its series, section and site", () => {
-    const s01 = { id: "S-01", series: "S", section: "Site table claims", site: "Greenhorn / Wet Mtns", claim: "Elevation about 12,300 ft" };
-    expect(getClaim("S-01")).toEqual({ ...s01, status: "unverified", source: "", notes: "" });
+    const s11 = { id: "S-11", series: "S", section: "Site table claims", site: "Almagre (Baldy)", claim: "Same granite batholith as Pikes" };
+    expect(getClaim("S-11")).toEqual({ ...s11, status: "unverified", source: "", notes: "" });
     expect(getClaim("P-01")).not.toHaveProperty("site");
   });
 

@@ -20,7 +20,7 @@ Silicon Valley won because fabs could stamp out chips continuously and cheaply. 
 
 | Shift | The case |
 | --- | --- |
-| Infrastructure | Satellites went from Cold War prestige to load-bearing infrastructure. GPS is really a **clock** system underpinning finance, telecom, and the power grid. Its loss costs ~$1B/day per country. Weather, Earth observation, and connectivity have no good ground substitute over ocean, ice, battlefield, or atmosphere |
+| Infrastructure | Satellites went from Cold War prestige to load-bearing infrastructure. GPS is really a **clock** system underpinning finance, telecom, and the power grid. Losing it would cost the US ~$1B/day, per NIST (E-01, read 2026-11-28). Weather, Earth observation, and connectivity have no good ground substitute over ocean, ice, battlefield, or atmosphere |
 | Demand | The emerging demand curve is even steeper: mass-produced satellites (Starlink-class) and direct-to-cell. **Orbital data centers / "cloudstations"** could join them. Cloudstation nodes only pencil out if getting mass to orbit is a factory line, not a national event |
 | Reuse | Reusable rockets (Falcon-class) already cut $/kg tenfold, but a landed booster is still a whole vehicle rebuilt per flight. The next order-of-magnitude gain comes from moving the energy source *off* the vehicle. Rockets aren't archaic because of the fire; they're archaic because they're **off-grid**. The future of launch is plugging it in |
 

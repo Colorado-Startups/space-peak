@@ -4,7 +4,7 @@
   "by": "04_tools/space_peak_map.py",
   "date": "2026-11-28",
   "register": "02_substance/claims_register.md",
-  "register_git_blob": "49b3e425bf2afe7469e7607bf43ae73073d2770b",
+  "register_git_blob": "7b6f2a19221ee80a2a283f88b498591b9e838c65",
   "license": "CC0-1.0"
  },
  "features": [
@@ -723,8 +723,8 @@
     "claims": [
      {
       "id": "S-01",
-      "claim": "Elevation about 12,300 ft",
-      "status": "unverified"
+      "claim": "Elevation 12,353 ft",
+      "status": "corrected"
      },
      {
       "id": "S-02",
@@ -798,8 +798,8 @@
     "claims": [
      {
       "id": "S-07",
-      "claim": "Elevation about 13,600 ft",
-      "status": "unverified"
+      "claim": "Elevation about 13,600 ft at West Spanish Peak",
+      "status": "verified"
      },
      {
       "id": "S-08",
@@ -833,8 +833,8 @@
     "claims": [
      {
       "id": "S-10",
-      "claim": "Elevation 12,367 ft",
-      "status": "unverified"
+      "claim": "Elevation 12,372 ft",
+      "status": "corrected"
      },
      {
       "id": "S-11",
@@ -874,7 +874,7 @@
      {
       "id": "S-14",
       "claim": "Elevation 14,115 ft",
-      "status": "unverified"
+      "status": "verified"
      },
      {
       "id": "S-15",
@@ -908,8 +908,8 @@
     "claims": [
      {
       "id": "S-19",
-      "claim": "Elevation 14,345 ft",
-      "status": "unverified"
+      "claim": "Elevation 14,349 ft",
+      "status": "corrected"
      },
      {
       "id": "S-20",
@@ -938,8 +938,8 @@
     "claims": [
      {
       "id": "S-17",
-      "claim": "Elevation about 14,000 ft",
-      "status": "unverified"
+      "claim": "Elevation 14,297 ft at Crestone Peak",
+      "status": "corrected"
      },
      {
       "id": "S-18",

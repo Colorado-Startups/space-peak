@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T16:47:56.013Z",
-  "commit": "66f024dc539b304b0745ebb44fee46607b73d5c1",
+  "generated_at": "2026-11-28T20:37:28.713Z",
+  "commit": "4735b6e7248a3a26989062c1abc71da7e9da3623",
   "mode": "local",
   "collectors": [
     "deploy",
@@ -3757,7 +3757,7 @@
       "value": 0,
       "detail": [],
       "source": "sentences of 8 or more words, markdown and case ignored, in /Library/Application Support/ClaudeCode/CLAUDE.md, ~/.claude/CLAUDE.md, ~/.claude/rules/*.md, the repo CLAUDE.md and the memory index",
-      "read_at": "2026-11-28T16:47:45.117Z",
+      "read_at": "2026-11-28T20:37:28.276Z",
       "unit": "sentences"
     },
     "simplicity.broken_refs": {
@@ -3820,7 +3820,7 @@
         }
       ],
       "source": "paths in code spans and markdown links of ~/.claude/rules/*.md, the repo CLAUDE.md and the memory, resolved from home, the naming file's folder, the repo and the Git Crafter checkout; a path in a never or do-not line, or named as another's (another-repo's `x`), is left out; so is the managed CLAUDE.md, which may name other accounts' paths and which an administrator owns; living docs are docs.dead_paths on the Docs tab",
-      "read_at": "2026-11-28T16:47:45.117Z",
+      "read_at": "2026-11-28T20:37:28.276Z",
       "unit": "references"
     },
     "simplicity.copy_drift": {
@@ -3829,58 +3829,28 @@
       "unit": "copies"
     },
     "simplicity.undated_figures": {
-      "value": 12,
+      "value": 0,
       "detail": [
         {
           "label": "no read date",
-          "value": 12,
+          "value": 0,
           "unit": "figures"
         },
         {
           "label": "read over 30 days ago",
           "value": 0,
           "unit": "figures"
-        },
-        {
-          "label": "02_substance/brief/2-site-tour.md",
-          "value": 7,
-          "unit": "figures"
-        },
-        {
-          "label": ".claude/skills/space-peak-fact-guardrails/SKILL.md",
-          "value": 1,
-          "unit": "figures"
-        },
-        {
-          "label": "02_substance/Space-Peak-Concept-Brief.md",
-          "value": 1,
-          "unit": "figures"
-        },
-        {
-          "label": "02_substance/brief/1-why-a-mountain.md",
-          "value": 1,
-          "unit": "figures"
-        },
-        {
-          "label": "02_substance/brief/3-the-name.md",
-          "value": 1,
-          "unit": "figures"
-        },
-        {
-          "label": "SECURITY.md",
-          "value": 1,
-          "unit": "figures"
         }
       ],
       "source": "the Docs tab's doc set (params.doc_set on quality/targets/docs.json, less its doc_set_left_out, skipping its skip_dirs) less params.not_living; a figure is a percent, money, a comma-grouped number or a number with a unit, outside code; its sentence or table row needs a YYYY-MM-DD within 30 days; 38 docs",
-      "read_at": "2026-11-28T16:47:45.117Z",
+      "read_at": "2026-11-28T20:37:28.276Z",
       "unit": "figures"
     },
     "simplicity.memory_stale_refs": {
       "value": 0,
       "detail": [],
       "source": "memory notes (not the index): paths as in simplicity.broken_refs, and --flags of commands the repo ships, in code spans, that git grep finds in neither the repo nor the Git Crafter checkout",
-      "read_at": "2026-11-28T16:47:45.117Z",
+      "read_at": "2026-11-28T20:37:28.276Z",
       "unit": "notes"
     },
     "tokens.latest_pr_rework_tokens": {

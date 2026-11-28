@@ -4,7 +4,7 @@
   "by": "04_tools/space_peak_map.py",
   "date": "2026-11-28",
   "register": "02_substance/claims_register.md",
-  "register_git_blob": "e9a3367657067b8d7b210f7a2a91f0dddf17546d",
+  "register_git_blob": "7b6f2a19221ee80a2a283f88b498591b9e838c65",
   "license": "CC0-1.0"
  },
  "features": [
@@ -798,7 +798,7 @@
     "claims": [
      {
       "id": "S-07",
-      "claim": "Elevation about 13,600 ft",
+      "claim": "Elevation about 13,600 ft at West Spanish Peak",
       "status": "verified"
      },
      {
@@ -938,7 +938,7 @@
     "claims": [
      {
       "id": "S-17",
-      "claim": "Elevation 14,297 ft at Crestone Peak, the site's pin",
+      "claim": "Elevation 14,297 ft at Crestone Peak",
       "status": "corrected"
      },
      {

@@ -21,6 +21,6 @@ https://spacepeak.coloradostartups.workers.dev/*
 /*.md
   Content-Type: text/markdown; charset=utf-8
 
-# RFC 9727 API catalog
+# RFC 9727 API catalog, with the profile parameter RFC 9727 asks for
 /.well-known/api-catalog
-  Content-Type: application/linkset+json
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"

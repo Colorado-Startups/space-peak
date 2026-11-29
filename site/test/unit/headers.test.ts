@@ -46,7 +46,7 @@ describe("_headers", () => {
   it("types GeoJSON, Markdown and the API catalog", () => {
     expect(rules.get("/*.geojson")).toEqual({ "Content-Type": "application/geo+json" });
     expect(rules.get("/*.md")).toEqual({ "Content-Type": "text/markdown; charset=utf-8" });
-    expect(rules.get("/.well-known/api-catalog")).toEqual({ "Content-Type": "application/linkset+json" });
+    expect(rules.get("/.well-known/api-catalog")).toEqual({ "Content-Type": 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"' });
   });
 
   it("stays inside the Workers limits: 100 rules, 2,000 characters a line, one splat a rule", () => {

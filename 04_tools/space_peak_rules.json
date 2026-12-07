@@ -37,12 +37,14 @@
       "hedge-word",
       "unattributed-figure",
       "unregistered-claim",
-      "unlabeled-claim"
+      "unlabeled-claim",
+      "stale-read"
     ],
     "_notes": {
       "spaced-en-dash": "Blocks, moved from warning on 2026-10-08. Code-OS rules/writing-and-gates.md says a spaced en dash reads as an em dash, 'so that is out too', and that file wins. The test is a literal character match (space, U+2013, space), so it is deterministic, fast, and auto-fixable, the same as em-dash. An unspaced en dash in a range such as 3-4 does not match. Claude-OS voice_lint.py made the same correction in commit f3ece8b.",
       "unattributed-figure": "Warns, not blocks. The upstream Photon Mountain script graded this FAIL, but its own docstring calls it a heuristic that 'flags candidates for human review'. Demoted here to match the house rule.",
-      "unregistered-claim": "Warns. Regex detection of place-shaped proper nouns is a heuristic by construction."
+      "unregistered-claim": "Warns. Regex detection of place-shaped proper nouns is a heuristic by construction.",
+      "stale-read": "Warns. A confirmed register row whose newest source read is older than limits.max_read_age_days. The age is a guideline, so it never blocks (issue 243's follow-up)."
     }
   },
 
@@ -179,6 +181,8 @@
   },
 
   "limits": {
-    "max_sentence_words": 30
+    "max_sentence_words": 30,
+    "max_read_age_days": 365,
+    "_max_read_age_days": "A guideline: read a confirmed claim's source again within a year. The same age as an org source, site/src/lib/orgs/check.ts MAX_AGE_DAYS."
   }
 }

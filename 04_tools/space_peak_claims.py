@@ -33,6 +33,11 @@ Checks and their severity, which comes from the data file:
                               wants the label in that same sentence, so one
                               in a neighbouring sentence is still a finding.
 
+  stale-read            WARN  A `verified` or `corrected` register row whose
+                              newest "read YYYY-MM-DD" is older than
+                              limits.max_read_age_days, a guideline. Reported
+                              when the register itself is among the files.
+
 POLICY SURFACE: classify_claim(). It implements "register-anchored plus a
 catch-all for any unregistered place." Alternatives considered were strict
 (flag any place name, elevation, or land-status word, which fires
@@ -49,6 +54,7 @@ Exit codes: 0 clean, 1 a blocking finding, 2 usage, 3 could not check.
 """
 
 import argparse
+import datetime
 import json
 import os
 import re
@@ -98,6 +104,8 @@ STATUS_RE = re.compile(r"`(" + "|".join(STATUSES) + r")`")
 CLAIM_COLUMNS = ("id", "claim", "status", "source", "notes")
 ID_RE = re.compile(r"^([A-Z])-\d+$")
 HEADING_RE = re.compile(r"^##\s+(.+?)\s*$")
+READ_RE = re.compile(r"\bread (\d{4}-\d{2}-\d{2})\b")
+CONFIRMED = ("verified", "corrected")
 
 
 def split_cells(raw):
@@ -298,6 +306,24 @@ def report(path, findings):
     print(f"{path}: {fails} FAIL, {len(findings) - fails} WARN")
 
 
+def stale_reads(text, rules, today):
+    """A stale-read finding for each confirmed row whose newest source read is past the guideline age."""
+    limit = rules["limits"]["max_read_age_days"]
+    severity = R.severity_of(rules, "stale-read")
+    findings = []
+    for row in register_rows(text):
+        dates = READ_RE.findall(row["source"])
+        if row["status"] not in CONFIRMED or not dates:
+            continue
+        newest = max(dates)
+        age = (today - datetime.date.fromisoformat(newest)).days
+        if age > limit:
+            findings.append((0, severity, "stale-read",
+                             f"{row['id']} was last read {newest}, {age} days ago "
+                             f"(guideline {limit}); read its source again"))
+    return findings
+
+
 SELF_TEST_CASES = [
     ("Mount Evans rises to 14,264 ft and fires clean to the east.",
      "unregistered-claim", "WARN"),
@@ -338,9 +364,25 @@ def self_test():
     rules = R.load_rules()
     ok = all([self_test_case(rules, *case) for case in SELF_TEST_CASES])
 
+    stale_text = "\n".join([
+        "| ID | Claim | Status | Source | Notes |",
+        "|---|---|---|---|---|",
+        "| S-01 | Old | `verified` | A page, read 2024-01-02; another, read 2024-06-30 | |",
+        "| S-02 | Fresh | `corrected` | A page, read 2026-11-28 | |",
+        "| S-03 | Lead | `unverified` | A search, read 2020-01-01 | |",
+    ])
+    stale = stale_reads(stale_text, rules, datetime.date(2026, 12, 7))
+    if [f[2:4] for f in stale] != [("stale-read", "S-01 was last read 2024-06-30, 890 days ago "
+                                    "(guideline 365); read its source again")]:
+        print(f"self-test: FAIL stale-read: {stale}"); ok = False
+    else:
+        print("self-test: OK   [stale-read/WARN] the newest read of a confirmed row")
+
     # The heuristics must only WARN.
     if R.severity_of(rules, "unregistered-claim") != "WARN":
         print("self-test: unregistered-claim must warn (heuristic): FAIL"); ok = False
+    if R.severity_of(rules, "stale-read") != "WARN":
+        print("self-test: stale-read must warn (a guideline): FAIL"); ok = False
 
     print("self-test:", "PASS" if ok else "FAIL")
     return R.EXIT_OK if ok else R.EXIT_BLOCKED
@@ -352,6 +394,7 @@ def lint_files(paths, register, rules):
     any_fail = False
     for path in paths:
         if os.path.abspath(path) == os.path.abspath(register):
+            report(path, stale_reads(read_register(register), rules, datetime.date.today()))
             continue
         findings = lint_file(path, rules, registered, unverified)
         report(path, findings)

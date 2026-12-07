@@ -1,7 +1,7 @@
 {
-  "comment": "The brand release Space Peak uses, read by scripts/brand/pull.mjs. files: hashes from the release's own table (v5.0.0-alpha.6 notes). outputs: written by the pull. Change the tag and hashes together, then run node scripts/brand/pull.mjs.",
+  "comment": "The brand release Space Peak uses, read by scripts/brand/pull.mjs. files: hashes from the release's own table (v5.0.0-alpha.7 notes). outputs: written by the pull. Change the tag and hashes together, then run node scripts/brand/pull.mjs.",
   "repo": "Colorado-Startups/brand",
-  "tag": "v5.0.0-alpha.6",
+  "tag": "v5.0.0-alpha.7",
   "files": {
     "dist/tokens.css": "45728ac9a8fae4a8b7a4c06882b3bd2828ef36de0ecf8959a62959cced68ad49",
     "dist/crests/space-peak-512.png": "48b16fa7296e625c04ab99be1cefa465d30d183c8cb0a32435c39a95734cd236",

@@ -10,28 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=DM+Mono:wght@400;500&display=swap">
 <style>
+/* Brand inks, light only, as on spacepeak.co (issue 258): navy #001970 is the darkest colour. */
 :root{
-  color-scheme: light;
-  --ground:#E9ECF0; --surface:#FFFFFF; --surface-2:#F2F4F7; --edge:#D0D6DE;
-  --text:#0E1520; --dim:#4C5868; --faint:#77838F; --accent:#B4531A;
-  --c-region:#C2561B; --c-casing:#2A1A10; --c-site:#1D63A6;
-  --shadow:0 6px 24px rgba(14,21,32,.14);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme: dark;
-    --ground:#090D13; --surface:#111820; --surface-2:#18212B; --edge:#27323D;
-    --text:#ECF0F5; --dim:#9AA6B3; --faint:#67737F; --accent:#F08A4B;
-    --c-region:#F08A4B; --c-casing:#05070A; --c-site:#6CB4F0;
-    --shadow:0 6px 24px rgba(0,0,0,.45);
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme: dark;
-  --ground:#090D13; --surface:#111820; --surface-2:#18212B; --edge:#27323D;
-  --text:#ECF0F5; --dim:#9AA6B3; --faint:#67737F; --accent:#F08A4B;
-  --c-region:#F08A4B; --c-casing:#05070A; --c-site:#6CB4F0;
-  --shadow:0 6px 24px rgba(0,0,0,.45);
+  color-scheme: only light;
+  --ground:#F2F4F8; --surface:#FFFFFF; --surface-2:#E6E8F1; --edge:#D6DAE8;
+  --text:#001970; --dim:#384C8F; --faint:#384C8F; --accent:#6D47B8;
+  --c-region:#067272; --c-casing:#001970; --c-site:#001970;
+  --shadow:0 6px 24px rgba(0,25,112,.14);
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -148,13 +133,8 @@ table.facts td .src{display:block;font-family:'DM Mono',ui-monospace,monospace;f
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/maplibre-gl.js" integrity="sha384-5+cfbwT0iiub6VsQAdn6yz16nr6sDiQoHx6tm4O8OVYXHYOxcffFmCJBL0dgdvGp" crossorigin="anonymous"></script>
 <script>
 (() => {
-  const STYLES = { light: 'https://tiles.openfreemap.org/styles/positron', dark: 'https://tiles.openfreemap.org/styles/dark' };
+  const STYLE = 'https://tiles.openfreemap.org/styles/positron';
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const scheme = () => {
-    const t = document.documentElement.dataset.theme;
-    if (t === 'dark' || t === 'light') return t;
-    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  };
   const status = document.getElementById('status');
   const say = msg => { status.textContent = msg; status.hidden = !msg; };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -163,7 +143,7 @@ table.facts td .src{display:block;font-family:'DM Mono',ui-monospace,monospace;f
     const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a;
   };
 
-  let data = null, scheme0 = scheme(), terrainOn = false;
+  let data = null, terrainOn = false;
   const show = { region: true, site: true };
   const GROUPS = {
     region: ['region-fill', 'region-glow', 'region-casing', 'region-line'],
@@ -173,7 +153,7 @@ table.facts td .src{display:block;font-family:'DM Mono',ui-monospace,monospace;f
 
   const map = new maplibregl.Map({
     container: 'map',
-    style: STYLES[scheme0],
+    style: STYLE,
     center: [-105.05, 38.1],
     zoom: 7.2,
     maxPitch: 75,
@@ -200,13 +180,13 @@ table.facts td .src{display:block;font-family:'DM Mono',ui-monospace,monospace;f
     map.addSource('dem', dem);
     map.addSource('dem-terrain', dem);
     map.addLayer({ id: 'hillshade', type: 'hillshade', source: 'dem', paint: {
-      'hillshade-exaggeration': scheme0 === 'dark' ? 0.7 : 0.4,
-      'hillshade-shadow-color': scheme0 === 'dark' ? '#000000' : '#5b6672',
-      'hillshade-highlight-color': scheme0 === 'dark' ? '#4a6278' : '#ffffff',
-      'hillshade-accent-color': scheme0 === 'dark' ? '#000000' : '#5b6672' } }, before);
+      'hillshade-exaggeration': 0.4,
+      'hillshade-shadow-color': css('--dim'),
+      'hillshade-highlight-color': css('--surface'),
+      'hillshade-accent-color': css('--dim') } }, before);
     map.addSource('sp', { type: 'geojson', data, attribution: 'Space Peak data: CC0; points USGS GNIS; loop US Census TIGERweb via coloradostartups.org' });
 
-    // The region loop: glow, dark casing, line, light fill.
+    // The region loop: glow, navy casing, line, light fill.
     const region = css('--c-region');
     map.addLayer({ id: 'region-fill', type: 'fill', source: 'sp', filter: layerFilter('region'), paint: { 'fill-color': region, 'fill-opacity': 0.18 } }, before);
     map.addLayer({ id: 'region-glow', type: 'line', source: 'sp', filter: layerFilter('region'), layout: { 'line-join': 'round', 'line-cap': 'round' },
@@ -317,10 +297,6 @@ table.facts td .src{display:block;font-family:'DM Mono',ui-monospace,monospace;f
   });
   document.getElementById('btn-fit').addEventListener('click', fitAll);
   document.getElementById('btn-region').addEventListener('click', fitRegion);
-
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    const s = scheme(); if (s === scheme0) return; scheme0 = s; map.setStyle(STYLES[s], { diff: false });
-  });
 
   fetch('space_peak_map.geojson')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })

@@ -7,13 +7,15 @@ const abs = (path: string) => new URL(path, SITE).href;
 export const ORG_ID = `${SITE}/#org`;
 const WEBSITE_ID = `${SITE}/#website`;
 export const PLACE_ID = `${SITE}/#region`;
-const TAGLINE = "Colorado's hub for the future of space.";
+/** The meaning is a motto (brand decision 67), so it rides as the slogan. The description stays factual and names the thesis speculative. */
+const TAGLINE = "The peak of flight, the gateway to space.";
+export const DESCRIPTION = "The Colorado Startups region for Southern Colorado, and a speculative venture thesis for a mass driver in a Colorado peak.";
 
 /** On every page: the site, Space Peak and its region, so every @id reference resolves in the page. */
 export const site = (): Node[] => [
-  { "@type": "WebSite", "@id": WEBSITE_ID, name: "Space Peak", url: abs("/"), description: TAGLINE, inLanguage: "en", publisher: { "@id": ORG_ID }, license: LICENSE },
+  { "@type": "WebSite", "@id": WEBSITE_ID, name: "Space Peak", url: abs("/"), description: DESCRIPTION, inLanguage: "en", publisher: { "@id": ORG_ID }, license: LICENSE },
   {
-    "@type": "Organization", "@id": ORG_ID, name: "Space Peak", url: abs("/"), description: TAGLINE,
+    "@type": "Organization", "@id": ORG_ID, name: "Space Peak", url: abs("/"), description: DESCRIPTION, slogan: TAGLINE,
     logo: abs("/art/crest-384.webp"), image: abs("/art/space-peak.jpg"), areaServed: { "@id": PLACE_ID },
     sameAs: ["https://github.com/Colorado-Startups/space-peak"],
     sponsor: [
@@ -24,10 +26,10 @@ export const site = (): Node[] => [
   region(),
 ];
 
-/** The region: Colorado Springs and Fountain, in El Paso County, Colorado. */
+/** The region: Southern Colorado. containsPlace is the website loop's two corner cities until its town list changes. */
 const region = (): Node => ({
   "@type": "Place", "@id": PLACE_ID, name: "Space Peak region",
-  description: "The Colorado Startups region for Colorado Springs and Fountain, Colorado.",
+  description: "The Colorado Startups region for Southern Colorado.",
   address: { "@type": "PostalAddress", addressRegion: "CO", addressCountry: "US" },
   containsPlace: ["Colorado Springs", "Fountain"].map((name) => ({ "@type": "City", name })),
 });

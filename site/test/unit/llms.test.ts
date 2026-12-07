@@ -18,7 +18,7 @@ const mapData = buildMapData([]);
 describe("llms.txt", () => {
   it("follows llmstxt.org: H1, blockquote, then H2 lists of [name](url): notes, Optional last", async () => {
     const lines = txt.split("\n");
-    expect(lines.slice(0, 3)).toEqual(["# Space Peak", "", expect.stringMatching(/^> .*Colorado Startups region for Colorado Springs and Fountain.*speculative/)]);
+    expect(lines.slice(0, 3)).toEqual(["# Space Peak", "", expect.stringMatching(/^> .*Colorado Startups region for Southern Colorado.*speculative/)]);
     const h2 = lines.filter((l) => l.startsWith("## "));
     expect(h2).toEqual(["## Pages", "## Open data", "## Schemas", "## Tools", "## Optional"]);
     expect(lines.filter((l) => l.startsWith("#")).length).toBe(h2.length + 1);

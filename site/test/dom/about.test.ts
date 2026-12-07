@@ -83,7 +83,7 @@ describe.skipIf(!ready && !process.env.CI)("the built /about/ page", () => {
 
   it("has the heading, the support lockup and each listing step with its links", () => {
     expect(text(doc.querySelector("main h1"))).toBe("About");
-    expect(text(part("support")?.querySelector("[data-support]"))).toBe("Supported by Colorado Startups and Colorado Compute");
+    expect(text(part("support")?.querySelector("[data-support]"))).toBe("Built jointly by Colorado Startups and Colorado Compute.");
     const items = [...doc.querySelectorAll("[data-flow] > li")];
     expect(items.map((li) => hrefs(li))).toEqual(stepLinks.map((links) => links.map((l) => l.href)));
   });

@@ -5,9 +5,9 @@ import { SITE } from "./data/build";
 import type { MapData } from "./map/data";
 import { liveLinks, type NavLink } from "./nav";
 
-export const HOME = { href: "/", title: "Space Peak", description: "Colorado's hub for the future of space." };
+export const HOME = { href: "/", title: "Space Peak", description: "The peak of flight, the gateway to space." };
 export const SUMMARY =
-  "Space Peak is the Colorado Startups region for Colorado Springs and Fountain. " +
+  "Space Peak is the Colorado Startups region for Southern Colorado. " +
   "Everything on it about a mass driver in a Colorado peak is speculative: a venture thesis, not an engineering proposal.";
 
 /** /map/ is twinned at /map/index.md, the home page at /index.md. */

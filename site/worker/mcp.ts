@@ -67,7 +67,7 @@ function inside([x, y]: [number, number], ring: Ring): boolean {
 }
 
 const INSTRUCTIONS = [
-  "Space Peak (spacepeak.co) is a speculative venture thesis for a mass driver in a Colorado peak, and an open map of the Colorado Springs space region.",
+  "Space Peak (spacepeak.co) is a speculative venture thesis for a mass driver in a Colorado peak, and an open map of its space region in Southern Colorado.",
   "This server is read-only and needs no key. It reads the site's open data under CC0: organisations, the claims register and metrics.",
   `Each list returns at most ${MAX} items. ${LABELS}`,
   "Most claims are unverified. Never present an unverified claim as fact.",
@@ -80,7 +80,7 @@ const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(100);
 function orgTools(server: McpServer, data: OpenData): void {
   server.registerTool("search_orgs", {
     title: "Search Space Peak organisations",
-    description: `Command bases, institutions and companies in the Colorado Springs region, filtered by words, kind and city. ${LABELS}`,
+    description: `Command bases, institutions and companies in and around Colorado Springs, in Southern Colorado, filtered by words, kind and city. ${LABELS}`,
     inputSchema: z.object({
       query: z.string().max(200).optional().describe("Words to look for in the name, summary and fact"),
       kind: z.enum(KINDS).optional(), city: z.enum(CITIES).optional(), limit,

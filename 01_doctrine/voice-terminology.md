@@ -28,4 +28,4 @@ This was decided by the cross-session orchestrator on Paul's delegation. Paul ca
 
 ## Lineage
 
-Space Peak is a region, supported by Colorado Startups and Colorado Compute (Paul, 2026-11-16). Photon Mountain and Fusion Canyon are its siblings. Space Peak ships under its own name, not the Photon Mountain brand. There was no reason to invent a voice from scratch when a working one exists next door. So this doctrine starts as Photon Mountain's, and will earn its differences, not assert them.
+Space Peak is the region for Southern Colorado (brand plan §7). It is built jointly by Colorado Startups and Colorado Compute (brand decision 76). Paul approved both on 2026-11-28. Photon Mountain and Fusion Canyon are its siblings. Space Peak ships under its own name, not the Photon Mountain brand. There was no reason to invent a voice from scratch when a working one exists next door. So this doctrine starts as Photon Mountain's, and will earn its differences, not assert them.

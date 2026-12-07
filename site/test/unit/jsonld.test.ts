@@ -30,6 +30,9 @@ describe("JSON-LD", () => {
     const nodes = graph(blocks[0][1]);
     const org = nodes.find((n) => n["@id"] === ORG_ID)!;
     expect((org.sponsor as Node[]).map((s) => s.name)).toEqual(["Colorado Startups", "Colorado Compute"]);
+    // The meaning is a motto, so it is the slogan; the description is factual and says speculative (issue 233).
+    expect(org.slogan).toBe("The peak of flight, the gateway to space.");
+    expect(org.description).toMatch(/Southern Colorado.*speculative/);
     expect(nodes.find((n) => n["@id"] === PLACE_ID)?.["@type"]).toBe("Place");
     expect(nodes.map((n) => n["@type"])).toEqual(["WebSite", "Organization", "Place"]);
   });

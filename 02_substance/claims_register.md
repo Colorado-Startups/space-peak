@@ -37,7 +37,7 @@ Paul set the site column on 2026-11-28 (issue #153). A page shows no status chip
 
 The site takes a confirmed figure's link from the first URL in its Source cell, or from the row it cites ("Per P-03"). G- and R- rows take their section's source. A confirmed row with none of these shows no link, as S-18 would.
 
-**A goal is not a claim.** The home page's "Colorado's hub for the future of space." states the project's aim, not a factual claim. It needs no row and no label. A goal with a number still names itself a goal, per the no-bare-figures warning in `01_doctrine/voice-machine-rules.md`.
+**A goal or a meaning is not a claim.** The home page's "The peak of flight, the gateway to space." is what the region means, not a factual claim. Paul set it on 2026-11-28 (brand decision 67). It needs no row and no label. A goal with a number still names itself a goal, per the no-bare-figures warning in `01_doctrine/voice-machine-rules.md`.
 
 `04_tools/space_peak_claims.py` warns (`unlabeled-claim`) when an `unverified` place claim has no cue in its sentence. Its cues, in `04_tools/space_peak_rules.json`, are wider than this rule, so a clean run is not proof.
 
@@ -96,7 +96,7 @@ Notes the table cannot hold:
 
 ## The Colorado Startups region loop
 
-These rows record the website's definition, not this repository's. On coloradostartups.org, "Space Peak" is also the Colorado Startups region for Colorado Springs and Fountain. That region is a loop of major roads. It is not a launch complex and says nothing about where a mass driver would go. The map draws it as its own layer.
+These rows record the website's definition, not this repository's. On coloradostartups.org, "Space Peak" is also the Colorado Startups region for Colorado Springs and Fountain. That region is a loop of major roads. It is not a launch complex and says nothing about where a mass driver would go. The map draws it as its own layer. spacepeak.co now labels its region Southern Colorado (brand plan §7). Its loop and towns wait for Paul's word.
 
 Every row cites one source: `Colorado-Startups/coloradostartups.org`, [data/geo/regions.geojson](https://github.com/Colorado-Startups/coloradostartups.org/blob/37232431f9bab6a2a3cb2e09701642f40b446187/data/geo/regions.geojson), feature `space-peak`, at commit `37232431f9bab6a2a3cb2e09701642f40b446187`. That repository's [data/geo/README.md](https://github.com/Colorado-Startups/coloradostartups.org/blob/37232431f9bab6a2a3cb2e09701642f40b446187/data/geo/README.md) says the loop is traced from US Census TIGERweb road lines and was measured on 2026-11-15.
 

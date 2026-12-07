@@ -3,7 +3,7 @@ name: U.S. Air Force Academy
 summary: The academy that develops officers to lead the Air Force and the Space Force.
 kind: institution
 subkind: college
-city: colorado-springs
+city: el-paso-county
 area: nearby
 fact:
   text: Cadets learn the fundamentals of satellites, rockets, and other space systems.
@@ -18,6 +18,19 @@ sources:
     url: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/5/query?where=GEOID%3D%270800870%27&outFields=NAME,INTPTLAT,INTPTLON&returnGeometry=false&f=json
     publisher: US Census Bureau
     read: 2026-11-27
+  - id: usafa-visitors
+    url: https://www.usafa.edu/visitors/
+    publisher: U.S. Air Force Academy
+    read: 2026-12-07
+    quote: Located just north of Colorado Springs
+  - id: census-geocoder
+    url: https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-104.86392&y=38.99419&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties,Incorporated%20Places,Census%20Designated%20Places&format=json
+    publisher: U.S. Census Bureau Geocoder
+    read: 2026-12-07
+  - id: city-limits
+    url: https://gis.coloradosprings.gov/arcgis/rest/services/GeneralUse/CityLimits/MapServer/0/query?geometry=-104.86392,38.99419&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json
+    publisher: City of Colorado Springs GIS
+    read: 2026-12-07
 location:
   lat: 38.99419
   lon: -104.86392

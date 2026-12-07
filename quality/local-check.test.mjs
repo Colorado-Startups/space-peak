@@ -55,6 +55,16 @@ test("shape: an unknown key, a bad commit, a CI mode, a read metric without a va
   assert.ok(kinds(run({ "a.b": { value: 1, source: "x", detail: [{ label: "x", value: { nested: 1 } }] } })).includes("shape: not a number, text, true, false or null"));
 });
 
+test("shape: not_applicable, verdicts and the engine's longer detail fields, at the pages.yml pin", () => {
+  assert.deepEqual(findings(run({ "a.b": { not_applicable: "Code scanning is off", source: "x", unit: "alerts" } })), []);
+  assert.ok(findings(run({ "a.b": { not_applicable: " ", source: "x" } })).includes("metrics.a.b.not_applicable: shape: empty reason"));
+  assert.deepEqual(findings(entry({ verdicts: { 146890140414: "hit", 146890140129: "miss" } })), []);
+  assert.ok(findings(entry({ verdicts: { job: "hit" } })).includes("metrics.a.b.verdicts: shape: not a job id and hit, miss or none"));
+  assert.deepEqual(findings(entry({ detail: [{ label: "pages", runs: `On every pull request: ${"x".repeat(290)}` }] })), []);
+  assert.ok(kinds(entry({ detail: [{ label: "pages", runs: "x".repeat(321) }] })).includes("text over 320 characters (transcript or prompt text)"));
+  assert.ok(kinds(withLabel("x".repeat(201))).includes("text over 200 characters (transcript or prompt text)"));
+});
+
 test("shape: the time and collectors, api_spend, each optional field, by_repo and detail rows", () => {
   assert.ok(findings({ ...run(), generated_at: "2026-11-28" }).includes("generated_at: shape: not an ISO UTC time"));
   assert.ok(findings({ ...run(), collectors: ["Deploy"] }).includes("collectors: shape: not a list of collector areas"));
@@ -79,7 +89,7 @@ test("transcript or prompt text fails", () => {
   assert.ok(kinds(withLabel("<system-reminder>be brief")).includes("transcript or prompt text"));
   assert.ok(kinds(withLabel('{"role":"user"')).includes("transcript or prompt text"));
   assert.ok(kinds(withLabel("Human: fix the build")).includes("transcript or prompt text"));
-  assert.ok(kinds(withLabel("a".repeat(121))).includes("text over 120 characters (transcript or prompt text)"));
+  assert.ok(kinds(entry({ detail: [{ label: "x", stage: "a".repeat(121) }] })).includes("text over 120 characters (transcript or prompt text)"));
 });
 
 test("a path under a home or temp folder fails", () => {

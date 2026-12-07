@@ -22,7 +22,9 @@ import { pathToFileURL } from "node:url";
 export const DEFAULT_FILE = "quality/data/local.json";
 
 const TOP_KEYS = new Set(["generated_at", "commit", "mode", "collectors", "metrics", "api_spend"]);
-const ENTRY_KEYS = new Set(["value", "detail", "source", "read_at", "unit", "could_not_check", "weak", "by_repo"]);
+// collectors/README.md: a read value, or could_not_check or not_applicable with a reason. verdicts is the
+// ci collector's cache verdict by job id, which ci-logs.mjs reads back from the last run file.
+const ENTRY_KEYS = new Set(["value", "detail", "source", "read_at", "unit", "could_not_check", "not_applicable", "verdicts", "weak", "by_repo"]);
 // render/README.md: label, value, unit and partial, plus each chart's detail fields. latest_rework is
 // read by render/repos.mjs at the same pin, though the README's repos row leaves it out.
 const DETAIL_KEYS = new Set([
@@ -41,7 +43,10 @@ const AREA = /^[a-z][a-z0-9_-]*$/;
 const REPO = /^[\w.-]+(\/[\w.-]+)?$/;
 
 // Longest text each field may hold; transcript or prompt text runs longer.
-const CAP = { source: 1200, could_not_check: 400, unit: 40, detail: 120, other: 200 };
+const CAP = { source: 1200, could_not_check: 400, not_applicable: 400, unit: 40, detail: 120, other: 200 };
+// Detail fields the engine writes longer: a workflow's runs, clipped at 320 by ci-workflows.mjs `clip`,
+// and a label that names its own source, such as a feature's price with its read date.
+const DETAIL_CAP = { runs: 320, label: 200 };
 
 const LOCAL_PATH = /(\/Users|\/home|\/root|\/private|\/var\/folders|\/tmp)\/[^\s,;)'"]*/g;
 const PROJECT_SLUG = /\*?-(Users|home)-[^\s/*,;)]*\*?/g;
@@ -105,6 +110,7 @@ const OPTIONAL_FIELDS = [
   ["source", "shape: not text", isString],
   ["unit", "shape: not text", isString],
   ["could_not_check", "shape: not text", isString],
+  ["not_applicable", "shape: not text", isString],
 ];
 
 // Every finding in a run: [{ path, kind }]. names: account names, lower case.
@@ -148,19 +154,21 @@ function entryFindings(id, entry, f) {
   for (const k of Object.keys(entry)) if (!ENTRY_KEYS.has(k)) f.add(`${at}.${k}`, "shape: unknown entry key");
   fieldFindings(at, entry, f);
   if (entry.by_repo !== undefined) byRepoFindings(at, entry.by_repo, f);
+  if (entry.verdicts !== undefined) verdictFindings(at, entry.verdicts, f);
   if (entry.detail !== undefined) detailFindings(at, entry.detail, f);
 }
 
 // An entry's own fields: a reason, or a value and a source; then each optional field and each text.
 function fieldFindings(at, entry, { add, text }) {
-  if (entry.could_not_check !== undefined) {
-    if (!hasText(entry.could_not_check)) add(`${at}.could_not_check`, "shape: empty reason");
+  const reason = ["could_not_check", "not_applicable"].find((k) => entry[k] !== undefined);
+  if (reason) {
+    if (!hasText(entry[reason])) add(`${at}.${reason}`, "shape: empty reason");
   } else {
     if (!Number.isFinite(entry.value)) add(`${at}.value`, "shape: a read metric needs a finite value");
     if (!hasText(entry.source)) add(`${at}.source`, "shape: a read metric needs a source");
   }
   for (const [k, kind, ok] of OPTIONAL_FIELDS) if (entry[k] !== undefined && !ok(entry[k])) add(`${at}.${k}`, kind);
-  for (const k of ["source", "could_not_check", "unit"]) text(`${at}.${k}`, entry[k], CAP[k]);
+  for (const k of ["source", "could_not_check", "not_applicable", "unit"]) text(`${at}.${k}`, entry[k], CAP[k]);
 }
 
 // An entry's by_repo object: each key a repo name, each value a finite number or null.
@@ -173,6 +181,12 @@ function byRepoFindings(at, byRepo, { add, text }) {
   }
 }
 
+// An entry's verdicts: each key a job id, each value hit, miss or none.
+function verdictFindings(at, verdicts, { add }) {
+  if (!isObj(verdicts)) return add(`${at}.verdicts`, "shape: not an object");
+  for (const [job, v] of Object.entries(verdicts)) if (!/^\d+$/.test(job) || !["hit", "miss", "none"].includes(v)) add(`${at}.verdicts`, "shape: not a job id and hit, miss or none");
+}
+
 // An entry's detail: a list of flat rows, each with a label and only the fields a chart reads.
 function detailFindings(at, detail, { add, text }) {
   if (!Array.isArray(detail)) return add(`${at}.detail`, "shape: not a list");
@@ -183,7 +197,7 @@ function detailFindings(at, detail, { add, text }) {
     for (const [k, v] of Object.entries(row)) {
       if (!DETAIL_KEYS.has(k)) add(`${rp}.${k}`, "shape: unknown detail field");
       if (!isScalar(v)) add(`${rp}.${k}`, "shape: not a number, text, true, false or null");
-      text(`${rp}.${k}`, v, CAP.detail);
+      text(`${rp}.${k}`, v, DETAIL_CAP[k] ?? CAP.detail);
     }
   });
 }

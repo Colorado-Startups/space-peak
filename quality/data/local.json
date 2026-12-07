@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T20:37:28.713Z",
-  "commit": "4735b6e7248a3a26989062c1abc71da7e9da3623",
+  "generated_at": "2026-12-07T16:13:57.387Z",
+  "commit": "c29e8855cc2609dbb9ca7d0874d801a00e733302",
   "mode": "local",
   "collectors": [
     "deploy",
@@ -3757,7 +3757,7 @@
       "value": 0,
       "detail": [],
       "source": "sentences of 8 or more words, markdown and case ignored, in /Library/Application Support/ClaudeCode/CLAUDE.md, ~/.claude/CLAUDE.md, ~/.claude/rules/*.md, the repo CLAUDE.md and the memory index",
-      "read_at": "2026-11-28T20:37:28.276Z",
+      "read_at": "2026-12-07T16:13:56.848Z",
       "unit": "sentences"
     },
     "simplicity.broken_refs": {
@@ -3820,7 +3820,7 @@
         }
       ],
       "source": "paths in code spans and markdown links of ~/.claude/rules/*.md, the repo CLAUDE.md and the memory, resolved from home, the naming file's folder, the repo and the Git Crafter checkout; a path in a never or do-not line, or named as another's (another-repo's `x`), is left out; so is the managed CLAUDE.md, which may name other accounts' paths and which an administrator owns; living docs are docs.dead_paths on the Docs tab",
-      "read_at": "2026-11-28T20:37:28.276Z",
+      "read_at": "2026-12-07T16:13:56.848Z",
       "unit": "references"
     },
     "simplicity.copy_drift": {
@@ -3842,15 +3842,15 @@
           "unit": "figures"
         }
       ],
-      "source": "the Docs tab's doc set (params.doc_set on quality/targets/docs.json, less its doc_set_left_out, skipping its skip_dirs) less params.not_living; a figure is a percent, money, a comma-grouped number or a number with a unit, outside code; its sentence or table row needs a YYYY-MM-DD within 30 days; 38 docs",
-      "read_at": "2026-11-28T20:37:28.276Z",
+      "source": "the Docs tab's doc set (params.doc_set on quality/targets/docs.json, less its doc_set_left_out, skipping its skip_dirs) less params.not_living; a figure is a percent, money, a comma-grouped number or a number with a unit, outside code; its sentence or table row needs a YYYY-MM-DD within 30 days; 32 docs",
+      "read_at": "2026-12-07T16:13:56.848Z",
       "unit": "figures"
     },
     "simplicity.memory_stale_refs": {
       "value": 0,
       "detail": [],
       "source": "memory notes (not the index): paths as in simplicity.broken_refs, and --flags of commands the repo ships, in code spans, that git grep finds in neither the repo nor the Git Crafter checkout",
-      "read_at": "2026-11-28T20:37:28.276Z",
+      "read_at": "2026-12-07T16:13:56.848Z",
       "unit": "notes"
     },
     "tokens.latest_pr_rework_tokens": {

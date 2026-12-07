@@ -43,8 +43,8 @@ function floor(hex: string): string[] {
 const token = (css: string, name: string) => css.match(new RegExp(`${name}:\\s*(#[0-9A-Fa-f]{6})`))?.[1];
 
 describe("brand pull", () => {
-  it("pins Colorado-Startups/brand v5.0.0-alpha.6 and plans every locked file", () => {
-    expect(lock).toMatchObject({ repo: "Colorado-Startups/brand", tag: "v5.0.0-alpha.6" });
+  it("pins Colorado-Startups/brand v5.0.0-alpha.7 and plans every locked file", () => {
+    expect(lock).toMatchObject({ repo: "Colorado-Startups/brand", tag: "v5.0.0-alpha.7" });
     expect(Object.keys(lock.files).sort()).toEqual(Object.keys(PLAN).sort());
   });
 

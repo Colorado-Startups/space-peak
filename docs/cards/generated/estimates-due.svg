@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="140" viewBox="0 0 640 140" font-family="Atkinson Hyperlegible, system-ui, sans-serif" role="img">
+<title>When each estimate's answer is due: Q-04 on 2031-01-31, Q-02 and Q-05 on 2035-12-31, Q-01 and Q-03 on 2040-12-31</title>
+<rect width="640" height="140" fill="#FFFFFF"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D47B8"/></marker></defs>
+<text x="104.667" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#001970">Due 2031-01-31</text>
+<rect x="12" y="34" width="185.333" height="94" rx="6" fill="#EBF5FE" stroke="#6D47B8" stroke-width="2"/>
+<text x="104.667" y="68" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">Q-04: over 500 orbital</text>
+<text x="104.667" y="86" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">launch attempts in</text>
+<text x="104.667" y="104" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">2030</text>
+<text x="320" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#001970">Due 2035-12-31</text>
+<rect x="227.333" y="34" width="185.333" height="94" rx="6" fill="#EBF5FE" stroke="#6D47B8" stroke-width="2"/>
+<text x="320" y="59" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">Q-02: kinetic launch</text>
+<text x="320" y="77" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">above 100 km</text>
+<text x="320" y="95" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">Q-05: published launch</text>
+<text x="320" y="113" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">price under $1,000/kg</text>
+<line x1="200.333" y1="81" x2="224.333" y2="81" stroke="#6D47B8" stroke-width="2" marker-end="url(#a)"/>
+<text x="535.333" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#001970">Due 2040-12-31</text>
+<rect x="442.667" y="34" width="185.333" height="94" rx="6" fill="#71BFFF" stroke="#6D47B8" stroke-width="2"/>
+<text x="535.333" y="59" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">Q-01: kinetic launch</text>
+<text x="535.333" y="77" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">to orbit</text>
+<text x="535.333" y="95" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">Q-03: orbital launch</text>
+<text x="535.333" y="113" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">from an inland US site</text>
+<line x1="415.667" y1="81" x2="439.667" y2="81" stroke="#6D47B8" stroke-width="2" marker-end="url(#a)"/>
+</svg>

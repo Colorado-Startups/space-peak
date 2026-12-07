@@ -26,7 +26,7 @@ The MCP share comes from a notice that `ci.yml`'s standard job leaves on itself 
 
 ## Metrics from this Mac
 
-Some metrics need this Mac's own data: deploys through Wrangler, the Claude tabs from Claude Code transcripts, and credits. CI cannot read them. So a session runs Git Crafter's local collect and commits `quality/data/local.json` by pull request ([Git Crafter's Quality README](https://github.com/SoulCraft-Org/git-crafter/blob/8023bd4683416f6d420bd20d137960b09c06b91e/quality/README.md)).
+Some metrics need this Mac's own data: deploys through Wrangler, the Claude tabs from Claude Code transcripts, and credits. CI cannot read them. So a session runs Git Crafter's local collect and commits `quality/data/local.json` by pull request ([Git Crafter's Quality README](https://github.com/SoulCraft-Org/bastion/blob/feedd40e028a73d4eca485d455bdd20b8fa21a5a/quality/README.md)).
 
 | Step | What happens |
 | --- | --- |

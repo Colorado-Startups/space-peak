@@ -306,17 +306,33 @@ def report(path, findings):
     print(f"{path}: {fails} FAIL, {len(findings) - fails} WARN")
 
 
+def as_date(text):
+    """The date a YYYY-MM-DD string names, or None when it names none, such as 2026-13-45."""
+    try:
+        return datetime.date.fromisoformat(text)
+    except ValueError:
+        return None
+
+
 def stale_reads(text, rules, today):
-    """A stale-read finding for each confirmed row whose newest source read is past the guideline age."""
+    """A stale-read finding for each confirmed row whose newest source read is past the guideline age.
+
+    A read date that names no real day is a finding too, never a crash: a crash would fail CI on a guideline.
+    """
     limit = rules["limits"]["max_read_age_days"]
     severity = R.severity_of(rules, "stale-read")
     findings = []
     for row in register_rows(text):
-        dates = READ_RE.findall(row["source"])
-        if row["status"] not in CONFIRMED or not dates:
+        if row["status"] not in CONFIRMED:
             continue
-        newest = max(dates)
-        age = (today - datetime.date.fromisoformat(newest)).days
+        dates = READ_RE.findall(row["source"])
+        findings += [(0, severity, "stale-read", f"{row['id']} has read {d}, which is not a date; fix it")
+                     for d in dates if as_date(d) is None]
+        real = [as_date(d) for d in dates if as_date(d)]
+        if not real:
+            continue
+        newest = max(real)
+        age = (today - newest).days
         if age > limit:
             findings.append((0, severity, "stale-read",
                              f"{row['id']} was last read {newest}, {age} days ago "
@@ -370,13 +386,15 @@ def self_test():
         "| S-01 | Old | `verified` | A page, read 2024-01-02; another, read 2024-06-30 | |",
         "| S-02 | Fresh | `corrected` | A page, read 2026-11-28 | |",
         "| S-03 | Lead | `unverified` | A search, read 2020-01-01 | |",
+        "| S-04 | Typo | `verified` | A page, read 2026-13-45 | |",
     ])
     stale = stale_reads(stale_text, rules, datetime.date(2026, 12, 7))
     if [f[2:4] for f in stale] != [("stale-read", "S-01 was last read 2024-06-30, 890 days ago "
-                                    "(guideline 365); read its source again")]:
+                                    "(guideline 365); read its source again"),
+                                   ("stale-read", "S-04 has read 2026-13-45, which is not a date; fix it")]:
         print(f"self-test: FAIL stale-read: {stale}"); ok = False
     else:
-        print("self-test: OK   [stale-read/WARN] the newest read of a confirmed row")
+        print("self-test: OK   [stale-read/WARN] the newest read of a confirmed row, and a date that is no date")
 
     # The heuristics must only WARN.
     if R.severity_of(rules, "unregistered-claim") != "WARN":

@@ -81,11 +81,35 @@ export function accountNames(env = process.env) {
   return [...new Set(names.map((n) => n.trim().toLowerCase()).filter((n) => n.length >= 4))];
 }
 
+// The type tests the shape checks share: isObj a plain object, isScalar a JSON number, text, true, false
+// or null, isString any text, hasText text that is not blank, isIso an ISO UTC time.
 const isObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
-const isScalar = (v) => v === null || typeof v === "string" || typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v));
+const isScalar = (v) => v === null || typeof v === "string" || typeof v === "boolean" || Number.isFinite(v);
+const isString = (v) => typeof v === "string";
+const hasText = (v) => isString(v) && v.trim() !== "";
+const isIso = (v) => isString(v) && ISO.test(v);
+
+// Each top-level field a run needs, with the finding it adds when its test fails.
+const TOP_RULES = [
+  ["generated_at", "shape: not an ISO UTC time", (r) => isIso(r.generated_at)],
+  ["commit", "shape: not a 40-hex commit or null", (r) => r.commit === null || (isString(r.commit) && /^[0-9a-f]{40}$/.test(r.commit))],
+  ["mode", "shape: not a local run", (r) => r.mode === "local"],
+  ["collectors", "shape: not a list of collector areas", (r) => Array.isArray(r.collectors) && r.collectors.every((c) => isString(c) && AREA.test(c))],
+];
+
+// Each optional entry field, with the finding it adds when the field is present and its test fails.
+const OPTIONAL_FIELDS = [
+  ["value", "shape: not a finite number", Number.isFinite],
+  ["weak", "shape: weak is true or absent", (v) => v === true],
+  ["read_at", "shape: not an ISO UTC time", isIso],
+  ["source", "shape: not text", isString],
+  ["unit", "shape: not text", isString],
+  ["could_not_check", "shape: not text", isString],
+];
 
 // Every finding in a run: [{ path, kind }]. names: account names, lower case.
 export function check(run, { names = accountNames() } = {}) {
+  if (!isObj(run)) return [{ path: "$", kind: "shape: not an object" }];
   const found = [];
   const add = (path, kind) => found.push({ path, kind });
   const text = (path, s, cap) => {
@@ -96,19 +120,9 @@ export function check(run, { names = accountNames() } = {}) {
     if (names.some((n) => low.includes(n))) add(path, "account name");
   };
 
-  if (!isObj(run)) return [{ path: "$", kind: "shape: not an object" }];
   for (const k of Object.keys(run)) if (!TOP_KEYS.has(k)) add(k, "shape: unknown top-level key");
-  if (typeof run.generated_at !== "string" || !ISO.test(run.generated_at)) add("generated_at", "shape: not an ISO UTC time");
-  if (!(run.commit === null || (typeof run.commit === "string" && /^[0-9a-f]{40}$/.test(run.commit)))) add("commit", "shape: not a 40-hex commit or null");
-  if (run.mode !== "local") add("mode", "shape: not a local run");
-  if (!Array.isArray(run.collectors) || !run.collectors.every((c) => typeof c === "string" && AREA.test(c))) add("collectors", "shape: not a list of collector areas");
-  if (run.api_spend !== undefined) {
-    if (!isObj(run.api_spend)) add("api_spend", "shape: not an object");
-    else for (const [k, v] of Object.entries(run.api_spend)) {
-      if (!isScalar(v)) add(`api_spend.${k}`, "shape: not a number or text");
-      text(`api_spend.${k}`, v, CAP.source);
-    }
-  }
+  for (const [key, kind, ok] of TOP_RULES) if (!ok(run)) add(key, kind);
+  if (run.api_spend !== undefined) apiSpendFindings(run.api_spend, { add, text });
   if (!isObj(run.metrics)) {
     add("metrics", "shape: not an object");
     return found;
@@ -117,35 +131,52 @@ export function check(run, { names = accountNames() } = {}) {
   return found;
 }
 
-function entryFindings(id, entry, { add, text }) {
+// The optional api_spend object: each value a number, text, true, false or null, and its text clean.
+function apiSpendFindings(spend, { add, text }) {
+  if (!isObj(spend)) return add("api_spend", "shape: not an object");
+  for (const [k, v] of Object.entries(spend)) {
+    if (!isScalar(v)) add(`api_spend.${k}`, "shape: not a number or text");
+    text(`api_spend.${k}`, v, CAP.source);
+  }
+}
+
+// One metric entry: its id and keys, its fields, then its by_repo object and its detail rows.
+function entryFindings(id, entry, f) {
   const at = `metrics.${id}`;
-  if (!METRIC_ID.test(id)) add(at, "shape: not a metric id");
-  if (!isObj(entry)) return add(at, "shape: entry is not an object");
-  for (const k of Object.keys(entry)) if (!ENTRY_KEYS.has(k)) add(`${at}.${k}`, "shape: unknown entry key");
+  if (!METRIC_ID.test(id)) f.add(at, "shape: not a metric id");
+  if (!isObj(entry)) return f.add(at, "shape: entry is not an object");
+  for (const k of Object.keys(entry)) if (!ENTRY_KEYS.has(k)) f.add(`${at}.${k}`, "shape: unknown entry key");
+  fieldFindings(at, entry, f);
+  if (entry.by_repo !== undefined) byRepoFindings(at, entry.by_repo, f);
+  if (entry.detail !== undefined) detailFindings(at, entry.detail, f);
+}
+
+// An entry's own fields: a reason, or a value and a source; then each optional field and each text.
+function fieldFindings(at, entry, { add, text }) {
   if (entry.could_not_check !== undefined) {
-    if (typeof entry.could_not_check !== "string" || !entry.could_not_check.trim()) add(`${at}.could_not_check`, "shape: empty reason");
+    if (!hasText(entry.could_not_check)) add(`${at}.could_not_check`, "shape: empty reason");
   } else {
-    if (typeof entry.value !== "number" || !Number.isFinite(entry.value)) add(`${at}.value`, "shape: a read metric needs a finite value");
-    if (typeof entry.source !== "string" || !entry.source.trim()) add(`${at}.source`, "shape: a read metric needs a source");
+    if (!Number.isFinite(entry.value)) add(`${at}.value`, "shape: a read metric needs a finite value");
+    if (!hasText(entry.source)) add(`${at}.source`, "shape: a read metric needs a source");
   }
-  if (entry.value !== undefined && (typeof entry.value !== "number" || !Number.isFinite(entry.value))) add(`${at}.value`, "shape: not a finite number");
-  if (entry.weak !== undefined && entry.weak !== true) add(`${at}.weak`, "shape: weak is true or absent");
-  if (entry.read_at !== undefined && (typeof entry.read_at !== "string" || !ISO.test(entry.read_at))) add(`${at}.read_at`, "shape: not an ISO UTC time");
-  for (const k of ["source", "unit", "could_not_check"]) if (entry[k] !== undefined && typeof entry[k] !== "string") add(`${at}.${k}`, "shape: not text");
-  text(`${at}.source`, entry.source, CAP.source);
-  text(`${at}.could_not_check`, entry.could_not_check, CAP.could_not_check);
-  text(`${at}.unit`, entry.unit, CAP.unit);
-  if (entry.by_repo !== undefined) {
-    if (!isObj(entry.by_repo)) add(`${at}.by_repo`, "shape: not an object");
-    else for (const [repo, v] of Object.entries(entry.by_repo)) {
-      if (!REPO.test(repo)) add(`${at}.by_repo`, "shape: not a repo name");
-      text(`${at}.by_repo`, repo, CAP.other);
-      if (!(v === null || (typeof v === "number" && Number.isFinite(v)))) add(`${at}.by_repo`, "shape: not a number or null");
-    }
+  for (const [k, kind, ok] of OPTIONAL_FIELDS) if (entry[k] !== undefined && !ok(entry[k])) add(`${at}.${k}`, kind);
+  for (const k of ["source", "could_not_check", "unit"]) text(`${at}.${k}`, entry[k], CAP[k]);
+}
+
+// An entry's by_repo object: each key a repo name, each value a finite number or null.
+function byRepoFindings(at, byRepo, { add, text }) {
+  if (!isObj(byRepo)) return add(`${at}.by_repo`, "shape: not an object");
+  for (const [repo, v] of Object.entries(byRepo)) {
+    if (!REPO.test(repo)) add(`${at}.by_repo`, "shape: not a repo name");
+    text(`${at}.by_repo`, repo, CAP.other);
+    if (!(v === null || Number.isFinite(v))) add(`${at}.by_repo`, "shape: not a number or null");
   }
-  if (entry.detail === undefined) return;
-  if (!Array.isArray(entry.detail)) return add(`${at}.detail`, "shape: not a list");
-  entry.detail.forEach((row, i) => {
+}
+
+// An entry's detail: a list of flat rows, each with a label and only the fields a chart reads.
+function detailFindings(at, detail, { add, text }) {
+  if (!Array.isArray(detail)) return add(`${at}.detail`, "shape: not a list");
+  detail.forEach((row, i) => {
     const rp = `${at}.detail.${i}`;
     if (!isObj(row)) return add(rp, "shape: row is not an object");
     if (typeof row.label !== "string") add(`${rp}.label`, "shape: a row needs a label");
@@ -183,6 +214,7 @@ export function missingFromPage(run, html) {
   return missing;
 }
 
+// The command line: --scrub rewrites FILE first, --page checks the built page, else FILE is checked.
 function main(argv) {
   const scrubbing = argv[0] === "--scrub";
   const pageAt = argv[0] === "--page" ? argv[1] : null;
@@ -193,13 +225,20 @@ function main(argv) {
     writeFileSync(file, `${JSON.stringify(run, null, 2)}\n`);
     console.log(`scrubbed ${file}`);
   }
-  if (pageAt) {
-    const missing = missingFromPage(run, readFileSync(pageAt, "utf8"));
-    const shown = Object.values(run.metrics).filter((e) => e.could_not_check === undefined).length;
-    for (const m of missing) console.error(`${m.id}: ${m.why}`);
-    console.log(`${shown - missing.length} of ${shown} measured local metrics on ${pageAt}`);
-    return missing.length ? 1 : 0;
-  }
+  return pageAt ? pageReport(run, pageAt) : checkReport(run, file);
+}
+
+// Prints each measured metric the built page at pageAt leaves out; exit code 1 when it leaves one out.
+function pageReport(run, pageAt) {
+  const missing = missingFromPage(run, readFileSync(pageAt, "utf8"));
+  const shown = Object.values(run.metrics).filter((e) => e.could_not_check === undefined).length;
+  for (const m of missing) console.error(`${m.id}: ${m.why}`);
+  console.log(`${shown - missing.length} of ${shown} measured local metrics on ${pageAt}`);
+  return missing.length ? 1 : 0;
+}
+
+// Prints each finding in the run read from file, then a summary; exit code 1 on any finding.
+function checkReport(run, file) {
   const names = accountNames();
   const found = check(run, { names });
   for (const f of found) console.error(`${file}: ${f.path}: ${f.kind}`);

@@ -4,8 +4,10 @@
   "params": {
    "areas": [
     "site/src",
+    "site/public/js",
     "site/worker",
     "04_tools",
+    "quality",
     "quality/collectors",
     "scripts"
    ],

@@ -1,0 +1,32 @@
+// knip's entry files for code.dead_files and code.dead_exports (quality/targets/code.json).
+// Without this file, the engine at the pages.yml pin builds the config itself
+// (quality/collectors/code/code-dead.mjs, knipConfig). Its rule is the source and wins: a file that runs
+// directly (a shebang or a main-module guard) is an entry. This copy keeps that config's ignores and
+// packages and its five entries, and differs from it in three ways.
+// 1. The two {index,cli,main} default globs are dropped: no file here matches them.
+// 2. Four entries the rule cannot see are added. quality/local-check.test.mjs runs with node --test from
+//    ci.yml's reusable-workflow input. The three public scripts in site/public/js/ load by <script src> tags.
+// 3. scripts/resources/pull.mjs is added too. The engine reads a file's first 4000 characters, and this
+//    file's main guard starts at character 3985 and ends past them.
+// A new file that runs directly, or a new public script, goes in the list by hand.
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        "quality/collectors/space-peak.mjs",
+        "quality/collectors/space-peak.test.mjs",
+        "quality/local-check.mjs",
+        "quality/local-check.test.mjs",
+        "scripts/brand/pull.mjs",
+        "scripts/check-sources.mjs",
+        "scripts/resources/pull.mjs"
+      ]
+    },
+    "site": {
+      "entry": ["public/js/aerie-loop.js", "public/js/copy.js", "public/js/ruler-rise.js"]
+    }
+  },
+  "ignore": ["**/*.d.mts", "**/*.d.cts"],
+  "ignoreDependencies": ["@vitest/coverage-v8"]
+}

@@ -14,7 +14,7 @@ Why, for anyone tempted to reopen it:
 | --- | --- |
 | The field, not the product | The naming formula is *the field plus the type of place*, not *the product plus the type of place*. A satellite is a product. Space is the field, and the corridor does launch, ground systems and space science as well as satellites |
 | The siblings | They name fields too: Photon Mountain, Fusion Canyon. "Satellite Peak" would have been the one product name in a family of fields |
-| One name | A place brand works when there is one name to remember. Two names for one initiative split recall and need explaining every time either appears |
+| One name | A place brand works when there is one name to remember. Two names for one initiative split recall and need explaining every time either appears. The Satellite Sling is not a second name for Space Peak: it names one launcher concept |
 
 ```mermaid
 flowchart LR
@@ -32,11 +32,11 @@ Paul named it on 2026-12-07. In his words, in part: "The thing that you're showi
 
 | Name | Means |
 | --- | --- |
-| Space Peak | The region around Colorado Springs: the city, the Air Force Academy, Space Command and Colorado Springs Airport (Paul, 2026-12-07) |
+| Space Peak | The Colorado Startups region for Southern Colorado ([Lineage](#lineage)). Its centre is Colorado Springs: the city, the Air Force Academy, Space Command and the airport (Paul, 2026-12-07) |
 | Satellite Sling | The speculative mass driver on `/launch/` and in `03-Mass-driver-cross-section.svg` |
-| Its site | Not chosen. `/launch/` ranks Greenhorn, Culebra Peak and the Spanish Peaks, all south of the region, with headquarters on Pikes Peak (`data/launch.yaml`) |
+| Its site | Not chosen. `/launch/` ranks Greenhorn, Culebra Peak and the Spanish Peaks, all south of Colorado Springs, with headquarters on Pikes Peak (`data/launch.yaml`) |
 
-A product name fits here. The Sling is a product, so it takes one, and the region keeps the field name.
+This keeps the formula above. A place takes its field, so the region is Space Peak. The Sling is a product, so it takes a product name.
 
 ## Lineage
 

@@ -76,15 +76,15 @@ const TICKS = [0, 5000, 10000, 15000];
             <text x={AXIS - 12} y={y(ft)} text-anchor="end" dominant-baseline="middle" fill="var(--c-text-dim)">{ft === 0 ? "0 ft" : ft.toLocaleString("en-US")}</text>
           </g>
         ))}
-        <path d={`M${AXIS} ${GROUND}V${y(TOP) - 4}M${AXIS} ${y(TOP) - 20}V40`} stroke="var(--c-text)" stroke-width="2" />
-        <path d={`M${AXIS - 8} ${y(TOP) - 2}l16 -8M${AXIS - 8} ${y(TOP) - 14}l16 -8`} stroke="var(--c-text)" stroke-width="2" />
+        <path d={`M${AXIS} ${GROUND}V${y(TOP) - 4}M${AXIS} ${y(TOP) - 20}V40`} fill="none" stroke="var(--c-text)" stroke-width="2" />
+        <path d={`M${AXIS - 8} ${y(TOP) - 2}l16 -8M${AXIS - 8} ${y(TOP) - 14}l16 -8`} fill="none" stroke="var(--c-text)" stroke-width="2" />
         <line x1={AXIS} y1={GROUND} x2="352" y2={GROUND} stroke="var(--c-text-dim)" stroke-width="2" />
         <g class="ruler-rise">
           <rect data-mark="muzzle" x={AXIS + 4} y={y(num(high))} width={348 - AXIS} height={y(num(low)) - y(num(high))} fill="url(#idea-hatch)" stroke="var(--c-text)" stroke-width="2" />
           <polygon data-mark="pikes" points={`${AXIS + 8},${GROUND} ${PEAK_X},${y(num(pikes))} 352,${GROUND}`} fill="var(--c-surface-2)" fill-opacity="0.85" stroke="var(--c-text-dim)" stroke-width="2" />
           <line x1={AXIS} y1={y(num(pikes))} x2={PEAK_X} y2={y(num(pikes))} stroke="var(--c-text)" stroke-width="2" stroke-dasharray="4 6" />
           <circle cx={PEAK_X} cy={y(num(pikes))} r="5" fill="var(--c-text)" />
-          <path data-mark="orbit" d={`M${AXIS + 12} 40H322`} stroke="var(--c-text)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" />
+          <path data-mark="orbit" d={`M${AXIS + 12} 40H322`} fill="none" stroke="var(--c-text)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" />
           <polygon points="322,29 344,40 322,51" fill="var(--c-text)" />
         </g>
         <g class="ruler-labels" fill="var(--c-text)" paint-order="stroke" stroke="var(--c-ground)" stroke-width="5" stroke-linejoin="round">

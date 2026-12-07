@@ -1,0 +1,13 @@
+/* The /guide/ sections' shared look: filter chips, search, status line and table. Each section keeps its own extras. */
+.guide-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-block-end: var(--s-4); }
+.guide-chips a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--size-tap); padding-inline: var(--s-3); border: var(--line-hair) solid var(--c-border); border-radius: var(--size-tap); text-decoration: none; }
+.guide-chips a[aria-current="true"] { border-width: var(--line-bold); border-color: var(--c-text); font-weight: 700; }
+.guide-chips .n { color: var(--c-text-dim); }
+.guide-search { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin-block-end: var(--s-3); }
+.guide-search input { padding-inline: var(--s-3); border: var(--line-hair) solid var(--c-border); font-size: var(--t-step-0); }
+@media (scripting: none) { .guide-search { display: none; } }
+.guide-status { color: var(--c-text-dim); font-size: var(--t-step--1); }
+.guide-scroll { overflow-x: auto; }
+.guide table { width: 100%; border-collapse: collapse; }
+.guide th, .guide td { padding: var(--s-2) var(--s-3); border-bottom: var(--line-hair) solid var(--c-rule); text-align: start; vertical-align: top; }
+.guide thead th { border-bottom: var(--line-edge) solid var(--c-text); }

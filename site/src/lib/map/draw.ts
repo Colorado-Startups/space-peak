@@ -1,6 +1,6 @@
 // The map as one standalone SVG, drawn at build time: the form the map takes until a visitor asks for the
 // live map. Fixed viewBoxes, one projection, text only at the two type steps, colours from tokens.css.
-import { readFileSync } from "node:fs";
+import { color } from "../tokens";
 import type { Kind } from "../orgs/kinds";
 import type { MapData } from "./data";
 /** --t-step--1 and --t-step-0 (0.9375rem and 1.125rem) in px. */
@@ -14,13 +14,6 @@ export const VIEWS = {
   south: { west: -105.9, east: -104.1, south: 36.95, north: 39.15, width: 800, open: "west" },
 } as const;
 export type View = keyof typeof VIEWS;
-// Read from disk: Vitest blanks a CSS import, even ?raw. Astro and Vitest both run in site/.
-const COLOR: Record<string, string> = {};
-for (const [, name, hex] of readFileSync(`${process.cwd()}/src/styles/tokens.css`, "utf8").matchAll(/--([\w-]+):\s*(#[0-9a-f]{6});/gi)) COLOR[name!] ??= hex!;
-function color(name: string): string {
-  if (!COLOR[name]) throw new Error(`styles/tokens.css has no six-digit hex for --${name}`);
-  return COLOR[name];
-}
 /** command_base blue square, institution green diamond, company purple circle. */
 const KIND_TOKEN: Record<Kind, string> = { command_base: "co-web-primary", institution: "co-tree-green", company: "co-purple" };
 const n = (v: number) => String(Math.round(v * 10) / 10);

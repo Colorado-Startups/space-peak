@@ -189,31 +189,13 @@ def lint_text(text, rules, max_words=None):
     tell_res = term_patterns(R.terms(rules, "ai_tells"), word_bounded=False)
 
     findings = []
-    in_fence = False
-    for line_no, raw in enumerate(text.splitlines(), start=1):
-        stripped = raw.strip()
-        if stripped.startswith("```") or stripped.startswith("~~~"):
-            in_fence = not in_fence
-            continue
-        if in_fence:
-            continue
+    for line_no, raw in R.prose_lines(text):
         line = strip_noise(raw)
         findings += dash_findings(line_no, raw, rules)
         findings += term_findings(line_no, line, hedge_res, tell_res, rules)
         findings += sentence_findings(line_no, line, row_carries_label(raw, attribution),
                                       attribution, max_words, rules)
     return findings
-
-
-def report(path, findings):
-    """Print one file's findings and its FAIL and WARN counts, or that it is clean."""
-    if not findings:
-        print(f"{path}: clean")
-        return
-    for line_no, severity, check, message in findings:
-        print(f"{path}:{line_no}: {severity} [{check}] {message}")
-    fails = sum(1 for f in findings if f[1] == "FAIL")
-    print(f"{path}: {fails} FAIL, {len(findings) - fails} WARN")
 
 
 SELF_TEST_BAD = (
@@ -318,7 +300,7 @@ def _main(argv=None):
             # violation. Fail open.
             raise R.InfraError(f"cannot read {path}: {exc}")
         findings = lint_text(text, rules, max_words=args.max_words)
-        report(path, findings)
+        R.report(path, findings)
         if any(f[1] == "FAIL" for f in findings):
             any_fail = True
     return R.EXIT_BLOCKED if any_fail else R.EXIT_OK

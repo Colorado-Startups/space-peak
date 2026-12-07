@@ -278,32 +278,13 @@ def lint_file(path, rules, registered, unverified):
         raise R.InfraError(f"cannot read {path}: {exc}")
 
     findings = []
-    in_fence = False
-    for line_no, raw in enumerate(text.splitlines(), start=1):
-        stripped = raw.strip()
-        if stripped.startswith("```") or stripped.startswith("~~~"):
-            in_fence = not in_fence
-            continue
-        if in_fence:
-            continue
+    for line_no, raw in R.prose_lines(text):
         line = strip_noise(raw)
         for sentence in SENTENCE_SPLIT_RE.split(line):
             result = classify_claim(sentence, rules, registered, unverified)
             if result:
                 findings.append((line_no,) + result)
     return findings
-
-
-def report(path, findings):
-    """Print one file's findings and its FAIL and WARN counts, or that it is clean."""
-    if not findings:
-        print(f"{path}: clean")
-        return
-    for line_no, severity, check, message in findings:
-        loc = f"{path}:{line_no}" if line_no else path
-        print(f"{loc}: {severity} [{check}] {message}")
-    fails = sum(1 for f in findings if f[1] == "FAIL")
-    print(f"{path}: {fails} FAIL, {len(findings) - fails} WARN")
 
 
 def as_date(text):
@@ -412,10 +393,10 @@ def lint_files(paths, register, rules):
     any_fail = False
     for path in paths:
         if os.path.abspath(path) == os.path.abspath(register):
-            report(path, stale_reads(read_register(register), rules, datetime.date.today()))
+            R.report(path, stale_reads(read_register(register), rules, datetime.date.today()))
             continue
         findings = lint_file(path, rules, registered, unverified)
-        report(path, findings)
+        R.report(path, findings)
         if any(f[1] == "FAIL" for f in findings):
             any_fail = True
     return any_fail

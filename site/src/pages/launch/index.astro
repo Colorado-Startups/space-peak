@@ -7,7 +7,7 @@ import { UNPROVEN_NOTE } from "../../components/figure";
 const modules = import.meta.glob<{ default: any }>("../../sections/launch/*.astro", { eager: true });
 const sections = Object.keys(modules).sort().map((key) => modules[key].default);
 ---
-<Base title="Launch: the Satellite Sling | Space Peak" description="The Satellite Sling, a speculative mass driver through a Colorado peak: its run, what makes or breaks it, ranked sites and risks.">
+<Base title="Launch: the speculative Satellite Sling | Space Peak" description="The Satellite Sling, a speculative mass driver through a Colorado peak: its run, make or break, sites and risks.">
   <h1>Launch</h1>
   <p class="launch-lead"><span class="hatch-tag">speculative</span> The Satellite Sling, a mass driver through a Colorado peak: a venture thesis, not an engineering proposal.</p>
   <p class="launch-note" data-unproven-note>{UNPROVEN_NOTE}</p>

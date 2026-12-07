@@ -4,7 +4,7 @@
   "by": "04_tools/space_peak_map.py",
   "date": "2026-12-07",
   "register": "02_substance/claims_register.md",
-  "register_git_blob": "bcac44253aebcc7bc126f85068b4d556622333fd",
+  "register_git_blob": "2a0cae9eb3bad2b24af4b18fd0b225e36a008160",
   "license": "CC0-1.0"
  },
  "features": [
@@ -733,8 +733,8 @@
      },
      {
       "id": "S-03",
-      "claim": "Federal land",
-      "status": "unverified"
+      "claim": "Federal land, in the Greenhorn Mountain Wilderness",
+      "status": "verified"
      }
     ]
    },
@@ -808,8 +808,8 @@
      },
      {
       "id": "S-09",
-      "claim": "Federal land",
-      "status": "unverified"
+      "claim": "Federal land, in the Spanish Peaks Wilderness",
+      "status": "verified"
      }
     ]
    },

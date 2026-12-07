@@ -63,7 +63,7 @@ def text(x, y, s, c, size=14, weight="normal"):
 def flow(card, c):
     """One card's SVG: its steps as boxes left to right, joined by arrows."""
     steps = card.get("steps") or []
-    if not 2 <= len(steps) <= 4 or any(len(s) != 2 for s in steps):
+    if not 2 <= len(steps) <= 4 or any(len(s) != 2 or not all(isinstance(x, str) for x in s) for s in steps):
         raise ValueError(f"{card['slug']}: a flow has 2 to 4 [tag, text] steps")
     bw = (W - 2 * M - (len(steps) - 1) * GAP) / len(steps)
     width = max(8, int((bw - 16) / CHAR_PX))
@@ -117,7 +117,7 @@ def self_test():
     assert out == render([card], c), "not deterministic"
     assert "x &lt; y" in s and "<title>A &amp; B</title>" in s and ">new line<" in s
     assert s.count("<rect") == 3 and s.count('marker-end="url(#a)"') == 1
-    bad = [({**card, "steps": card["steps"][:1]}, "2 to 4"), ({**card, "steps": [["a"], ["b", "c"]]}, "2 to 4"),
+    bad = [({**card, "steps": card["steps"][:1]}, "2 to 4"), ({**card, "steps": [["a"], ["b", "c"]]}, "2 to 4"), ({**card, "steps": [["a", 1], ["b", "c"]]}, "2 to 4"),
            ({**card, "slug": "A_B"}, "kebab"), ({**card, "alt": ""}, "alt")]
     for cards, why in [([b], w) for b, w in bad] + [([card, card], "twice")]:
         try:

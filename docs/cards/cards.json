@@ -5,7 +5,7 @@
    "steps": [["Now", "2-core runner, $0 on a public repo"], ["Blocks", "The slim runner has no Chrome"], ["Reopens", "The repo goes private, or Git Crafter splits the browser collect"]]},
   {"slug": "estimates-due", "card": "Resolve each estimate when its answer is due",
    "alt": "When each estimate's answer is due: Q-04 on 2031-01-31, Q-02 and Q-05 on 2035-12-31, Q-01 and Q-03 on 2040-12-31",
-   "steps": [["Due 2031-01-31", "Q-04: over 500 orbital launch attempts in 2030"], ["Due 2035-12-31", "Q-02: kinetic launch above 100 km\nQ-05: launch price under $1,000/kg"], ["Due 2040-12-31", "Q-01: kinetic launch to orbit\nQ-03: orbital launch from an inland US site"]]},
+   "steps": [["Due 2031-01-31", "Q-04: over 500 orbital launch attempts in 2030"], ["Due 2035-12-31", "Q-02: kinetic launch above 100 km\nQ-05: published launch price under $1,000/kg"], ["Due 2040-12-31", "Q-01: kinetic launch to orbit\nQ-03: orbital launch from an inland US site"]]},
   {"slug": "organisation-pages", "card": "Organisation pages",
    "alt": "Flow: each organisation is a row, a JSON record and Markdown; an issue that asks for a page reopens this; then a route per organisation, if visitors need one",
    "steps": [["Now", "Each organisation is a row, a JSON record and Markdown"], ["Reopens", "An issue asks for a page"], ["Then", "A route per organisation, if visitors need one"]]},

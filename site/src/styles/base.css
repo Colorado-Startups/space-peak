@@ -4,8 +4,11 @@
 [hidden] { display: none !important; } /* Beats a class's display, such as .button's inline-flex. */
 
 body { margin: 0; padding-inline: var(--s-4); background: var(--c-ground); color: var(--c-text); font-family: var(--font-body); font-size: var(--t-step-0); line-height: 1.5; }
+/* The browser's own black, which the rendered audit found (issue 231): controls take the page's navy, and a tap tints in the region fill. */
+button, input, select, textarea { color: inherit; }
+html { -webkit-tap-highlight-color: color-mix(in srgb, var(--c-region-space-peak) 40%, transparent); }
 header, main, footer { max-width: var(--size-wrap); margin-inline: auto; padding-block: var(--s-5); }
-header { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; justify-content: space-between; border-bottom: var(--line-bold) solid var(--c-region-space-peak); }
+header { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; justify-content: space-between; border-bottom: var(--line-bold) solid var(--cs-region-ink); }
 header nav { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 footer { border-top: var(--line-hair) solid var(--c-rule); color: var(--c-text-dim); font-size: var(--t-step--1); }
 
@@ -20,8 +23,8 @@ p, ul, ol { margin-block: 0 var(--s-4); max-width: var(--t-measure); }
   h2 { font-size: var(--t-step-4); }
 }
 
-/* Links: ink text, pink underline (pink text fails 4.5:1 on white). */
-a { color: var(--c-text); text-decoration-color: var(--c-region-space-peak); text-decoration-thickness: var(--line-edge); text-underline-offset: 0.2em; }
+/* Links: navy text, underlined in the region ink (Columbine, 6.47:1 on white). */
+a { color: var(--c-text); text-decoration-color: var(--cs-region-ink); text-decoration-thickness: var(--line-edge); text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: var(--line-bold); }
 .brand { font-size: var(--t-step-1); font-weight: 700; text-decoration: none; }
 

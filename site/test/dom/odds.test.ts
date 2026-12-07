@@ -81,7 +81,7 @@ function oddsProblems(doc: Document): string[] {
 const tagHtml = (approved: boolean, dashed = !approved) => `<span class="odds-tag${dashed ? " draft" : ""}">${estimateTag({ approved })}</span>`;
 const card = (e: Estimate) => {
   const filled = Math.round(e.p * 100);
-  const dots = Array.from({ length: 100 }, (_, i) => `<circle fill="${i < filled ? "var(--c-region-space-peak)" : "var(--c-rule)"}"></circle>`).join("");
+  const dots = Array.from({ length: 100 }, (_, i) => `<circle fill="${i < filled ? "var(--cs-region-ink)" : "var(--c-rule)"}"></circle>`).join("");
   return `<li class="odds-card" data-estimate="${e.id}" data-register="${registerId(e)}" data-status="open"><figure class="chart"><svg role="img" aria-label="${e.question}">${dots}</svg><figcaption>${pct(e)}%</figcaption>
     <details><summary>Data as a table</summary><table><tbody><tr><th>${percentOf(e.p)}</th><td>${filled}</td><td>100</td></tr></tbody></table></details></figure>
     <details><summary><span class="odds-label">A label for ${/\b(20\d{2})\b/.exec(e.question)![1]}</span>${tagHtml(e.approved)}</summary><div><p>${e.question}</p><p>${e.reasoning}</p><p>By Claude, ${e.date}.${e.approved ? ` Approved by Paul, ${e.approved_on}.` : ""}</p>

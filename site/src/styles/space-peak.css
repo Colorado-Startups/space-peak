@@ -1,12 +1,11 @@
-/* Space Peak's own tokens, on top of the brand's light tokens.css. White pages,
-   black only for text, granite pink leads the colour (issue #48). */
+/* Space Peak's own tokens, on top of the brand's light tokens.css (issue #48). White pages, navy ink:
+   nothing is darker than navy #001970 (brand decision 68, issue 231). Text-dim, focus and the region
+   pair come from the brand: Bluebird glow with navy text on it, 7.72:1. */
 :root {
-  --c-ink: #000000;
+  --c-ink: var(--cs-navy);
   --c-text: var(--c-ink);
-  --c-text-dim: #595959; /* neutral grey, 7:1 on white; the brand's is blue (#58 review) */
-  --c-focus: var(--c-region-space-peak); /* pink ring, 3:1 or better on white and surface */
-  --c-region-space-peak: #C67273;
-  --c-on-region-space-peak: #000A33;
+  /* The brand's Space Peak region ink, which the light-only pull leaves out: lines and marks. */
+  --cs-region-ink: var(--cs-columbine-ink);
   --c-kind-blue: var(--co-blue);
   --c-kind-green: var(--co-tree-green);
   --c-kind-purple: var(--co-purple);

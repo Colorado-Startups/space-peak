@@ -5,11 +5,11 @@ describe("hero drawing", () => {
   it("is deterministic: the same bytes every call", () => {
     expect(drawHero()).toBe(drawHero());
   });
-  it("draws one arc, from the summit, in granite pink", () => {
+  it("draws one arc, from the summit, in the region ink, Columbine", () => {
     const svg = drawHero();
     expect(svg.match(/data-layer="arc"/g)).toHaveLength(1);
     expect(arcPath().startsWith(`M${SUMMIT[0]} ${SUMMIT[1]}C`)).toBe(true);
-    expect(svg).toMatch(/<path [^>]*stroke="#C67273"[^>]*data-layer="arc"/);
+    expect(svg).toMatch(/<path [^>]*stroke="#6D47B8"[^>]*data-layer="arc"/);
   });
   it("draws one small white star, to the right of and above the summit", () => {
     const svg = drawHero();

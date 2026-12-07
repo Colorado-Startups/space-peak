@@ -39,7 +39,7 @@ export function arcPath(): string {
 /** The decorative overlay. aria-hidden: the image's alt carries the meaning. */
 export function drawHero(): string {
   const { width: w, height: h } = VIEW;
-  const [pink, white] = [color("c-region-space-peak"), color("c-ground")];
+  const [ink, white] = [color("cs-columbine-ink"), color("c-ground")]; // the region ink, --cs-region-ink in space-peak.css
   const wipeX = SUMMIT[0] - 12;
   return [
     `<svg class="hero-arc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">`,
@@ -47,7 +47,7 @@ export function drawHero(): string {
     `<rect class="hero-wipe" x="${wipeX}" y="0" width="${w - wipeX}" height="${h}" fill="${white}"/></mask>`,
     `<g mask="url(#hero-reveal)" fill="none" stroke-linecap="round">`,
     `<path d="${arcPath()}" stroke="${white}" stroke-opacity="0.7" stroke-width="6" vector-effect="non-scaling-stroke"/>`,
-    `<path d="${arcPath()}" stroke="${pink}" stroke-width="3" vector-effect="non-scaling-stroke" data-layer="arc"/></g>`,
+    `<path d="${arcPath()}" stroke="${ink}" stroke-width="3" vector-effect="non-scaling-stroke" data-layer="arc"/></g>`,
     `<polygon class="hero-star" points="${starPoints()}" fill="${white}" data-layer="star"/>`,
     `</svg>`,
   ].join("");

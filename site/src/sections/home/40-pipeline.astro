@@ -58,7 +58,7 @@ const steps = STEPS.map((step) => ({
 <style>
   .pipeline { margin-block: var(--s-8) 0; }
   .pipeline-steps { display: grid; gap: var(--s-4); margin: 0 0 var(--s-6); padding: 0; list-style: none; max-width: none; }
-  .pipeline-steps > li { padding-inline-start: var(--s-4); border-inline-start: var(--line-bold) solid var(--c-region-space-peak); }
+  .pipeline-steps > li { padding-inline-start: var(--s-4); border-inline-start: var(--line-bold) solid var(--cs-region-ink); }
   .pipeline-steps h3 { display: flex; align-items: center; gap: var(--s-3); margin-block-end: var(--s-2); }
   .pipeline-i { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--size-tap); height: var(--size-tap); border-radius: 50%; background: var(--c-region-space-peak); color: var(--c-on-region-space-peak); font-size: var(--t-step-1); }
   .pipeline-steps ul { margin: 0; padding: 0; list-style: none; }
@@ -70,7 +70,7 @@ const steps = STEPS.map((step) => ({
   .pipeline-mark[data-kind="institution"] { background: var(--c-kind-green); transform: rotate(45deg) scale(0.85); }
   .pipeline-mark[data-kind="company"] { background: var(--c-kind-purple); border-radius: 50%; }
   .pipeline-photo { margin: 0; max-width: 36rem; }
-  .pipeline-photo img { display: block; width: 100%; height: auto; border-bottom: var(--line-bold) solid var(--c-region-space-peak); }
+  .pipeline-photo img { display: block; width: 100%; height: auto; border-bottom: var(--line-bold) solid var(--cs-region-ink); }
   .pipeline-photo figcaption { margin-block-start: var(--s-2); font-size: var(--t-step--1); }
   .pipeline-credit { display: block; color: var(--c-text-dim); }
   @media (min-width: 64rem) {

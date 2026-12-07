@@ -63,7 +63,7 @@ describe.each(SPECS)("$kind chart", (spec) => {
 });
 
 describe("dot array", () => {
-  const lead = (p: number) => dots(parse(renderChart({ kind: "dots", title: "x", p }))).filter((d) => d.getAttribute("fill") === "var(--c-region-space-peak)");
+  const lead = (p: number) => dots(parse(renderChart({ kind: "dots", title: "x", p }))).filter((d) => d.getAttribute("fill") === "var(--cs-region-ink)");
 
   it("draws 100 dots with the estimate filled", () => {
     const cells = dots(parse(renderChart(SPECS[2]!)));

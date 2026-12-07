@@ -9,7 +9,7 @@
 .hero-line { margin: 0; font-size: var(--t-step-1); }
 
 .hero-art { margin: 0; }
-.hero-frame { position: relative; border-bottom: var(--line-bold) solid var(--c-region-space-peak); }
+.hero-frame { position: relative; border-bottom: var(--line-bold) solid var(--cs-region-ink); }
 .hero-frame img { display: block; width: 100%; height: auto; }
 .hero-arc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 

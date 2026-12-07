@@ -67,7 +67,7 @@ const schemaFor = (path: string) =>
   path.startsWith("schemas/") ? "https://json-schema.org/draft/2020-12/schema" : schemaUrl(FILE_SCHEMA[path] ?? path.replace(/\.json$/, ""));
 const DATASETS: [name: string, paths: string[], description: string][] = [
   ["Space Peak organisations", ["orgs.json", "orgs.csv", "orgs.geojson"],
-    "Command bases, institutions and companies in the Colorado Springs region that Space Peak features. Each has a kind, a city, a located point with its precision, one sourced fact and its sources."],
+    "Command bases, institutions and companies in and around Colorado Springs, in Southern Colorado, that Space Peak features. Each has a kind, a city, a located point with its precision, one sourced fact and its sources."],
   ["Space Peak claims register", ["claims.json"],
     "The factual claims the Space Peak thesis makes about a peak or the region, each with its review status, source and notes. They are read from 02_substance/claims_register.md, which wins over them."],
   ["Space Peak metrics", ["metrics.json"],

@@ -2,9 +2,9 @@
  "type": "FeatureCollection",
  "generated": {
   "by": "04_tools/space_peak_map.py",
-  "date": "2026-11-28",
+  "date": "2026-12-07",
   "register": "02_substance/claims_register.md",
-  "register_git_blob": "7b6f2a19221ee80a2a283f88b498591b9e838c65",
+  "register_git_blob": "bcac44253aebcc7bc126f85068b4d556622333fd",
   "license": "CC0-1.0"
  },
  "features": [

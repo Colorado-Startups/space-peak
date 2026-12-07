@@ -7,6 +7,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 
+import { TAGLINE } from "../../src/lib/jsonld";
 import { KINDS } from "../../src/lib/orgs/kinds";
 import { readKind } from "../../src/scripts/guide-filter.client";
 import { brokenRefs } from "./gates";
@@ -67,6 +68,10 @@ describe.skipIf(!ready && !inCI)("the built home page, sections 3 and 4", () => 
   const orgs = readdirSync(ORGS_DIR).filter((f) => /\.ya?ml$/.test(f)).map((f) => parseYaml(readFileSync(path.join(ORGS_DIR, f), "utf8")));
   const open = orgs.filter((o) => o.status !== "closed");
   const exists = (rel: string) => existsSync(path.join(DIST_DIR, rel)) && statSync(path.join(DIST_DIR, rel)).isFile();
+
+  it("shows the hero line, the one TAGLINE (brand decision 67)", () => {
+    expect(home.querySelector("section.hero .hero-line")?.textContent?.trim()).toBe(TAGLINE);
+  });
 
   it("renders both sections, in order, after the hero", () => {
     expect(kinds, "section.kinds").not.toBeNull();

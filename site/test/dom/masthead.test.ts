@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
-// Issue #94: the support line's exact words and order, the credits, the home word budgets (warnings) and the aerie loop's pause button.
+// Issues #94 and 233: the support line's exact words and order, the credits, the home word budgets (warnings) and the aerie loop's pause button.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DIST_DIR, SITE_DIR, builtPages, distExists } from "./pages";
 
-const SUPPORT = "Supported by Colorado Startups and Colorado Compute";
+const SUPPORT = "Built jointly by Colorado Startups and Colorado Compute."; // brand decision 76
 const HREFS = ["https://coloradostartups.org", "https://coloradoai.us"];
 const LOOP_JS = readFileSync(path.join(SITE_DIR, "public/js/aerie-loop.js"), "utf8");
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
@@ -30,7 +30,7 @@ const visibleWords = (node: Node, skip = SKIP): number => node.nodeType === 3 ? 
 
 describe("support line check", () => {
   it("flags a swapped order (known bad)", () => {
-    const bad = parse(`<p data-support>Supported by <a href="${HREFS[1]}">Colorado Compute</a> and <a href="${HREFS[0]}">Colorado Startups</a></p>`);
+    const bad = parse(`<p data-support>Built jointly by <a href="${HREFS[1]}">Colorado Compute</a> and <a href="${HREFS[0]}">Colorado Startups</a>.</p>`);
     expect(supportProblems(bad)).toHaveLength(2);
   });
 });

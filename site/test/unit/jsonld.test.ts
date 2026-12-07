@@ -26,10 +26,20 @@ describe("JSON-LD", () => {
     expect(refs.filter((r) => !ids.has(r))).toEqual([]);
   });
 
-  it("every page names Space Peak, its sponsors and its region", () => {
+  it("every page names Space Peak, the two who built it jointly, and its region", () => {
     const nodes = graph(blocks[0][1]);
     const org = nodes.find((n) => n["@id"] === ORG_ID)!;
-    expect((org.sponsor as Node[]).map((s) => s.name)).toEqual(["Colorado Startups", "Colorado Compute"]);
+    const web = nodes.find((n) => n["@type"] === "WebSite")!;
+    // They built the site (decision 76): its creator. Neither sponsor nor founder, which no source says.
+    expect(org.sponsor).toBeUndefined();
+    expect(org.founder).toBeUndefined();
+    expect((web.creator as Node[]).map((s) => [s.name, s.url])).toEqual([
+      ["Colorado Startups", "https://coloradostartups.org"],
+      ["Colorado Compute", "https://coloradoai.us"],
+    ]);
+    // The meaning is a motto, so it is the slogan; the description is factual and says speculative (issue 233).
+    expect(org.slogan).toBe("The peak of flight, the gateway to space.");
+    expect(org.description).toMatch(/Southern Colorado.*speculative/);
     expect(nodes.find((n) => n["@id"] === PLACE_ID)?.["@type"]).toBe("Place");
     expect(nodes.map((n) => n["@type"])).toEqual(["WebSite", "Organization", "Place"]);
   });

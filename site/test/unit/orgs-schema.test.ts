@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { CITIES, CITY_LABEL } from "../../src/lib/orgs/kinds";
 import { checkFileId, orgSchema } from "../../src/lib/orgs/schema";
 
 const dir = new URL("../fixtures/orgs/", import.meta.url);
@@ -35,5 +36,11 @@ describe("orgs schema", () => {
 
   it("rejects an id that differs from the filename", () => {
     expect(() => checkFileId("orgs/other-name.yaml", base)).toThrow(/must equal the filename "other-name"/);
+  });
+
+  it("offers every city in the Add-your-organisation form, by its site label and in order (#239)", () => {
+    const form = parse(readFileSync(new URL("../../../.github/ISSUE_TEMPLATE/4-add-organisation.yml", import.meta.url), "utf8"));
+    const city = form.body.find((field: { id?: string }) => field.id === "city");
+    expect(city.attributes.options).toEqual([...CITIES.map((c) => CITY_LABEL[c]), "Other (say which in the fact below)"]);
   });
 });

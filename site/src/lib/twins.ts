@@ -2,10 +2,11 @@
 // data the page draws, never from its HTML. A page without its own body below still gets a twin that links it.
 import { CLAUDE_STEPS, DOCS, snippets } from "./ai/connect";
 import { SITE } from "./data/build";
+import { TAGLINE } from "./jsonld";
 import type { MapData } from "./map/data";
 import { liveLinks, type NavLink } from "./nav";
 
-export const HOME = { href: "/", title: "Space Peak", description: "The peak of flight, the gateway to space." };
+export const HOME = { href: "/", title: "Space Peak", description: TAGLINE };
 export const SUMMARY =
   "Space Peak is the Colorado Startups region for Southern Colorado. " +
   "Everything on it about a mass driver in a Colorado peak is speculative: a venture thesis, not an engineering proposal.";

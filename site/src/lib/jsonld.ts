@@ -7,8 +7,9 @@ const abs = (path: string) => new URL(path, SITE).href;
 export const ORG_ID = `${SITE}/#org`;
 const WEBSITE_ID = `${SITE}/#website`;
 export const PLACE_ID = `${SITE}/#region`;
-/** The meaning is a motto (brand decision 67), so it rides as the slogan. The description stays factual and names the thesis speculative. */
-const TAGLINE = "The peak of flight, the gateway to space.";
+/** The meaning, the hero line (brand decision 67). The one copy: the hero, the home fallback, the twin and the slogan import it.
+ * It is a motto, so JSON-LD carries it as the slogan; the description stays factual and names the thesis speculative. */
+export const TAGLINE = "The peak of flight, the gateway to space.";
 export const DESCRIPTION = "The Colorado Startups region for Southern Colorado, and a speculative venture thesis for a mass driver in a Colorado peak.";
 
 /** On every page: the site, Space Peak and its region, so every @id reference resolves in the page. */
@@ -18,9 +19,11 @@ export const site = (): Node[] => [
     "@type": "Organization", "@id": ORG_ID, name: "Space Peak", url: abs("/"), description: DESCRIPTION, slogan: TAGLINE,
     logo: abs("/art/crest-384.webp"), image: abs("/art/space-peak.jpg"), areaServed: { "@id": PLACE_ID },
     sameAs: ["https://github.com/Colorado-Startups/space-peak"],
-    sponsor: [
+    // "Built jointly by" (brand decision 76, which replaced "Supported by"). schema.org's creator is for creative works;
+    // founder is the Organization property for who built one (schema.org/founder, read 2026-12-07).
+    founder: [
       { "@type": "Organization", name: "Colorado Startups", url: "https://coloradostartups.org" },
-      { "@type": "Organization", name: "Colorado Compute" },
+      { "@type": "Organization", name: "Colorado Compute", url: "https://coloradoai.us" },
     ],
   },
   region(),

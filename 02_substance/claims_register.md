@@ -96,7 +96,7 @@ Notes the table cannot hold:
 
 ## The Colorado Startups region loop
 
-These rows record the website's definition, not this repository's. On coloradostartups.org, "Space Peak" is also the Colorado Startups region for Colorado Springs and Fountain. That region is a loop of major roads. It is not a launch complex and says nothing about where a mass driver would go. The map draws it as its own layer. spacepeak.co now labels its region Southern Colorado (brand plan §7). Its loop and towns wait for Paul's word.
+These rows record the website's definition, not this repository's. On coloradostartups.org, "Space Peak" is also the Colorado Startups region for Colorado Springs and Fountain. That region is a loop of major roads. It is not a launch complex and says nothing about where a mass driver would go. The map draws it as its own layer. spacepeak.co now labels its region Southern Colorado ([brand plan §7](https://github.com/Colorado-Startups/brand/blob/97932f439f6b894b3d804374d674f4b99b20936e/docs/brand-update/plan-r4.md#7-regions-symbols-3d-and-motion)). Its loop and towns wait for Paul's word.
 
 Every row cites one source: `Colorado-Startups/coloradostartups.org`, [data/geo/regions.geojson](https://github.com/Colorado-Startups/coloradostartups.org/blob/37232431f9bab6a2a3cb2e09701642f40b446187/data/geo/regions.geojson), feature `space-peak`, at commit `37232431f9bab6a2a3cb2e09701642f40b446187`. That repository's [data/geo/README.md](https://github.com/Colorado-Startups/coloradostartups.org/blob/37232431f9bab6a2a3cb2e09701642f40b446187/data/geo/README.md) says the loop is traced from US Census TIGERweb road lines and was measured on 2026-11-15.
 

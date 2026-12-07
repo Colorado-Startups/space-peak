@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T19:10:34.107Z",
-  "commit": "dde092832a920edfed523ffad0996183b21c90e0",
+  "generated_at": "2026-12-07T20:02:03.094Z",
+  "commit": "445a3a65736dfa02f1db478090dd39e51dd6d1dc",
   "mode": "local",
   "collectors": [
     "deploy",
@@ -891,7 +891,7 @@
         }
       ],
       "source": "gh api graphql: repository.issues (open: issueType, labels); on a user's repo, labels",
-      "read_at": "2026-12-07T19:10:28.652Z",
+      "read_at": "2026-12-07T20:01:57.839Z",
       "unit": "bugs"
     },
     "issues.parked_open": {
@@ -903,7 +903,7 @@
         }
       ],
       "source": "state: gh api graphql: repository.issues (open: createdAt, issueType), against params.issue_types and params.park_hours",
-      "read_at": "2026-12-07T19:10:28.652Z",
+      "read_at": "2026-12-07T20:01:57.839Z",
       "unit": "issues"
     },
     "issues.area_labeled": {
@@ -921,13 +921,13 @@
         }
       ],
       "source": "gh api graphql: repository.issues (labels)",
-      "read_at": "2026-12-07T19:10:32.012Z",
+      "read_at": "2026-12-07T20:02:00.416Z",
       "unit": "%"
     },
     "issues.stray_labels": {
       "value": 0,
       "source": "state: gh api repos/Colorado-Startups/space-peak/labels (archived_at) and gh api graphql: repository.labels (issues and pullRequests totalCount), against params.bug_label and params.area_labels",
-      "read_at": "2026-12-07T19:10:28.507Z",
+      "read_at": "2026-12-07T20:01:57.651Z",
       "unit": "labels"
     },
     "issues.intake_ready": {
@@ -950,7 +950,7 @@
         }
       ],
       "source": "state: .github/ISSUE_TEMPLATE, each YAML issue form parsed (name, description, body, type) and config.yml (blank_issues_enabled); the type check is against params.issue_types",
-      "read_at": "2026-12-07T19:10:27.675Z",
+      "read_at": "2026-12-07T20:01:56.764Z",
       "unit": "%"
     },
     "issues.closed_by_pr": {
@@ -968,7 +968,7 @@
         }
       ],
       "source": "gh api graphql: repository.issues, last 20 bugs closed as completed (issueType; on a user's repo, labels; ClosedEvent closer)",
-      "read_at": "2026-12-07T19:10:32.012Z",
+      "read_at": "2026-12-07T20:02:00.416Z",
       "unit": "%"
     },
     "issues.reopened": {
@@ -986,7 +986,7 @@
         }
       ],
       "source": "gh api graphql: repository.issues, last 20 closed as completed (REOPENED_EVENT)",
-      "read_at": "2026-12-07T19:10:32.012Z",
+      "read_at": "2026-12-07T20:02:00.416Z",
       "unit": "%"
     },
     "issues.latest_close_hours": {
@@ -999,7 +999,7 @@
         }
       ],
       "source": "gh api graphql: repository.issues, the latest closed as completed (createdAt, closedAt)",
-      "read_at": "2026-12-07T19:10:32.012Z",
+      "read_at": "2026-12-07T20:02:00.416Z",
       "unit": "hours"
     },
     "issues.oldest_open_days": {
@@ -1011,7 +1011,7 @@
         }
       ],
       "source": "gh api graphql: repository.issues (open)",
-      "read_at": "2026-12-07T19:10:32.012Z",
+      "read_at": "2026-12-07T20:02:00.416Z",
       "unit": "days"
     },
     "issues.latest_card_words": {
@@ -1029,7 +1029,7 @@
         }
       ],
       "source": "gh api graphql: of the 20 newest issues (body), the latest with a body; words outside tables, fenced code and diagrams, inline code and HTML comments (proseWords in github.mjs)",
-      "read_at": "2026-12-07T19:10:28.474Z",
+      "read_at": "2026-12-07T20:01:57.270Z",
       "unit": "words"
     },
     "issues.card_visual_share": {
@@ -1047,7 +1047,7 @@
         }
       ],
       "source": "gh api graphql: the 20 newest issues (body); the share with a table, a diagram GitHub draws (Mermaid, GeoJSON, TopoJSON, STL) or an image (hasVisual in github.mjs)",
-      "read_at": "2026-12-07T19:10:28.474Z",
+      "read_at": "2026-12-07T20:01:57.270Z",
       "unit": "%"
     },
     "issues.milestones_off_track": {
@@ -1075,7 +1075,7 @@
         }
       ],
       "source": "state: gh api repos/Colorado-Startups/space-peak/milestones?state=open (due_on, open_issues, closed_issues), against the read time",
-      "read_at": "2026-12-07T19:10:28.060Z",
+      "read_at": "2026-12-07T20:01:57.194Z",
       "unit": "milestones"
     },
     "pull_requests.green_at_head": {
@@ -1098,7 +1098,7 @@
         }
       ],
       "source": "gh api graphql: last 20 merged pullRequests (head statusCheckRollup: SUCCESS, or each check's latest run passed)",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "%"
     },
     "pull_requests.reviewed": {
@@ -1121,7 +1121,7 @@
         }
       ],
       "source": "gh api graphql: last 20 merged pullRequests (headRefOid, mergedAt; reviews' commit.oid, submittedAt, author type; members' Review: MERGE|BLOCK at <sha> comments)",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "%"
     },
     "pull_requests.fixed_after_review": {
@@ -1144,13 +1144,13 @@
         }
       ],
       "source": "gh api graphql: last 20 merged pullRequests (headRefOid; reviews' commit.oid, submittedAt, author type; members' Review: MERGE|BLOCK at <sha> comments)",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "%"
     },
     "pull_requests.reverted": {
       "value": 0,
       "source": "gh api graphql: last 20 merged pullRequests (title, mergedAt); a revert is titled Revert \"<title>\"",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "PRs"
     },
     "pull_requests.commits_via_pr": {
@@ -1168,21 +1168,21 @@
         }
       ],
       "source": "gh api graphql: last 20 commits on the default branch (associatedPullRequests)",
-      "read_at": "2026-12-07T19:10:28.453Z",
+      "read_at": "2026-12-07T20:01:57.539Z",
       "unit": "%"
     },
     "pull_requests.merged_off_default": {
       "value": 0,
       "source": "gh api graphql: last 20 merged pullRequests (baseRefName, baseRepository.defaultBranchRef.name, stack)",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "PRs"
     },
     "pull_requests.latest_body_words": {
-      "value": 6,
+      "value": 13,
       "detail": [
         {
-          "label": "#270",
-          "value": 6,
+          "label": "#272",
+          "value": 13,
           "unit": "words"
         },
         {
@@ -1192,7 +1192,7 @@
         }
       ],
       "source": "gh api graphql: of the last 20 merged pullRequests (body), the latest with a description; words outside tables, fenced code and diagrams, inline code and HTML comments (proseWords in github.mjs)",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "words"
     },
     "pull_requests.body_table_share": {
@@ -1210,15 +1210,15 @@
         }
       ],
       "source": "gh api graphql: last 20 merged pullRequests (body), the share with a markdown table outside fenced code (hasTable in github.mjs)",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "%"
     },
     "pull_requests.linked_issue_share": {
-      "value": 80,
+      "value": 70,
       "detail": [
         {
           "label": "linking an issue",
-          "value": 16,
+          "value": 14,
           "unit": ""
         },
         {
@@ -1228,38 +1228,38 @@
         }
       ],
       "source": "gh api graphql: the body of each of the last 20 merged pullRequests (N = 20, a template choice: enough for a median, few enough that new merges replace them); a closing keyword (close, fix or resolve) or Part of before an issue reference, outside fenced blocks (linksIssue in github.mjs)",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "%"
     },
     "pull_requests.issue_before_pr_share": {
-      "value": 91.7,
+      "value": 90,
       "detail": [
         {
           "label": "issue first",
-          "value": 11,
+          "value": 9,
           "unit": ""
         },
         {
           "label": "merged PRs that close an issue",
-          "value": 12,
+          "value": 10,
           "unit": ""
         }
       ],
       "source": "gh api graphql: the last 20 merged pullRequests (createdAt, author, closingIssuesReferences' createdAt): of those that close an issue, the share whose every issue was created before the PR opened; Dependabot's left out",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "%"
     },
     "pull_requests.latest_lines": {
-      "value": 5,
+      "value": 205,
       "detail": [
         {
-          "label": "#270",
-          "value": 5,
+          "label": "#272",
+          "value": 205,
           "unit": "lines"
         },
         {
           "label": "lockfile and snapshot lines left out",
-          "value": 0,
+          "value": 191,
           "unit": "lines"
         },
         {
@@ -1269,7 +1269,7 @@
         }
       ],
       "source": "gh api graphql: the latest merged pullRequest (additions, deletions, files, mergeCommit); git diff of its merge commit for moved lines",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "lines"
     },
     "pull_requests.over_400_lines": {
@@ -1287,19 +1287,19 @@
         }
       ],
       "source": "gh api graphql: last 20 merged pullRequests (additions, deletions, files, mergeCommit); git diff of each merge commit for moved lines",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "%"
     },
     "pull_requests.latest_merge_hours": {
-      "value": 0.1,
+      "value": 0.7,
       "detail": [
         {
-          "label": "#270, open to merge",
-          "value": 0.1
+          "label": "#272, open to merge",
+          "value": 0.7
         },
         {
           "label": "open to all green",
-          "value": 0.1
+          "value": 0.7
         },
         {
           "label": "all green to review",
@@ -1311,12 +1311,22 @@
         }
       ],
       "source": "gh api graphql: the latest merged pullRequest (createdAt, mergedAt; head check times; reviews)",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "hours"
     },
     "pull_requests.green_to_merge_minutes": {
       "value": 0.1,
       "detail": [
+        {
+          "label": "#272",
+          "value": 0.1,
+          "unit": "minutes"
+        },
+        {
+          "label": "#271",
+          "value": 0.1,
+          "unit": "minutes"
+        },
         {
           "label": "#270",
           "value": 0.1,
@@ -1356,20 +1366,10 @@
           "label": "#261",
           "value": 0.1,
           "unit": "minutes"
-        },
-        {
-          "label": "#257",
-          "value": 0.1,
-          "unit": "minutes"
-        },
-        {
-          "label": "#260",
-          "value": 0.1,
-          "unit": "minutes"
         }
       ],
       "source": "gh api graphql: the last 10 merged pullRequests (N = 10, a template choice), median of mergedAt minus the last check's completion on the merged head, for each PR whose head rollup is SUCCESS",
-      "read_at": "2026-12-07T19:10:30.409Z",
+      "read_at": "2026-12-07T20:01:59.525Z",
       "unit": "minutes"
     },
     "pull_requests.open_now": {
@@ -1393,7 +1393,7 @@
         }
       ],
       "source": "gh api graphql: open pullRequests (createdAt)",
-      "read_at": "2026-12-07T19:10:27.981Z",
+      "read_at": "2026-12-07T20:01:57.244Z",
       "unit": "PRs"
     },
     "pull_requests.green_waiting_minutes": {
@@ -1406,13 +1406,13 @@
         }
       ],
       "source": "gh api graphql: open pullRequests (isDraft, author; head statusCheckRollup and check times; reviews, reviewDecision, reviewRequests; members' Review: MERGE|BLOCK at <sha> comments)",
-      "read_at": "2026-12-07T19:10:27.981Z",
+      "read_at": "2026-12-07T20:01:57.244Z",
       "unit": "minutes"
     },
     "pull_requests.conflicting": {
       "value": 0,
       "source": "gh api graphql: open pullRequests (mergeable), read again after 5 s while GitHub is still computing it",
-      "read_at": "2026-12-07T19:10:27.981Z",
+      "read_at": "2026-12-07T20:01:57.244Z",
       "unit": "PRs"
     },
     "pull_requests.oldest_open_days": {
@@ -1425,14 +1425,14 @@
         }
       ],
       "source": "gh api graphql: open pullRequests (createdAt)",
-      "read_at": "2026-12-07T19:10:27.981Z",
+      "read_at": "2026-12-07T20:01:57.244Z",
       "unit": "days"
     },
     "pull_requests.dependabot_open": {
       "value": 0,
       "detail": [],
       "source": "gh api graphql: open pullRequests (author dependabot, labels)",
-      "read_at": "2026-12-07T19:10:27.981Z",
+      "read_at": "2026-12-07T20:01:57.244Z",
       "unit": "PRs"
     },
     "actions.pinned_share": {
@@ -1448,7 +1448,7 @@
         }
       ],
       "source": ".github/workflows/*.yml (jobs.*.uses and jobs.*.steps[].uses, parsed as YAML) and the uses: lines .github/workflows/actions.lock records for each",
-      "read_at": "2026-12-07T19:10:27.676Z",
+      "read_at": "2026-12-07T20:01:56.765Z",
       "unit": "%"
     },
     "actions.permissions_share": {
@@ -1466,7 +1466,7 @@
         }
       ],
       "source": ".github/workflows/*.yml (permissions: blocks)",
-      "read_at": "2026-12-07T19:10:27.676Z",
+      "read_at": "2026-12-07T20:01:56.765Z",
       "unit": "%"
     },
     "actions.locked_share": {
@@ -1479,7 +1479,7 @@
         }
       ],
       "source": ".github/workflows/actions.lock (workflows) against each .github/workflows/*.yml that calls an outside action in a step; a workflow whose every outside action is pinned to a full 40-character commit SHA counts too, as the SHA is as fixed as a recorded commit",
-      "read_at": "2026-12-07T19:10:27.676Z",
+      "read_at": "2026-12-07T20:01:56.765Z",
       "unit": "%"
     },
     "actions.cache_storage_pct": {
@@ -1502,7 +1502,7 @@
         }
       ],
       "source": "state: gh api repos/Colorado-Startups/space-peak/actions/cache/usage (active_caches_size_in_bytes) against actions/cache/storage-limit (max_cache_size_gb), else params.cache_limit_gb",
-      "read_at": "2026-12-07T19:10:28.875Z",
+      "read_at": "2026-12-07T20:01:57.908Z",
       "unit": "%"
     },
     "projects.cards_by_column": {
@@ -1518,15 +1518,11 @@
         },
         {
           "label": "Done",
-          "value": 40
+          "value": 42
         },
         {
           "label": "Ideas",
-          "value": 9
-        },
-        {
-          "label": "Doing",
-          "value": 1
+          "value": 8
         },
         {
           "label": "Next",
@@ -1538,15 +1534,15 @@
         }
       ],
       "source": "gh api graphql: repositoryOwner.projectsV2 \"Space Peak\" items (Status, linked pull requests and their state)",
-      "read_at": "2026-12-07T19:10:29.988Z",
+      "read_at": "2026-12-07T20:01:59.526Z",
       "unit": "cards"
     },
     "projects.done_with_pr": {
-      "value": 95,
+      "value": 95.2,
       "detail": [
         {
           "label": "with a merged PR",
-          "value": 38,
+          "value": 40,
           "unit": ""
         },
         {
@@ -1561,7 +1557,7 @@
         }
       ],
       "source": "gh api graphql: repositoryOwner.projectsV2 \"Space Peak\" done items (linked pull requests), less those whose body starts with the sync marker <!-- quality-metric: id -->",
-      "read_at": "2026-12-07T19:10:29.988Z",
+      "read_at": "2026-12-07T20:01:59.526Z",
       "unit": "%"
     },
     "projects.workflows_on": {
@@ -1589,42 +1585,42 @@
         }
       ],
       "source": "gh api graphql: repositoryOwner.projectsV2 \"Space Peak\" workflows (enabled), against params.project_workflows",
-      "read_at": "2026-12-07T19:10:29.988Z",
+      "read_at": "2026-12-07T20:01:59.526Z",
       "unit": "%"
     },
     "projects.cards_at_a_glance": {
-      "value": 0,
+      "value": 100,
       "detail": [
         {
           "label": "with a picture",
-          "value": 0,
+          "value": 9,
           "unit": ""
         },
         {
           "label": "within 75 words",
-          "value": 11,
+          "value": 9,
           "unit": ""
         },
         {
           "label": "open cards",
-          "value": 11,
+          "value": 9,
           "unit": ""
         }
       ],
       "source": "gh api graphql: repositoryOwner.projectsV2 \"Space Peak\" open draft and issue cards (body): a picture (hasPicture) and at most params.card_words words of prose (proseWords)",
-      "read_at": "2026-12-07T19:10:29.988Z",
+      "read_at": "2026-12-07T20:01:59.526Z",
       "unit": "%"
     },
     "projects.bug_cards": {
       "value": 0,
       "source": "gh api graphql: repositoryOwner.projectsV2 \"Space Peak\" open issue cards (labels, issueType), against params.bug_label and params.issue_types",
-      "read_at": "2026-12-07T19:10:29.988Z",
+      "read_at": "2026-12-07T20:01:59.526Z",
       "unit": "cards"
     },
     "projects.closed_not_done": {
       "value": 0,
       "source": "gh api graphql: repositoryOwner.projectsV2 \"Space Peak\" issue cards (issue state, Status)",
-      "read_at": "2026-12-07T19:10:29.988Z",
+      "read_at": "2026-12-07T20:01:59.526Z",
       "unit": "cards"
     },
     "projects.oldest_doing_days": {
@@ -1637,38 +1633,38 @@
         }
       ],
       "source": "gh api graphql: repositoryOwner.projectsV2 \"Space Peak\" items in the in-progress column (Status updatedAt)",
-      "read_at": "2026-12-07T19:10:29.988Z",
+      "read_at": "2026-12-07T20:01:59.526Z",
       "unit": "days"
     },
     "projects.latest_cycle_hours": {
-      "value": 0.1,
+      "value": 0.8,
       "detail": [
         {
           "label": "done 2026-12-07",
-          "value": 0.1,
+          "value": 0.8,
           "unit": "hours"
         }
       ],
       "source": "gh api graphql: repositoryOwner.projectsV2 \"Space Peak\" the latest done item with a linked PR (Status updatedAt, linked PR createdAt)",
-      "read_at": "2026-12-07T19:10:29.988Z",
+      "read_at": "2026-12-07T20:01:59.526Z",
       "unit": "hours"
     },
     "security.policy_on": {
       "value": 1,
       "source": "gh api graphql: repository.isSecurityPolicyEnabled (a SECURITY.md in the repo, or the organization's)",
-      "read_at": "2026-12-07T19:10:28.068Z",
+      "read_at": "2026-12-07T20:01:57.238Z",
       "unit": "on/off"
     },
     "security.dependabot_alerts_on": {
       "value": 1,
       "source": "gh api graphql: repository.hasVulnerabilityAlertsEnabled",
-      "read_at": "2026-12-07T19:10:28.050Z",
+      "read_at": "2026-12-07T20:01:57.264Z",
       "unit": "on/off"
     },
     "security.code_scanning_on": {
       "value": 1,
       "source": "gh api repos/Colorado-Startups/space-peak/code-scanning/default-setup (state) and code-scanning/analyses",
-      "read_at": "2026-12-07T19:10:28.164Z",
+      "read_at": "2026-12-07T20:01:57.308Z",
       "unit": "on/off"
     },
     "security.secret_scanning_on": {
@@ -1686,7 +1682,7 @@
         }
       ],
       "source": "gh api repos/Colorado-Startups/space-peak (security_and_analysis: secret_scanning and secret_scanning_push_protection)",
-      "read_at": "2026-12-07T19:10:28.136Z",
+      "read_at": "2026-12-07T20:01:57.255Z",
       "unit": "on/off"
     },
     "security.code_quality_on": {
@@ -1699,7 +1695,7 @@
         }
       ],
       "source": "gh api repos/Colorado-Startups/space-peak/code-quality/setup (state); where a read-only token is refused it, the findings call answering (code-quality/findings)",
-      "read_at": "2026-12-07T19:10:28.179Z",
+      "read_at": "2026-12-07T20:01:57.301Z",
       "unit": "on/off"
     },
     "security.dependabot_open": {
@@ -1723,17 +1719,17 @@
         }
       ],
       "source": "gh api repos/Colorado-Startups/space-peak/dependabot/alerts --paginate (open alerts that are vulnerabilities, by security_advisory.severity; malware left out)",
-      "read_at": "2026-12-07T19:10:28.446Z",
+      "read_at": "2026-12-07T20:01:57.311Z",
       "unit": "alerts"
     },
     "security.malware_open": {
       "value": 0,
       "source": "gh api repos/Colorado-Startups/space-peak/dependabot/alerts --paginate (open alerts whose security_advisory.classification is malware)",
-      "read_at": "2026-12-07T19:10:28.446Z",
+      "read_at": "2026-12-07T20:01:57.311Z",
       "unit": "alerts"
     },
     "security.code_scanning_open": {
-      "value": 1,
+      "value": 0,
       "detail": [
         {
           "label": "critical",
@@ -1741,7 +1737,7 @@
         },
         {
           "label": "high",
-          "value": 1
+          "value": 0
         },
         {
           "label": "medium",
@@ -1753,14 +1749,14 @@
         }
       ],
       "source": "gh api repos/Colorado-Startups/space-peak/code-scanning/alerts --paginate (open alerts, by rule.security_severity_level or rule.severity)",
-      "read_at": "2026-12-07T19:10:29.025Z",
+      "read_at": "2026-12-07T20:01:57.829Z",
       "unit": "alerts"
     },
     "security.secret_scanning_open": {
       "value": 0,
       "detail": [],
       "source": "gh api repos/Colorado-Startups/space-peak/secret-scanning/alerts --paginate (open alerts, by secret_type_display_name)",
-      "read_at": "2026-12-07T19:10:28.761Z",
+      "read_at": "2026-12-07T20:01:57.807Z",
       "unit": "alerts"
     },
     "security.last_analysis_hours": {
@@ -1773,7 +1769,7 @@
         }
       ],
       "source": "gh api repos/Colorado-Startups/space-peak/code-scanning/analyses?per_page=1: the newest analysis on any ref, hours from its created_at to read time",
-      "read_at": "2026-12-07T19:10:28.548Z",
+      "read_at": "2026-12-07T20:01:57.759Z",
       "unit": "hours"
     },
     "security.code_quality_open": {
@@ -1806,7 +1802,7 @@
         }
       ],
       "source": "HEAD https://spacepeak.co/",
-      "read_at": "2026-12-07T19:10:27.849Z",
+      "read_at": "2026-12-07T20:01:57.028Z",
       "unit": "of 4"
     },
     "security.token_default_read": {
@@ -1824,7 +1820,7 @@
         }
       ],
       "source": "gh api repos/Colorado-Startups/space-peak/actions/permissions/workflow (default_workflow_permissions, can_approve_pull_request_reviews)",
-      "read_at": "2026-12-07T19:10:28.457Z",
+      "read_at": "2026-12-07T20:01:57.668Z",
       "unit": "on/off"
     },
     "security.actions_policy_share": {
@@ -1842,13 +1838,13 @@
         }
       ],
       "source": "gh api repos/Colorado-Startups/space-peak/actions/permissions (allowed_actions, sha_pinning_required)",
-      "read_at": "2026-12-07T19:10:28.644Z",
+      "read_at": "2026-12-07T20:01:57.718Z",
       "unit": "%"
     },
     "security.prt_head_checkouts": {
       "value": 0,
       "source": ".github/workflows/*.yml: jobs of a pull_request_target or workflow_run workflow that check out the pull request's code: an actions/checkout of its head ref or repo, gh pr checkout, or a git fetch or checkout of refs/pull/*",
-      "read_at": "2026-12-07T19:10:27.676Z",
+      "read_at": "2026-12-07T20:01:56.765Z",
       "unit": "jobs"
     },
     "security.dependabot_cooldown": {
@@ -1866,7 +1862,7 @@
         }
       ],
       "source": ".github/dependabot.yml: updates[].cooldown, the shortest of default-days and semver-*-days, against params.cooldown_days",
-      "read_at": "2026-12-07T19:10:27.675Z",
+      "read_at": "2026-12-07T20:01:56.764Z",
       "unit": "%"
     },
     "security.lockfile_registry_share": {
@@ -1879,7 +1875,7 @@
         }
       ],
       "source": "package-lock.json at the root: each package's resolved URL against params.registries, parsed: https, the registry's host, under its path",
-      "read_at": "2026-12-07T19:10:27.675Z",
+      "read_at": "2026-12-07T20:01:56.764Z",
       "unit": "%"
     },
     "security.young_lockfile_packages": {
@@ -1902,7 +1898,7 @@
         }
       ],
       "source": "package-lock.json at the root against itself params.cooldown_days ago (git); for each entry added since on an allowed registry, a HEAD of its download for Last-Modified, then the registry's full document only where that is recent; no redirects, at most params.max_registry_reads requests",
-      "read_at": "2026-12-07T19:10:28.247Z",
+      "read_at": "2026-12-07T20:01:57.297Z",
       "unit": "packages"
     },
     "security.threat_model_current": {
@@ -1925,38 +1921,33 @@
         }
       ],
       "source": "gh api graphql: the last 20 merged pullRequests: a head check run from an app in params.review_apps named like params.security_review, a review or comment by a Bot in params.review_authors whose first line starts with it, or a pinned-SHA Review: MERGE verdict",
-      "read_at": "2026-12-07T19:10:33.684Z",
+      "read_at": "2026-12-07T20:02:02.631Z",
       "unit": "%"
     },
     "security.latest_fix_days": {
       "value": 0,
       "detail": [
         {
-          "label": "latest fix: Dependabot",
+          "label": "latest fix: code scanning",
           "value": 0,
           "unit": "days"
         }
       ],
       "source": "gh api dependabot/alerts (fixed_at), and code-scanning/alerts (fixed_at) and secret-scanning/alerts (resolved_at, revoked) while those features are on: the latest fixed alert, days from created_at",
-      "read_at": "2026-12-07T19:10:29.065Z",
+      "read_at": "2026-12-07T20:01:57.829Z",
       "unit": "days"
     },
     "security.oldest_open_alert_days": {
       "value": 0,
       "detail": [
         {
-          "label": "oldest: code scanning",
+          "label": "open alerts",
           "value": 0,
-          "unit": "days"
-        },
-        {
-          "label": "open alerts read",
-          "value": 1,
           "unit": ""
         }
       ],
       "source": "gh api dependabot/alerts, and code-scanning/alerts and secret-scanning/alerts while those features are on, and code-quality/findings unless it answers that code quality is off: the oldest open one's age at read time",
-      "read_at": "2026-12-07T19:10:29.683Z",
+      "read_at": "2026-12-07T20:01:58.306Z",
       "unit": "days"
     },
     "security.variable_api_secrets": {
@@ -1969,7 +1960,7 @@
         }
       ],
       "source": "state: .github/workflows/*.yml scanned for params.variable_api_secrets references under secrets.<NAME>",
-      "read_at": "2026-12-07T19:10:27.676Z",
+      "read_at": "2026-12-07T20:01:56.765Z",
       "unit": "workflows"
     },
     "settings.main_protected": {
@@ -1997,7 +1988,7 @@
         }
       ],
       "source": "gh api repos/Colorado-Startups/space-peak/branches/{branch}/protection and repos/Colorado-Startups/space-peak/rules/branches/{branch}, {branch} the default branch: a pull request required, force pushes blocked, deletion blocked",
-      "read_at": "2026-12-07T19:10:29.407Z",
+      "read_at": "2026-12-07T20:01:58.226Z",
       "unit": "on/off"
     },
     "settings.required_checks": {
@@ -2015,13 +2006,13 @@
         }
       ],
       "source": "gh api repos/Colorado-Startups/space-peak/branches/{branch}/protection and repos/Colorado-Startups/space-peak/rules/branches/{branch} (required_status_checks), {branch} the default branch",
-      "read_at": "2026-12-07T19:10:29.407Z",
+      "read_at": "2026-12-07T20:01:58.226Z",
       "unit": "checks"
     },
     "settings.dependabot_security_updates": {
       "value": 1,
       "source": "gh api repos/Colorado-Startups/space-peak (security_and_analysis.dependabot_security_updates)",
-      "read_at": "2026-12-07T19:10:28.136Z",
+      "read_at": "2026-12-07T20:01:57.255Z",
       "unit": "on/off"
     },
     "settings.pages_private": {
@@ -2044,7 +2035,7 @@
         }
       ],
       "source": ".github/dependabot.yml (updates[].groups)",
-      "read_at": "2026-12-07T19:10:27.675Z",
+      "read_at": "2026-12-07T20:01:56.764Z",
       "unit": "%"
     },
     "discussions.unanswered_old": {
@@ -2062,7 +2053,7 @@
         }
       ],
       "source": "state: gh api graphql: repository.discussions (open: createdAt, isAnswered, category.isAnswerable), against params.discussion_days",
-      "read_at": "2026-12-07T19:10:28.804Z",
+      "read_at": "2026-12-07T20:01:58.034Z",
       "unit": "questions"
     },
     "discussions.oldest_unanswered_hours": {
@@ -2075,7 +2066,7 @@
         }
       ],
       "source": "state: gh api graphql: repository.discussions (open: createdAt, isAnswered, category.isAnswerable), the oldest unanswered in an answerable category, age at read time; 0 when none",
-      "read_at": "2026-12-07T19:10:28.804Z",
+      "read_at": "2026-12-07T20:01:58.034Z",
       "unit": "hours"
     },
     "discussions.comments_to_answer": {

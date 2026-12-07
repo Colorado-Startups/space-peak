@@ -20,4 +20,6 @@
   .live-status { margin: 0 0 var(--s-4); color: var(--c-text-dim); }
   .live-status:empty { margin: 0; }
   .live-map { height: min(70vh, 36rem); margin-block-end: var(--s-5); border: var(--line-hair) solid var(--c-rule); background: var(--c-surface); }
+  /* MapLibre's credit links are 75% black, which the rendered audit found (issue 231): they take the page's navy. */
+  .live-map :global(.maplibregl-ctrl-attrib a) { color: var(--c-text); }
 </style>

@@ -5,9 +5,9 @@ import { JSDOM } from "jsdom";
 
 /** --t-step--1 (0.9375rem) in px: the one type size inside a chart. */
 export const CHART_PX = 15;
-/** Lead is granite pink; the four kind colours; yellow marks a speculative figure; muted is the rest. */
+/** Lead is the region ink, Columbine; the four kind colours; yellow marks a speculative figure; muted is the rest. */
 const TONES = {
-  lead: "var(--c-region-space-peak)",
+  lead: "var(--cs-region-ink)",
   blue: "var(--c-kind-blue)",
   green: "var(--c-kind-green)",
   purple: "var(--c-kind-purple)",

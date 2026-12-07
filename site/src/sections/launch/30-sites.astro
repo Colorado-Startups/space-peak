@@ -38,7 +38,7 @@ const { width, height } = frame("south");
   .sites-ranking { display: grid; gap: var(--s-3); }
   .sites-ranking > p { margin: 0; font-weight: 700; }
   .sites-ranked { counter-reset: rank; display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; max-width: none; }
-  .site-card { padding: var(--s-4); border: var(--line-hair) solid var(--c-rule); border-inline-start: var(--line-bold) solid var(--c-region-space-peak); border-radius: var(--r-card); }
+  .site-card { padding: var(--s-4); border: var(--line-hair) solid var(--c-rule); border-inline-start: var(--line-bold) solid var(--cs-region-ink); border-radius: var(--r-card); }
   /* The rank is drawn, not written: a numeral from a CSS counter. The list's own order says it to a screen reader. */
   .sites-ranked .site-card { counter-increment: rank; }
   .sites-ranked :global(h3)::before {

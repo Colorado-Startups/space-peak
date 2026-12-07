@@ -88,9 +88,10 @@ describe("css scan", () => {
     for (const v of ["--font-display", "--font-body"]) expect(layout).toContain(`<Font cssVariable="${v}"`);
   });
 
-  it("text-dim is neutral grey, not blue", () => {
-    const hex = read("src/styles/space-peak.css").match(/--c-text-dim:\s*#([0-9A-Fa-f]{6})/)![1];
+  it("text-dim is the brand's navy-tinted one, never a pure grey (issue 231)", () => {
+    expect(read("src/styles/space-peak.css")).not.toMatch(/--c-text-dim:/);
+    const hex = read("src/styles/tokens.css").match(/--c-text-dim:\s*#([0-9A-Fa-f]{6})/)![1];
     const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
-    expect(r === g && g === b).toBe(true);
+    expect(r === g && g === b).toBe(false);
   });
 });

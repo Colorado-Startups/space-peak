@@ -6,7 +6,7 @@ main > section { margin-block-end: var(--s-7); }
 
 /* The flow: boxes stacked with a chevron down between them, then one row with a chevron right. */
 .flow { display: grid; gap: var(--s-5); max-width: none; padding: 0; list-style: none; }
-.flow li { position: relative; display: grid; gap: var(--s-1); align-content: start; padding: var(--s-4); border: var(--line-edge) solid var(--c-region-space-peak); border-radius: var(--r-card); }
+.flow li { position: relative; display: grid; gap: var(--s-1); align-content: start; padding: var(--s-4); border: var(--line-edge) solid var(--cs-region-ink); border-radius: var(--r-card); }
 .flow li:not(:last-child)::after { content: ""; position: absolute; inset-block-start: 100%; inset-inline-start: 50%; inline-size: var(--s-3); block-size: var(--s-3); margin: var(--s-1) 0 0 calc(var(--s-3) / -2); border-inline-end: var(--line-bold) solid var(--c-text); border-block-end: var(--line-bold) solid var(--c-text); transform: rotate(45deg); }
 .flow .n { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--s-6); block-size: var(--s-6); border-radius: 50%; background: var(--c-region-space-peak); color: var(--c-on-region-space-peak); font-weight: 700; }
 .flow .step { font-weight: 700; }

@@ -10,7 +10,6 @@ export const SUMMIT = [372, 30] as const;
 export const STAR = [668, 16] as const;
 const STAR_R = 10;
 
-
 const n = (v: number) => String(Math.round(v * 10) / 10);
 
 /** A five-point star centred on STAR, point up. */

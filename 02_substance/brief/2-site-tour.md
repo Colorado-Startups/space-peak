@@ -6,7 +6,7 @@ From the [Space Peak concept brief](../Space-Peak-Concept-Brief.md), a speculati
 
 Selection criteria, in priority order: **southern latitude** (more free spin from Earth's rotation), **clean east/southeast firing lane over empty land**, **good granite**, **road/rail access**, **fewest stakeholders**.
 
-*Every land status, ownership and firing-lane claim in this table is unverified (claims register S-01 to S-21). The exceptions are the Pikes Peak landmark (S-16), the Crestones land status (S-18) and Blanca's sacred status (S-20). Culebra has two more: its place as Colorado's southernmost 14er (S-05, corrected) and its single private owner (S-06). Every elevation was read on the date beside it, in feet above NAVD 88, and its register row cites the source. For the Spanish Peaks it is West Spanish Peak's, and for the Crestones it is Crestone Peak's.*
+*Every land status, ownership and firing-lane claim in this table is unverified (claims register S-01 to S-21). The exceptions are the Pikes Peak landmark (S-16), the Crestones land status (S-18) and Blanca's sacred status (S-20). Greenhorn and the Spanish Peaks lie in federal wilderness (S-03, S-09). Culebra has two more: its place as Colorado's southernmost 14er (S-05, corrected) and its single private owner (S-06). Every elevation was read on the date beside it, in feet above NAVD 88, and its register row cites the source. For the Spanish Peaks it is West Spanish Peak's, and for the Crestones it is Crestone Peak's.*
 
 | Site | Elev (ft) | Why it's interesting | The veto |
 |---|---|---|---|

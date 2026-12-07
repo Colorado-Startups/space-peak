@@ -143,6 +143,28 @@ def is_exempt(rules, path):
     return False
 
 
+def prose_lines(text):
+    """Each (line_no, raw line) of a Markdown text outside its ``` and ~~~ fences."""
+    in_fence = False
+    for line_no, raw in enumerate(text.splitlines(), start=1):
+        if raw.strip().startswith(("```", "~~~")):
+            in_fence = not in_fence
+        elif not in_fence:
+            yield line_no, raw
+
+
+def report(path, findings):
+    """Print one file's findings and its FAIL and WARN counts, or that it is clean. Line 0 is the whole file."""
+    if not findings:
+        print(f"{path}: clean")
+        return
+    for line_no, severity, check, message in findings:
+        loc = f"{path}:{line_no}" if line_no else path
+        print(f"{loc}: {severity} [{check}] {message}")
+    fails = sum(1 for f in findings if f[1] == "FAIL")
+    print(f"{path}: {fails} FAIL, {len(findings) - fails} WARN")
+
+
 def run_guarded(main_fn, argv=None):
     """Wrap a checker's main so InfraError becomes EXIT_INFRA, not a finding."""
     try:

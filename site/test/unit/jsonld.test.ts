@@ -29,8 +29,11 @@ describe("JSON-LD", () => {
   it("every page names Space Peak, the two who built it jointly, and its region", () => {
     const nodes = graph(blocks[0][1]);
     const org = nodes.find((n) => n["@id"] === ORG_ID)!;
+    const web = nodes.find((n) => n["@type"] === "WebSite")!;
+    // They built the site (decision 76): its creator. Neither sponsor nor founder, which no source says.
     expect(org.sponsor).toBeUndefined();
-    expect((org.founder as Node[]).map((s) => [s.name, s.url])).toEqual([
+    expect(org.founder).toBeUndefined();
+    expect((web.creator as Node[]).map((s) => [s.name, s.url])).toEqual([
       ["Colorado Startups", "https://coloradostartups.org"],
       ["Colorado Compute", "https://coloradoai.us"],
     ]);

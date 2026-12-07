@@ -12,19 +12,23 @@ export const PLACE_ID = `${SITE}/#region`;
 export const TAGLINE = "The peak of flight, the gateway to space.";
 export const DESCRIPTION = "The Colorado Startups region for Southern Colorado, and a speculative venture thesis for a mass driver in a Colorado peak.";
 
+// "Built jointly by" (brand decision 76, which replaced "Supported by"). They built the site, so they are the WebSite's
+// creator (schema.org/creator, read 2026-12-07). founder would say they founded Space Peak, which no source says.
+const BUILT_BY: Node[] = [
+  { "@type": "Organization", name: "Colorado Startups", url: "https://coloradostartups.org" },
+  { "@type": "Organization", name: "Colorado Compute", url: "https://coloradoai.us" },
+];
+
 /** On every page: the site, Space Peak and its region, so every @id reference resolves in the page. */
 export const site = (): Node[] => [
-  { "@type": "WebSite", "@id": WEBSITE_ID, name: "Space Peak", url: abs("/"), description: DESCRIPTION, inLanguage: "en", publisher: { "@id": ORG_ID }, license: LICENSE },
+  {
+    "@type": "WebSite", "@id": WEBSITE_ID, name: "Space Peak", url: abs("/"), description: DESCRIPTION, inLanguage: "en",
+    publisher: { "@id": ORG_ID }, creator: BUILT_BY, license: LICENSE,
+  },
   {
     "@type": "Organization", "@id": ORG_ID, name: "Space Peak", url: abs("/"), description: DESCRIPTION, slogan: TAGLINE,
     logo: abs("/art/crest-384.webp"), image: abs("/art/space-peak.jpg"), areaServed: { "@id": PLACE_ID },
     sameAs: ["https://github.com/Colorado-Startups/space-peak"],
-    // "Built jointly by" (brand decision 76, which replaced "Supported by"). schema.org's creator is for creative works;
-    // founder is the Organization property for who built one (schema.org/founder, read 2026-12-07).
-    founder: [
-      { "@type": "Organization", name: "Colorado Startups", url: "https://coloradostartups.org" },
-      { "@type": "Organization", name: "Colorado Compute", url: "https://coloradoai.us" },
-    ],
   },
   region(),
 ];

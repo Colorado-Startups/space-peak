@@ -211,7 +211,7 @@
      "doc": "SECURITY.md",
      "area": [
       "site/public/_headers",
-      "site/public/.well-known/security.txt",
+      "site/src/pages/.well-known/security.txt.ts",
       ".github/rulesets/",
       ".github/dependabot.yml"
      ]

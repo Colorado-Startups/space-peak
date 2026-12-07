@@ -93,6 +93,8 @@ const isScalar = (v) => v === null || typeof v === "string" || typeof v === "boo
 const isString = (v) => typeof v === "string";
 const hasText = (v) => isString(v) && v.trim() !== "";
 const isIso = (v) => isString(v) && ISO.test(v);
+// Measured as the engine counts it (entries.mjs isMeasured): a finite value. A not_applicable entry is not.
+const isMeasured = (e) => isObj(e) && Number.isFinite(e.value);
 
 // Each top-level field a run needs, with the finding it adds when its test fails.
 const TOP_RULES = [
@@ -160,7 +162,10 @@ function entryFindings(id, entry, f) {
 
 // An entry's own fields: a reason, or a value and a source; then each optional field and each text.
 function fieldFindings(at, entry, { add, text }) {
-  const reason = ["could_not_check", "not_applicable"].find((k) => entry[k] !== undefined);
+  const reasons = ["could_not_check", "not_applicable"].filter((k) => entry[k] !== undefined);
+  const [reason] = reasons;
+  if (reasons.length > 1) add(at, "shape: could_not_check and not_applicable together");
+  if (reason && entry.value !== undefined) add(`${at}.value`, `shape: a value beside ${reason}`);
   if (reason) {
     if (!hasText(entry[reason])) add(`${at}.${reason}`, "shape: empty reason");
   } else {
@@ -220,7 +225,7 @@ export function scrub(run) {
 export function missingFromPage(run, html) {
   const missing = [];
   for (const [id, e] of Object.entries(run.metrics ?? {})) {
-    if (e.could_not_check !== undefined) continue;
+    if (!isMeasured(e)) continue;
     const tag = new RegExp(`<details\\b[^>]*\\bid="m-${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"[^>]*>`).exec(html)?.[0];
     if (!tag) missing.push({ id, why: "not on the page" });
     else if (/\bs-not-measured\b/.test(tag)) missing.push({ id, why: "shown as not measured" });
@@ -245,7 +250,7 @@ function main(argv) {
 // Prints each measured metric the built page at pageAt leaves out; exit code 1 when it leaves one out.
 function pageReport(run, pageAt) {
   const missing = missingFromPage(run, readFileSync(pageAt, "utf8"));
-  const shown = Object.values(run.metrics).filter((e) => e.could_not_check === undefined).length;
+  const shown = Object.values(run.metrics).filter(isMeasured).length;
   for (const m of missing) console.error(`${m.id}: ${m.why}`);
   console.log(`${shown - missing.length} of ${shown} measured local metrics on ${pageAt}`);
   return missing.length ? 1 : 0;
@@ -257,7 +262,7 @@ function checkReport(run, file) {
   const found = check(run, { names });
   for (const f of found) console.error(`${file}: ${f.path}: ${f.kind}`);
   const entries = Object.values(run.metrics ?? {});
-  const read = entries.filter((e) => e && e.could_not_check === undefined).length;
+  const read = entries.filter(isMeasured).length;
   console.log(`${file}: ${entries.length} entries, ${read} measured, ${found.length} finding(s); account names checked: ${names.length}${names.length ? "" : " (set PRIVACY_NAMES to check them)"}`);
   return found.length ? 1 : 0;
 }

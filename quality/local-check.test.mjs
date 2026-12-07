@@ -63,6 +63,9 @@ test("shape: not_applicable, verdicts and the engine's longer detail fields, at 
   assert.deepEqual(findings(entry({ detail: [{ label: "pages", runs: `On every pull request: ${"x".repeat(290)}` }] })), []);
   assert.ok(kinds(entry({ detail: [{ label: "pages", runs: "x".repeat(321) }] })).includes("text over 320 characters (transcript or prompt text)"));
   assert.ok(kinds(withLabel("x".repeat(201))).includes("text over 200 characters (transcript or prompt text)"));
+  assert.ok(findings(run({ "a.b": { value: 1, not_applicable: "x", source: "x" } })).includes("metrics.a.b.value: shape: a value beside not_applicable"));
+  assert.ok(findings(run({ "a.b": { could_not_check: "a", not_applicable: "b", source: "x" } })).includes("metrics.a.b: shape: could_not_check and not_applicable together"));
+  assert.deepEqual(missingFromPage(run({ "a.b": { not_applicable: "x", source: "x" } }), '<details class="metric s-good" id="m-deploy.latest_build_minutes">'), []);
 });
 
 test("shape: the time and collectors, api_spend, each optional field, by_repo and detail rows", () => {

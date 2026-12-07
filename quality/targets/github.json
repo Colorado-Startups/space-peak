@@ -2,7 +2,7 @@
  {
   "id": "issues.open_bugs",
   "params": {
-   "comment": "project_workflows: the board's built-in workflows that should be on. Params merge key by key (Git Crafter quality/CONFIG.md, Overrides), so this list replaces the engine's. It leaves out \"Auto-add to project\" on purpose: board 11 holds improvement cards only, and issues and pull requests stay off it (the owner, 2026-12-07). Auto-add would put every new issue on the board. Reverse by adding it back here.",
+   "comment": "project_workflows: the board's built-in workflows that should be on. Params merge key by key (Git Crafter quality/CONFIG.md, Overrides), so this list replaces the engine's. It leaves out \"Auto-add to project\" on purpose: board 11 holds improvement cards only, and issues and pull requests stay off it (the owner, 2026-12-07). Auto-add would put every new issue on the board. Reverse by adding it back here. project_columns lists board 11's Status options in board order: the last is done and the one before it in progress (Bastion quality/collectors/github/github.mjs). Without it the engine's defaults read a false 0.",
    "area_labels": [
     "site",
     "map",
@@ -17,6 +17,7 @@
    ],
    "site_url": "https://spacepeak.co/",
    "project_title": "Space Peak",
+   "project_columns": ["Ideas", "Next", "Doing", "Done"],
    "project_workflows": [
     "Item added to project",
     "Pull request linked to issue",

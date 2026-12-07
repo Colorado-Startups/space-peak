@@ -21,7 +21,7 @@ export const CITIES = [
 ] as const;
 export type City = (typeof CITIES)[number];
 
-/** Each city as /guide/, /map/ and the Add-your-organisation form name it. El Paso County is for a place outside any city (#239). */
+/** Each city as /guide/, /map/ and the Add-your-organisation form name it. El Paso County is for a place in none of the others (#239). */
 export const CITY_LABEL: Record<City, string> = {
   "colorado-springs": "Colorado Springs",
   fountain: "Fountain",

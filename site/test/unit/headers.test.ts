@@ -96,8 +96,9 @@ describe("built pages", () => {
     const html = readdirSync(dist, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".html"));
     expect(html.length).toBeGreaterThan(0);
     for (const file of html) {
-      const tags = readFileSync(new URL(file, dist), "utf8").match(/<script\b[^>]*>/g) ?? [];
-      for (const tag of tags) expect(tag, file).toMatch(/\ssrc=|type="application\/ld\+json"/);
+      // HTML tag and attribute names ignore case, so the guard does too (CodeQL js/bad-tag-filter).
+      const tags = readFileSync(new URL(file, dist), "utf8").match(/<script\b[^>]*>/gi) ?? [];
+      for (const tag of tags) expect(tag, file).toMatch(/\ssrc=|type="application\/ld\+json"/i);
     }
     expect(read("dist/robots.txt")).toBe(ROBOTS);
     expect(read("dist/.well-known/security.txt")).toMatch(/^Expires: \d{4}-\d\d-\d\dT00:00:00\.000Z$/m);

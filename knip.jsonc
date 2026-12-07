@@ -1,10 +1,14 @@
 // knip's entry files for code.dead_files and code.dead_exports (quality/targets/code.json).
-// Without this file, Git Crafter v7.0.2 builds the config itself (quality/collectors/code/code-dead.mjs,
-// knipConfig). Its rule is the source and wins: a file that runs directly (a shebang or a main-module
-// guard) is an entry. This copy keeps that config's entries, ignores and packages, and adds two kinds
-// of entry it cannot see.
-// One is the test that ci.yml's reusable-workflow input runs with node --test. The other is each public
-// script a <script src> tag loads. A new file that runs directly goes in the list by hand.
+// Without this file, the engine at the pages.yml pin builds the config itself
+// (quality/collectors/code/code-dead.mjs, knipConfig). Its rule is the source and wins: a file that runs
+// directly (a shebang or a main-module guard) is an entry. This copy keeps that config's ignores and
+// packages and its five entries, and differs from it in three ways.
+// 1. The two {index,cli,main} default globs are dropped: no file here matches them.
+// 2. Four entries the rule cannot see are added. quality/local-check.test.mjs runs with node --test from
+//    ci.yml's reusable-workflow input. The three public scripts in site/public/js/ load by <script src> tags.
+// 3. scripts/resources/pull.mjs is added too. The engine reads a file's first 4000 characters, and this
+//    file's main guard starts at character 3985 and ends past them.
+// A new file that runs directly, or a new public script, goes in the list by hand.
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
@@ -20,7 +24,7 @@
       ]
     },
     "site": {
-      "entry": ["public/js/*.js"]
+      "entry": ["public/js/aerie-loop.js", "public/js/copy.js", "public/js/ruler-rise.js"]
     }
   },
   "ignore": ["**/*.d.mts", "**/*.d.cts"],

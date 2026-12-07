@@ -1,0 +1,29 @@
+{
+ "1": {
+  "class_type": "BriaImageGenerate",
+  "_meta": {
+   "title": "FIBO 2.0: cross-section scene"
+  },
+  "inputs": {
+   "prompt": "A side-view cutaway of a tall pink granite Colorado peak, from high country on the left to a valley town and open plains on the right, under a bright bluebird morning sky. The ground is cut away so the solid granite inside the mountain shows as a clean cross-section.",
+   "structured_prompt": "{\"short_description\": \"A side-view cutaway of a tall pink granite Colorado peak, from high country on the left to a valley town and open plains on the right, under a bright bluebird morning sky. The ground is cut away so the solid granite inside the mountain shows as a clean cross-section.\", \"objects\": [{\"description\": \"a massive pink granite mountain peak with a sharp summit, its west slope rising gently and its east face dropping steeply\", \"location\": \"center-left, the summit at about 45 percent from the left edge and 20 percent from the top\", \"relationship\": \"the hero of the frame, cut away below the surface to show its solid granite core\", \"relative_size\": \"very large within frame\", \"shape_and_color\": \"pink and rose granite, sunlit faces in warm pink, shade sides in columbine violet\", \"texture\": \"painterly rock with a few broad fracture lines, no fine clutter\"}, {\"description\": \"a high forested plateau of pine and aspen\", \"location\": \"left edge, at mid height\", \"relationship\": \"the high country the mountain rises from\", \"relative_size\": \"medium\", \"shape_and_color\": \"forest green pines with a few gold aspens\"}, {\"description\": \"a small town of low buildings on the valley floor\", \"location\": \"lower right, at the foot of the east face\", \"relationship\": \"far below the summit, small in the frame\", \"relative_size\": \"small\", \"shape_and_color\": \"warm white and sand buildings with green trees\"}, {\"description\": \"open grassy plains stretching to a flat horizon\", \"location\": \"right edge, lowest ground in the frame\", \"relationship\": \"east of the town, running away downrange\", \"relative_size\": \"medium\", \"shape_and_color\": \"pale gold and sage grass fading to mist at the horizon\"}], \"background_setting\": \"The bottom third of the frame is the cutaway face of the ground: a flat vertical cross-section of solid pink granite under the high country and the peak, in smooth broad painted bands from rose at the top to deep columbine violet at the bottom, with very little detail so it stays calm. Above the land, a wide bluebird sky with a pale columbine zenith fills the whole upper right, clear and empty, with no clouds.\", \"lighting\": {\"conditions\": \"bright clear morning\", \"direction\": \"low sun from the right, the east\", \"shadows\": \"colored shadows in bluebird and columbine violet, the deepest tone navy, never black\"}, \"aesthetics\": {\"composition\": \"wide side view like a geology textbook cutaway, horizon low on the right, calm empty sky in the upper right and calm rock in the lower third\", \"color_scheme\": \"pink granite, forest green, aspen gold, bluebird blue, columbine violet, navy as the darkest value\", \"mood_atmosphere\": \"bright, clear, optimistic\"}, \"photographic_characteristics\": {\"depth_of_field\": \"deep, everything in focus\", \"focus\": \"sharp\", \"camera_angle\": \"level side view, eye level with the mountain's middle\", \"lens_focal_length\": \"long lens, flattened perspective\"}, \"style_medium\": \"digital illustration\", \"text_render\": [], \"context\": \"A scene to sit behind a labelled diagram of a hypothetical launch tunnel through the peak. The diagram's lines and labels are added afterwards, so the image holds no text, no tunnel, no vehicles and no people.\", \"artistic_style\": \"hand-painted cutaway illustration\"}",
+   "aspect_ratio": "3:2",
+   "resolution": "1MP",
+   "seed": 51,
+   "moderation": "false"
+  }
+ },
+ "2": {
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "Save scene"
+  },
+  "inputs": {
+   "images": [
+    "1",
+    0
+   ],
+   "filename_prefix": "space-peak-03-cross-section"
+  }
+ }
+}

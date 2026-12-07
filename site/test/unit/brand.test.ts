@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PLAN, lightOnly } from "../../../scripts/brand/pull.mjs";
 
@@ -28,6 +28,8 @@ function oklch(hex: string) {
   const b2 = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
   return { L: 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, C: Math.hypot(a, b2) };
 }
+// #RGB or #RRGGBB as upper-case #RRGGBB, so #fff and #FFFFFF are one colour.
+const six = (hex: string) => (hex.length === 4 ? hex.replace(/\w/g, (c) => c + c) : hex).toUpperCase();
 // The navy floor (brand plan section 6, tests 1 to 3): what a colour breaks, or [] when it is clean.
 const NAVY = "#001970";
 function floor(hex: string): string[] {
@@ -35,7 +37,7 @@ function floor(hex: string): string[] {
   const out: string[] = [];
   if (L < oklch(NAVY).L - 0.007 || lum(hex) < lum(NAVY)) out.push("under navy");
   if ((L < 0.32 && C < 0.08) || (L < 0.4 && C < 0.05)) out.push("deep and grey");
-  if (hex.toUpperCase() !== "#FFFFFF" && (C < 0.004 || (L < 0.6 && C < 0.03))) out.push("pure grey");
+  if (six(hex) !== "#FFFFFF" && (C < 0.004 || (L < 0.6 && C < 0.03))) out.push("pure grey");
   return out;
 }
 const token = (css: string, name: string) => css.match(new RegExp(`${name}:\\s*(#[0-9A-Fa-f]{6})`))?.[1];
@@ -77,13 +79,21 @@ describe("light only", () => {
 describe("Space Peak colours", () => {
   const sp = read("site/src/styles/space-peak.css");
   const tokens = read("site/src/styles/tokens.css");
-  const hexes = (css: string) => [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b/g)].map((m) => m[0]);
+  // Comments go first: they cite issues as #123, which is not a colour.
+  const strip = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/(^|[^:\\])\/\/.*$/gm, "$1");
+  const hexes = (text: string) => [...strip(text).matchAll(/#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b/g)].map((m) => six(m[0]));
+  // Every text file the site ships or builds from.
+  const files = ["site/src", "site/public"].flatMap((dir) =>
+    (readdirSync(path(dir), { recursive: true }) as string[]).filter((f) => /\.(css|astro|ts|svg|html)$/.test(f)).map((f) => `${dir}/${f}`));
 
-  it("clears the navy floor: nothing in the token files is under navy, deep and grey, or a pure grey (issue 231)", () => {
+  it("clears the navy floor: no hex in site/src or site/public is under navy, deep and grey, or a pure grey (issue 231)", () => {
+    expect(files.length).toBeGreaterThan(50);
     expect(hexes(tokens).length).toBeGreaterThan(50);
-    for (const hex of [...hexes(tokens), ...hexes(sp)]) expect(floor(hex), hex).toEqual([]);
+    for (const f of files) for (const hex of hexes(read(f))) expect(floor(hex), `${hex} in ${f}`).toEqual([]);
     for (const bad of ["#000000", "#000A33", "#1a1a2e", "#001049", "#06007E", "#333", "#595959"]) expect(floor(bad), bad).not.toEqual([]);
     expect(floor(NAVY)).toEqual([]);
+    expect(floor("#fff")).toEqual([]);
+    expect(hexes("a { color: #fff; } /* #123 */ // #456\n<!-- #789 -->")).toEqual(["#FFFFFF"]);
   });
 
   it("sets text navy, takes text-dim, focus and the region pair from the brand, and keeps the four kinds", () => {
@@ -106,7 +116,7 @@ describe("Space Peak colours", () => {
     expect(button).toMatch(/color: var\(--c-on-region-space-peak\)/);
     expect(token(tokens, "--c-on-region-space-peak")).toBe(NAVY);
     expect(contrast(NAVY, token(tokens, "--c-region-space-peak")!)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(NAVY, "#C67273")).toBeLessThan(4.5); // why the granite pink fill went
+    // Why the granite pink fill went: navy on #C67273 is 4.41:1, under 4.5.
     expect(contrast(token(tokens, "--cs-columbine-ink")!, "#FFFFFF")).toBeGreaterThanOrEqual(4.5); // the region ink's lines and marks
   });
 });

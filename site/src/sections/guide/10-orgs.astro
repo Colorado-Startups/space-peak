@@ -1,16 +1,13 @@
 ---
 // Guide section 1, who is here: every organisation that is not closed, from data/orgs/ through the orgs collection.
 import { getCollection } from "astro:content";
-import { KINDS, type Kind } from "../../lib/orgs/kinds";
+import { CITY_LABEL, KINDS, type Kind } from "../../lib/orgs/kinds";
 
 const KIND_LABEL: Record<Kind, { many: string; one: string }> = {
   command_base: { many: "Commands and bases", one: "Command or base" },
   institution: { many: "Institutions", one: "Institution" },
   company: { many: "Companies", one: "Company" },
 };
-const CITY_LABEL: Record<string, string> = { "security-widefield": "Security-Widefield" };
-const cityLabel = (city: string) =>
-  CITY_LABEL[city] ?? city.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 
 const orgs = (await getCollection("orgs"))
   .map((entry) => entry.data)
@@ -50,10 +47,10 @@ const rows = orgs.map((org) => ({ org, source: org.sources.find((s) => s.id === 
           <thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">City</th><th scope="col">Fact and source</th></tr></thead>
           <tbody>
             {rows.map(({ org, source }) => (
-              <tr id={`org-${org.id}`} data-kind={org.kind} data-text={[org.name, cityLabel(org.city), org.fact.text].join(" ").toLowerCase()}>
+              <tr id={`org-${org.id}`} data-kind={org.kind} data-text={[org.name, CITY_LABEL[org.city], org.fact.text].join(" ").toLowerCase()}>
                 <th scope="row">{org.name}</th>
                 <td><span class="kind-chip"><span class="kind-mark" data-kind={org.kind} aria-hidden="true"></span>{KIND_LABEL[org.kind].one}</span></td>
-                <td>{cityLabel(org.city)}</td>
+                <td>{CITY_LABEL[org.city]}</td>
                 <td>{org.fact.text} <a href={source.url}>{source.publisher}</a></td>
               </tr>
             ))}

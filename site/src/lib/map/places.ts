@@ -1,12 +1,9 @@
 // The /map/ list twin's groups: every drawn place once, by kind in the key's order, each with its city and source.
 // PlaceList.astro renders these; test/dom/map-page.test.ts runs them on fixture orgs.
-import type { Kind } from "../orgs/kinds";
+import { CITY_LABEL, type Kind } from "../orgs/kinds";
 import { roleOf, type MapData } from "./data";
 
-const CITY: Record<string, string> = {
-  "colorado-springs": "Colorado Springs", fountain: "Fountain", "security-widefield": "Security-Widefield",
-  "manitou-springs": "Manitou Springs", monument: "Monument", "woodland-park": "Woodland Park", cascade: "Cascade", pueblo: "Pueblo",
-};
+const CITY: Readonly<Record<string, string>> = CITY_LABEL;
 type Place = { name: string; where: string; url: string };
 export type PlaceGroup = { kind: Kind | "summit"; title: string; items: Place[] };
 const GROUPS: { kind: Kind | "summit"; title: string }[] = [

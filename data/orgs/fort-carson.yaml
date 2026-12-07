@@ -3,7 +3,7 @@ name: Fort Carson
 summary: Installation established in 1942, following Japan's attack on Pearl Harbor.
 kind: command_base
 subkind: installation
-city: colorado-springs
+city: el-paso-county
 area: nearby
 fact:
   text: Fort Carson was established in 1942.
@@ -18,6 +18,15 @@ sources:
     url: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Special_Land_Use_Areas/MapServer/3/query?outFields=NAME,INTPTLAT,INTPTLON&returnGeometry=false&f=json&where=NAME%3D%27Fort+Carson%27
     publisher: U.S. Census Bureau TIGERweb
     read: 2026-11-27
+  - id: usag-carson-history
+    url: https://home.army.mil/carson/units-tenants/us-army-garrison-fort-carson
+    publisher: U.S. Army Garrison, Fort Carson
+    read: 2026-12-07
+    quote: The city of Colorado Springs purchased land south of the city
+  - id: census-geocoder
+    url: https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-104.8280969&y=38.5608226&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties,Incorporated%20Places&format=json
+    publisher: U.S. Census Bureau Geocoder
+    read: 2026-12-07
 location:
   lat: 38.5608226
   lon: -104.8280969

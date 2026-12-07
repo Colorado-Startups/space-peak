@@ -17,7 +17,22 @@ export const CITIES = [
   "woodland-park",
   "cascade",
   "pueblo",
+  "el-paso-county",
 ] as const;
+export type City = (typeof CITIES)[number];
+
+/** Each city as /guide/, /map/ and the Add-your-organisation form name it. El Paso County is for a place outside any city (#239). */
+export const CITY_LABEL: Record<City, string> = {
+  "colorado-springs": "Colorado Springs",
+  fountain: "Fountain",
+  "security-widefield": "Security-Widefield",
+  "manitou-springs": "Manitou Springs",
+  monument: "Monument",
+  "woodland-park": "Woodland Park",
+  cascade: "Cascade",
+  pueblo: "Pueblo",
+  "el-paso-county": "El Paso County",
+};
 
 export const AREAS = ["loop", "nearby"] as const;
 export const PRECISIONS = ["point", "campus", "city"] as const;

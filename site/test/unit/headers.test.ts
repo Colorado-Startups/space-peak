@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GET, ROBOTS } from "../../src/pages/robots.txt";
+import { GET as getSecurityTxt, securityTxt } from "../../src/pages/.well-known/security.txt";
 
 const site = (path: string) => new URL(`../../${path}`, import.meta.url);
 const read = (path: string) => readFileSync(site(path), "utf8");
@@ -69,12 +70,20 @@ describe("_redirects, robots.txt and security.txt", () => {
     expect(ROBOTS).toContain("\nSitemap: https://spacepeak.co/sitemap-index.xml\n");
   });
 
-  it("follows RFC 9116: advisories contact, one Expires, under a year ahead of 2026-11-16", () => {
-    const txt = read("public/.well-known/security.txt");
+  it("follows RFC 9116: advisories contact, one Expires 364 days after the build day, canonical URL", () => {
+    const txt = securityTxt(new Date("2026-12-07T15:30:00Z"));
     expect(txt).toContain("Contact: https://github.com/Colorado-Startups/space-peak/security/advisories/new\n");
-    const expires = txt.match(/^Expires: (.+)$/gm) ?? [];
-    expect(expires).toEqual(["Expires: 2027-11-16T00:00:00.000Z"]);
+    expect(txt.match(/^Expires: .+$/gm)).toEqual(["Expires: 2027-12-06T00:00:00.000Z"]);
     expect(txt).toContain("Canonical: https://spacepeak.co/.well-known/security.txt\n");
+    expect(existsSync(site("public/.well-known/security.txt")), "the endpoint is the one source").toBe(false);
+  });
+
+  it("serves security.txt with an Expires in the future and under a year ahead", async () => {
+    const res = await getSecurityTxt({} as Parameters<typeof getSecurityTxt>[0]);
+    expect(res.headers.get("Content-Type")).toBe("text/plain; charset=utf-8");
+    const ahead = Date.parse(/^Expires: (.+)$/m.exec(await res.text())?.[1] ?? "") - Date.now();
+    expect(ahead).toBeGreaterThan(362 * 86_400_000);
+    expect(ahead).toBeLessThan(365 * 86_400_000);
   });
 });
 
@@ -90,6 +99,7 @@ describe("built pages", () => {
       for (const tag of tags) expect(tag, file).toMatch(/\ssrc=|type="application\/ld\+json"/);
     }
     expect(read("dist/robots.txt")).toBe(ROBOTS);
+    expect(read("dist/.well-known/security.txt")).toMatch(/^Expires: \d{4}-\d\d-\d\dT00:00:00\.000Z$/m);
     expect(existsSync(site("dist/_headers"))).toBe(true);
   });
 });

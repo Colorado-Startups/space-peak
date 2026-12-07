@@ -1,7 +1,7 @@
 // The hero's flight arc as one inline SVG, drawn at build time over springs-*.webp.
 // The viewBox is the 720 x 360 painting, so a point here is a pixel of springs-720.webp.
 // A mask wipes the arc in from the summit; hero.css animates the mask's transform only.
-import { readFileSync } from "node:fs";
+import { color } from "../tokens";
 
 export const VIEW = { width: 720, height: 360 } as const;
 /** Pikes Peak's summit in the painting. */
@@ -10,13 +10,6 @@ export const SUMMIT = [372, 30] as const;
 export const STAR = [668, 16] as const;
 const STAR_R = 10;
 
-// Read from disk, as lib/map/draw.ts does: Vitest blanks a CSS import. Astro and Vitest both run in site/.
-const COLOR: Record<string, string> = {};
-for (const [, name, hex] of readFileSync(`${process.cwd()}/src/styles/tokens.css`, "utf8").matchAll(/--([\w-]+):\s*(#[0-9a-f]{6});/gi)) COLOR[name!] ??= hex!;
-function color(name: string): string {
-  if (!COLOR[name]) throw new Error(`styles/tokens.css has no six-digit hex for --${name}`);
-  return COLOR[name];
-}
 
 const n = (v: number) => String(Math.round(v * 10) / 10);
 

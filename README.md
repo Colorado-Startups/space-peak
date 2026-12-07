@@ -37,10 +37,10 @@ flowchart LR
 | `02_substance/` | The concept brief, and claims_register.md |
 | `03_deliverables/` | The draft, the map (map/), the infographics |
 | `04_tools/` | The rules file, four checkers, the map builder |
-| `site/` | The Astro 7 website, `site/src/`; the /mcp Worker, `site/worker/` |
+| `site/` | The Astro 7 website, `site/src/`, `site/public/js/`; the /mcp Worker, `site/worker/` |
 | `data/` | Site data: one YAML file per organisation (data/orgs/), and the startup credits |
 | `scripts/` | The brand and startup credits pulls (scripts/brand/, scripts/resources/) |
-| `docs/` | Contributor start-here, and the topic docs |
+| `docs/` | Contributor start-here and topic docs |
 | `LICENSES/` | The CC0 and 0BSD license texts |
 | `local/` | Operational files. Gitignored; the reviewer reads every path in the diff |
 | `.claude/` | Two skills, one agent, settings |

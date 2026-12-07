@@ -1,8 +1,10 @@
 // node --test quality/local-check.test.mjs: the committed local run passes local-check.mjs, and each
 // forbidden kind of content, and each break from Git Crafter's run-file shape, fails it.
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 
 import { accountNames, check, DEFAULT_FILE, missingFromPage, scrub } from "./local-check.mjs";
 
@@ -28,6 +30,8 @@ const run = (over = {}) => ({
 });
 
 const kinds = (r) => check(r, { names: NAMES }).map((f) => f.kind);
+const findings = (r) => check(r, { names: NAMES }).map((f) => `${f.path}: ${f.kind}`);
+const entry = (over) => run({ "a.b": { value: 1, source: "x", ...over } });
 const withLabel = (label) => run({ "deploy.latest_build_minutes": { ...run().metrics["deploy.latest_build_minutes"], detail: [{ label, value: 1 }] } });
 const withSource = (source) => run({ "credits.unclaimed_free": { could_not_check: "no allowance to read", source } });
 
@@ -49,6 +53,25 @@ test("shape: an unknown key, a bad commit, a CI mode, a read metric without a va
   assert.ok(kinds(run({ "a.b": { value: 1, source: "x", prompt: "hi" } })).includes("shape: unknown entry key"));
   assert.ok(kinds(run({ "a.b": { value: 1, source: "x", detail: [{ label: "x", text: "y" }] } })).includes("shape: unknown detail field"));
   assert.ok(kinds(run({ "a.b": { value: 1, source: "x", detail: [{ label: "x", value: { nested: 1 } }] } })).includes("shape: not a number, text, true, false or null"));
+});
+
+test("shape: the time and collectors, api_spend, each optional field, by_repo and detail rows", () => {
+  assert.ok(findings({ ...run(), generated_at: "2026-11-28" }).includes("generated_at: shape: not an ISO UTC time"));
+  assert.ok(findings({ ...run(), collectors: ["Deploy"] }).includes("collectors: shape: not a list of collector areas"));
+  assert.ok(findings({ ...run(), api_spend: [] }).includes("api_spend: shape: not an object"));
+  assert.ok(findings({ ...run(), api_spend: { usd: { nested: 1 } } }).includes("api_spend.usd: shape: not a number or text"));
+  assert.deepEqual(findings({ ...run(), api_spend: { usd: 0, plan: "max" } }), []);
+  assert.ok(findings(run({ "a.b": { could_not_check: " " } })).includes("metrics.a.b.could_not_check: shape: empty reason"));
+  assert.ok(findings(entry({ weak: false })).includes("metrics.a.b.weak: shape: weak is true or absent"));
+  assert.ok(findings(entry({ read_at: "today" })).includes("metrics.a.b.read_at: shape: not an ISO UTC time"));
+  assert.ok(findings(entry({ unit: 5 })).includes("metrics.a.b.unit: shape: not text"));
+  assert.ok(findings(entry({ by_repo: [] })).includes("metrics.a.b.by_repo: shape: not an object"));
+  assert.ok(findings(entry({ by_repo: { "not a repo": 1 } })).includes("metrics.a.b.by_repo: shape: not a repo name"));
+  assert.ok(findings(entry({ by_repo: { "o/r": "1" } })).includes("metrics.a.b.by_repo: shape: not a number or null"));
+  assert.deepEqual(findings(entry({ by_repo: { "o/r": 1, "o/s": null } })), []);
+  assert.ok(findings(entry({ detail: {} })).includes("metrics.a.b.detail: shape: not a list"));
+  assert.ok(findings(entry({ detail: [5] })).includes("metrics.a.b.detail.0: shape: row is not an object"));
+  assert.ok(findings(entry({ detail: [{ value: 1 }] })).includes("metrics.a.b.detail.0.label: shape: a row needs a label"));
 });
 
 test("transcript or prompt text fails", () => {
@@ -115,4 +138,14 @@ test("the page check finds a measured metric the page leaves out or shows as not
   assert.deepEqual(missingFromPage(run(), shown), []);
   assert.deepEqual(missingFromPage(run(), "<html></html>"), [{ id: "deploy.latest_build_minutes", why: "not on the page" }]);
   assert.deepEqual(missingFromPage(run(), shown.replace("s-meets", "s-not-measured")), [{ id: "deploy.latest_build_minutes", why: "shown as not measured" }]);
+});
+
+test("the command line exits 0 on a clean file, 1 on a page that shows no metric, 2 on a file it cannot read", () => {
+  const cli = fileURLToPath(new URL("./local-check.mjs", import.meta.url));
+  const file = fileURLToPath(new URL(`../${DEFAULT_FILE}`, import.meta.url));
+  const exit = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8", env: { ...process.env, CI: "true" } }).status;
+  assert.equal(exit(file), 0);
+  // local-check.mjs itself stands in for a built page that shows no metric.
+  assert.equal(exit("--page", cli, file), 1);
+  assert.equal(exit(`${file}.missing`), 2);
 });

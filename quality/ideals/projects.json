@@ -1,0 +1,9 @@
+{
+  "ideal": "The Space Peak board holds improvement cards only, Ideas to Done; bugs and quick fixes stay in issues, off the board.",
+  "sources": [
+    {"title": "GitHub Docs: About Projects", "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects", "date": "2026-12-07"}
+  ],
+  "quality": "Each card is a short table, and a Done card links the pull request that shipped it.",
+  "speed": "A card in Doing has an open pull request.",
+  "consumption": "The board is read once per Quality build."
+}

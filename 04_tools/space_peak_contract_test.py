@@ -267,7 +267,7 @@ def pin_contracts(paths):
     for rel in paths:
         if rel.startswith(".github/workflows/"):
             pins |= set(re.findall(
-                r"SoulCraft-Org/git-crafter/\S+@(\S+)( # v\d+\.\d+\.\d+)?",
+                r"SoulCraft-Org/(?:bastion|git-crafter)/\S+@(\S+)( # v\d+\.\d+\.\d+)?",
                 read(rel)))
     check("C14 one Git Crafter pin, full SHA with version comment",
           len(pins) == 1 and all(re.fullmatch(r"[0-9a-f]{40}", sha) and tag

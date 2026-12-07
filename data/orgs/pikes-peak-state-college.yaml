@@ -3,7 +3,7 @@ name: Pikes Peak State College
 summary: A state college with campuses across the Pikes Peak region.
 kind: institution
 subkind: college
-city: colorado-springs
+city: el-paso-county
 area: nearby
 fact:
   text: The college's cybersecurity programme is a nationally recognised Center of Excellence.
@@ -18,6 +18,14 @@ sources:
     url: https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=5675+S+Academy+Blvd%2C+Colorado+Springs%2C+CO+80906
     publisher: US Census Bureau
     read: 2026-11-27
+  - id: census-geography
+    url: https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-104.7848&y=38.76538&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties,Incorporated%20Places,Census%20Designated%20Places&format=json
+    publisher: U.S. Census Bureau Geocoder
+    read: 2026-12-07
+  - id: city-limits
+    url: https://gis.coloradosprings.gov/arcgis/rest/services/GeneralUse/CityLimits/MapServer/0/query?geometry=-104.7848,38.76538&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json
+    publisher: City of Colorado Springs GIS
+    read: 2026-12-07
 location:
   lat: 38.76538
   lon: -104.7848

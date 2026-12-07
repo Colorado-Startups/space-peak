@@ -3,7 +3,7 @@ name: 1st Space Brigade
 summary: A tenant unit at Fort Carson, on the garrison's tenants page.
 kind: command_base
 subkind: unit
-city: colorado-springs
+city: el-paso-county
 area: nearby
 fact:
   text: Fort Carson lists the 1st Space Brigade among its tenant units.
@@ -18,6 +18,14 @@ sources:
     url: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Special_Land_Use_Areas/MapServer/3/query?outFields=NAME,INTPTLAT,INTPTLON&returnGeometry=false&f=json&where=NAME%3D%27Fort+Carson%27
     publisher: U.S. Census Bureau TIGERweb
     read: 2026-11-27
+  - id: census-geocoder
+    url: https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-104.8280969&y=38.5608226&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties,Incorporated%20Places,Census%20Designated%20Places&format=json
+    publisher: U.S. Census Bureau Geocoder
+    read: 2026-12-07
+  - id: city-limits
+    url: https://gis.coloradosprings.gov/arcgis/rest/services/GeneralUse/CityLimits/MapServer/0/query?geometry=-104.8280969,38.5608226&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json
+    publisher: City of Colorado Springs GIS
+    read: 2026-12-07
 location:
   lat: 38.5608226
   lon: -104.8280969

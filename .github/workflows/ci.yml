@@ -5,11 +5,13 @@ name: ci
 # includes SoulCraft-Org/bastion#726, so the caller check knows the new name. The ruleset requires one check from it, ci / ci-ok,
 # plus DCO. One short job runs every Space Peak check in under a second: the claims checker (claim
 # labels; it only warns), the voice lint (blocks only on dashes), the self-tests, the
-# contract test, the map --check and the check of quality/data/local.json (quality/local-check.test.mjs).
+# contract test, the map --check, the card pictures --check and the check of quality/data/local.json
+# (quality/local-check.test.mjs).
 # The map check reads the website's regions.geojson at the commit
 # 04_tools/space_peak_map.py pins as WEBSITE_COMMIT; --region-url prints that URL, so the pin lives
 # only in the tool. It runs when a file it reads changes (paths below): every Markdown file, the tools, the
-# Quality files, the register and map, the data, the org rules, the MCP spec and the lockfile. A change to
+# Quality files, the register and map, the card pictures and the colour tokens they read, the data, the org
+# rules, the MCP spec and the lockfile. A change to
 # .github/workflows/ always runs it (ci-standard.yml). Anything else, such as a page component, runs only the
 # standard job.
 # The standard job (npm ci, then astro check, astro build, vitest with v8 coverage, then Chromium and the

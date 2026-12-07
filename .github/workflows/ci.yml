@@ -47,6 +47,8 @@ jobs:
         .github/**
         02_substance/**
         03_deliverables/**
+        docs/cards/**
+        site/src/styles/tokens.css
         data/**
         site/src/lib/orgs/**
         site/e2e/mcp.spec.ts
@@ -56,6 +58,8 @@ jobs:
         python3 -I 04_tools/space_peak_claims.py --self-test
         python3 -I 04_tools/space_peak_lint.py --self-test
         python3 -I 04_tools/space_peak_map.py --self-test
+        python3 -I 04_tools/space_peak_cards.py --self-test
+        python3 -I 04_tools/space_peak_cards.py --check
         python3 -I 04_tools/space_peak_contract_test.py
         node --test quality/collectors/space-peak.test.mjs
         node --test quality/local-check.test.mjs

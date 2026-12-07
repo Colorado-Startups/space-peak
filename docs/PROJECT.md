@@ -20,6 +20,7 @@ flowchart LR
 | The repository | Public, so anyone can contribute. It is also the source of the spacepeak.co website |
 | The production go-live | Paul gave it on 2026-11-28. Every merge to `main` now deploys |
 | Next work | The [Space Peak project board](https://github.com/orgs/Colorado-Startups/projects/11) |
+| Card pictures | One per card, listed in `docs/cards/cards.json` and drawn by `04_tools/space_peak_cards.py`. A card's body links its picture, since a draft card draws no Mermaid |
 
 ## The map
 

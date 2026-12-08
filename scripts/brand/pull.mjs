@@ -31,7 +31,7 @@ export const PLAN = {
   "dist/clips/space.webm": { out: `${ART}/space.webm` },
   "dist/clips/space.mp4": { out: `${ART}/space.mp4` },
   "dist/social/space-peak.jpg": { out: `${ART}/space-peak.jpg` },
-  "dist/logo/favicon.ico": { out: "site/public/favicon.ico" },
+  "dist/favicons/space-peak/favicon.ico": { out: "site/public/favicon.ico" },
 };
 
 async function pull() {
@@ -46,7 +46,8 @@ async function pull() {
   };
   for (const [src, plan] of Object.entries(PLAN)) {
     const want = lock.files[src];
-    const url = `https://raw.githubusercontent.com/${lock.repo}/${lock.tag}/${src}`;
+    const tag = lock.hold?.[src] ?? lock.tag; // a held file stays at an older tag: lock.hold_why says why
+    const url = `https://raw.githubusercontent.com/${lock.repo}/${tag}/${src}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
     const buf = Buffer.from(await res.arrayBuffer());
@@ -57,7 +58,7 @@ async function pull() {
       const webp = plan.webp?.[w] ?? { quality: w <= 720 ? 70 : 80 }; // springs-720 stays under 60 KB (issue #48)
       write(plan.out.replace("{w}", w), await sharp(buf).resize({ width: w }).keepMetadata().webp(webp).toBuffer());
     }
-    console.log(`brand: ${src} ok (${lock.tag})`);
+    console.log(`brand: ${src} ok (${tag})`);
   }
   writeFileSync(lockFile, `${JSON.stringify({ ...lock, outputs }, null, 2)}\n`);
 }

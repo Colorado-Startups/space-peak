@@ -1,5 +1,5 @@
 {
-  "comment": "The brand release Space Peak uses, read by scripts/brand/pull.mjs. files: hashes from the release's dist/brand.json (v5.0.0-beta.1). hold: a file pulled from an older tag, with why in hold_why. outputs: written by the pull. Change the tag and hashes together, then run node scripts/brand/pull.mjs.",
+  "comment": "The brand release Space Peak uses, read by scripts/brand/pull.mjs. files: hashes from the release's dist/brand.json (v5.0.0-beta.1), except a held file, whose hash is from its hold tag. hold: a file pulled from an older tag, with why in hold_why. outputs: written by the pull. Change the tag and hashes together, then run node scripts/brand/pull.mjs.",
   "repo": "Colorado-Startups/brand",
   "tag": "v5.0.0-beta.1",
   "hold": {

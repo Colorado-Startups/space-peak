@@ -34,6 +34,9 @@ export const PLAN = {
   "dist/favicons/space-peak/favicon.ico": { out: "site/public/favicon.ico" },
 };
 
+/** The raw URL of one locked file: a held file comes from its hold tag (lock.hold_why says why), the rest from lock.tag. */
+export const sourceUrl = (lock, src) => `https://raw.githubusercontent.com/${lock.repo}/${lock.hold?.[src] ?? lock.tag}/${src}`;
+
 async function pull() {
   const { default: sharp } = await import("sharp");
   const lockFile = join(ROOT, "brand.lock.json");
@@ -46,8 +49,7 @@ async function pull() {
   };
   for (const [src, plan] of Object.entries(PLAN)) {
     const want = lock.files[src];
-    const tag = lock.hold?.[src] ?? lock.tag; // a held file stays at an older tag: lock.hold_why says why
-    const url = `https://raw.githubusercontent.com/${lock.repo}/${tag}/${src}`;
+    const url = sourceUrl(lock, src);
     const res = await fetch(url);
     if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
     const buf = Buffer.from(await res.arrayBuffer());
@@ -58,7 +60,7 @@ async function pull() {
       const webp = plan.webp?.[w] ?? { quality: w <= 720 ? 70 : 80 }; // springs-720 stays under 60 KB (issue #48)
       write(plan.out.replace("{w}", w), await sharp(buf).resize({ width: w }).keepMetadata().webp(webp).toBuffer());
     }
-    console.log(`brand: ${src} ok (${tag})`);
+    console.log(`brand: ${src} ok (${lock.hold?.[src] ?? lock.tag})`);
   }
   writeFileSync(lockFile, `${JSON.stringify({ ...lock, outputs }, null, 2)}\n`);
 }

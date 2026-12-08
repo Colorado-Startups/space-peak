@@ -1,6 +1,6 @@
 # Review instructions
 
-For Claude Code's Code Review service only. It needs a Team or Enterprise plan and bills per review. Local `/code-review` reads `CLAUDE.md`, not this file (code.claude.com/docs/en/code-review-customize, read 2026-11-13). Adapted from Claudius `templates/claude/REVIEW.md` at `7c1453ae`.
+For Claude Code's Code Review service only. It needs a Team or Enterprise plan and bills per review. Local `/code-review` reads `CLAUDE.md`, not this file (code.claude.com/docs/en/code-review-customize, read 2026-11-13). Adapted from Tekton (once Claudius) `templates/claude/REVIEW.md` at `7c1453ae`.
 
 A review finding is input to the `merging` skill. Only the orchestrator merges, with that skill's verdict.
 

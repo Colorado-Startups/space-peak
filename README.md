@@ -45,7 +45,7 @@ flowchart LR
 | `local/` | Operational files. Gitignored; the reviewer reads every path in the diff |
 | `.claude/` | Two skills, one agent, settings |
 | `.github/` | CI, templates, CODEOWNERS, rulesets |
-| `quality/` | Git Crafter Quality and Process page configs, and our collector, `quality/collectors/` |
+| `quality/` | Bastion Quality and Process page configs, and our collector, `quality/collectors/` |
 
 ## License
 

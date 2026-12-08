@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="104" viewBox="0 0 640 104" font-family="Atkinson Hyperlegible, system-ui, sans-serif" role="img">
-<title>Flow: the Community Standards page shows every check met, the profile API still reads 87% from its 2026-11-16 cache, so read it again after the next community-file merge</title>
+<title>Flow: the Community Standards page shows every check met, the profile API still reads 87% from its 2026-11-16 cache, and community-file merges do not refresh it, so read it weekly</title>
 <rect width="640" height="104" fill="#FFFFFF"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D47B8"/></marker></defs>
 <text x="104.667" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#001970">Page</text>
@@ -13,7 +13,7 @@
 <line x1="200.333" y1="63" x2="224.333" y2="63" stroke="#6D47B8" stroke-width="2" marker-end="url(#a)"/>
 <text x="535.333" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#001970">Next</text>
 <rect x="442.667" y="34" width="185.333" height="58" rx="6" fill="#71BFFF" stroke="#6D47B8" stroke-width="2"/>
-<text x="535.333" y="59" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">Read it again after a</text>
-<text x="535.333" y="77" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">community-file merge</text>
+<text x="535.333" y="59" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">Read it weekly; merges</text>
+<text x="535.333" y="77" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">do not refresh it</text>
 <line x1="415.667" y1="63" x2="439.667" y2="63" stroke="#6D47B8" stroke-width="2" marker-end="url(#a)"/>
 </svg>

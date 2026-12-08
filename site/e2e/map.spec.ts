@@ -1,5 +1,5 @@
 // Step 27 (issue #122): the live map on /map/ loads only on press, and the drawing and list stay the map without it.
-// Tile hosts have no SLA, so no test reaches them. The size test walks dist/ as Git Crafter's
+// Tile hosts have no SLA, so no test reaches them. The size test walks dist/ as Bastion's
 // quality/collectors/code/code-client.mjs does for code.client_js_kb, with backtick specifiers followed too.
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync, readdirSync } from "node:fs";

@@ -6,7 +6,7 @@
 //   node quality/local-check.mjs --scrub [FILE]             rewrite the local paths collectors leave, then check
 //   node quality/local-check.mjs --page HTML [FILE]         the built page shows every measured metric as measured
 //
-// Shape: Git Crafter (SoulCraft-Org/bastion) at the pin in .github/workflows/pages.yml. Its quality/collectors/README.md
+// Shape: Bastion (SoulCraft-Org/bastion) at the pin in .github/workflows/pages.yml. Its quality/collectors/README.md
 // (Contract, Returns), quality/render/README.md (Charts, Display fields, Run files) and collect.mjs
 // (runRecord, recordLocal) define the run file. They win over this file.
 //

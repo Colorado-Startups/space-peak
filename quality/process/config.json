@@ -1,5 +1,5 @@
 {
- "comment": "Space Peak's Process page config and maps file, from Git Crafter templates/process (v7.0.2). Fusion Canyon's seven maps, plus guard and decide from the Claudius pack, found through quality_config. Contribute keeps its deploy step: its metric is on the Pages tab, which web turns on. Triage keeps its card step: a feature is a card on the Space Peak board. Keys: Git Crafter actions/pages/action.yml; maps: pages/maps/README.md.",
+ "comment": "Space Peak's Process page config and maps file, from Bastion templates/process (v7.0.2). Fusion Canyon's seven maps, plus guard and decide from the Tekton pack, found through quality_config. Contribute keeps its deploy step: its metric is on the Pages tab, which web turns on. Triage keeps its card step: a feature is a card on the Space Peak board. Keys: Bastion actions/pages/action.yml; maps: pages/maps/README.md.",
  "repos": [
   "space-peak"
  ],
@@ -51,7 +51,7 @@
   "tokens"
  ],
  "heading": "Space Peak",
- "collector": "Git Crafter actions/pages",
+ "collector": "Bastion actions/pages",
  "nav": [
   {
    "href": "index.html",

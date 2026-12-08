@@ -1,6 +1,6 @@
 name: ci
 
-# The Git Crafter CI standard (templates/ci/README.md), called by its repo's new name, SoulCraft-Org/bastion: a reusable
+# The Bastion CI standard (templates/ci/README.md), called as SoulCraft-Org/bastion, not its old name git-crafter: a reusable
 # workflow does not follow a repo rename. The pin is the one bastion's own template labels v7.2.0; it is past that tag and
 # includes SoulCraft-Org/bastion#726, so the caller check knows the new name. The ruleset requires one check from it, ci / ci-ok,
 # plus DCO. One short job runs every Space Peak check in under a second: the claims checker (claim

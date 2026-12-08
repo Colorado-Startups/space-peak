@@ -152,7 +152,7 @@
       "Permissions are deliberately narrow on the git commands, per the house rule",
       "'A gate an agent can skip is not a gate.' There is no blanket Bash(git commit:*),",
       "and the deny list keeps --no-verify, force-push, a push to main and a hard reset",
-      "out of the agent's reach. The Read rules come from Claudius templates/claude",
+      "out of the agent's reach. The Read rules come from Tekton (once Claudius) templates/claude",
       "(7c1453ae) and cover the credential paths claude_settings.deny_coverage scores.",
       "This text lived in settings.json as _README until #42: an unknown key there counts",
       "as a problem on claude_settings.valid."

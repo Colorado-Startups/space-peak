@@ -1,7 +1,7 @@
 import { ORIGIN } from "./pages";
 
 // Pure checks over one page's HTML. Each returns its problems; empty is a pass.
-// Limits mirror Git Crafter v7.0.2 Quality metrics, so CI fails first.
+// Limits mirror Bastion v7.0.2 Quality metrics, so CI fails first.
 export const WORDS_LIMIT = 50; // usability.words_before_action
 export const WEIGHT_LIMIT = 1600 * 1024; // design.total_bytes, 1600 KiB
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Space Peak's own metrics on the Pages tab, read from the repo, its built site and its CI.
-// The contract is Git Crafter's quality/collectors/README.md (v7.0.2): targets/space-peak.json pairs
+// The contract is Bastion's quality/collectors/README.md (v7.0.2): targets/space-peak.json pairs
 // with this file by name, repo values come from params, and nothing here throws. A missing file,
 // package or run is could_not_check with its reason, never 0.
 //
@@ -8,7 +8,7 @@
 //   node quality/collectors/space-peak.mjs --mcp-notice site/test-results
 // It prints one ::notice workflow command whose message is the MCP conformance tally as JSON.
 // GitHub keeps it as an annotation on that job's check run, and ai.mcp_conformance_share reads it
-// back through the Checks API. Git Crafter's ci-standard.yml has no artifact step, and the job log
+// back through the Checks API. Bastion's ci-standard.yml has no artifact step, and the job log
 // is never read.
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -339,7 +339,7 @@ async function mcpShare(p, gh, repo) {
   const { workflow, job, branch, runs } = p.mcp;
   const source = `latest: the ${MCP_TITLE} annotation that node quality/collectors/space-peak.mjs --mcp-notice leaves on ${workflow} job ${job}, in the newest of the last ${runs} successful ${branch} runs whose ${job} job ran. A check site/e2e/mcp-not-applicable.json names is run and left out of the share`;
   if (!repo) return no("no repo: params.repo, GITHUB_REPOSITORY and the origin remote name none", source);
-  if (!gh) return no("no GitHub client: Git Crafter's collect.mjs passes lib", source);
+  if (!gh) return no("no GitHub client: Bastion's collect.mjs passes lib", source);
   try {
     const list = await gh.rest(`repos/${repo}/actions/workflows/${workflow}/runs?branch=${branch}&event=push&status=success&per_page=${runs}`);
     for (const run of list?.workflow_runs ?? []) {
@@ -352,7 +352,7 @@ async function mcpShare(p, gh, repo) {
   }
 }
 
-/** The five metrics, each measured or could_not_check with its reason. gh and repo default to Git Crafter's lib. */
+/** The five metrics, each measured or could_not_check with its reason. gh and repo default to Bastion's lib. */
 export async function collect({ root = process.cwd(), params = {}, lib, gh = lib?.ghClient ? lib.ghClient() : null, repo } = {}) {
   const p = { ...DEFAULTS, ...params, mcp: { ...DEFAULTS.mcp, ...params.mcp } };
   const slug = repo ?? (lib?.ownRepo ? await lib.ownRepo(root, p).catch(() => "") : (p.repo ?? process.env.GITHUB_REPOSITORY ?? ""));

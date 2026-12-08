@@ -1,8 +1,8 @@
 {"_about": "One picture per board card, drawn by 04_tools/space_peak_cards.py into docs/cards/generated/<slug>.svg. Each card's body links https://raw.githubusercontent.com/Colorado-Startups/space-peak/main/docs/cards/generated/<slug>.svg with alt as the image text. card is the board title, for finding the card. steps are 2 to 4 [tag, text] boxes; the last is the goal. Labels follow the card's body and, for an estimate, its register row.",
  "cards": [
   {"slug": "one-core-quality-build", "card": "A one-core Quality build",
-   "alt": "Flow: the 2-core runner costs $0 on a public repo and the slim runner has no Chrome, so this reopens if the repo goes private or Git Crafter splits the browser collect",
-   "steps": [["Now", "2-core runner, $0 on a public repo"], ["Blocks", "The slim runner has no Chrome"], ["Reopens", "The repo goes private, or Git Crafter splits the browser collect"]]},
+   "alt": "Flow: the 2-core runner costs $0 on a public repo and the slim runner has no Chrome, so this reopens if the repo goes private or Bastion splits the browser collect",
+   "steps": [["Now", "2-core runner, $0 on a public repo"], ["Blocks", "The slim runner has no Chrome"], ["Reopens", "The repo goes private, or Bastion splits the browser collect"]]},
   {"slug": "estimates-due", "card": "Resolve each estimate when its answer is due",
    "alt": "When each estimate's answer is due: Q-04 on 2031-01-31, Q-02 and Q-05 on 2035-12-31, Q-01 and Q-03 on 2040-12-31",
    "steps": [["Due 2031-01-31", "Q-04: over 500 orbital launch attempts in 2030"], ["Due 2035-12-31", "Q-02: kinetic launch above 100 km\nQ-05: published launch price under $1,000/kg"], ["Due 2040-12-31", "Q-01: kinetic launch to orbit\nQ-03: orbital launch from an inland US site"]]},

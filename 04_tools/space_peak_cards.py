@@ -2,7 +2,7 @@
 """space_peak_cards.py: one small picture for each card on the project board.
 
 A draft card on the board draws no Mermaid, so the Quality metric
-projects.cards_at_a_glance counts only an image on it (Git Crafter
+projects.cards_at_a_glance counts only an image on it (Bastion
 collectors/github/github-text.mjs, hasPicture). This script turns
 docs/cards/cards.json into one SVG per card in docs/cards/generated/. Each
 card's body links its picture from raw.githubusercontent.com, which serves

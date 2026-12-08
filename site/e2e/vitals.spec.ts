@@ -1,5 +1,5 @@
 // Lab vitals for every page in dist/, one cold load each under Lighthouse's mobile settings: our numbers, not Google's.
-// LAB and the LCP, CLS and TBT arithmetic copy Git Crafter's lab, quality/collectors/site/site-vitals.mjs at 8023bd46,
+// LAB and the LCP, CLS and TBT arithmetic copy Bastion's lab, quality/collectors/site/site-vitals.mjs at 8023bd46,
 // so this fails before the Quality page's design.lcp_mobile, design.cls_mobile and usability.tbt_mobile do.
 import { expect, test, type Browser } from "@playwright/test";
 import { existsSync, readdirSync } from "node:fs";

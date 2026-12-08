@@ -1,5 +1,5 @@
 // The site's design tokens as a Design Tokens Format JSON file, for the Quality page's design collector
-// (Git Crafter quality/collectors/site/site-scan.mjs readTokens), which reads JSON or YAML, not CSS.
+// (Bastion quality/collectors/site/site-scan.mjs readTokens), which reads JSON or YAML, not CSS.
 // Reads the custom properties of each CSS file in order, a later file winning, as the cascade does.
 // Writes { color: { name: { $value: "#hex" } }, "font-size": { "t-step-N": { $value: "1rem" } } }.
 // Usage: node quality/tokens-from-css.mjs out.json site/src/styles/tokens.css site/src/styles/space-peak.css

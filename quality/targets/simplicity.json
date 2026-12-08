@@ -2,7 +2,7 @@
  {
   "id": "simplicity.undated_figures",
   "params": {
-   "comment": "not_living: docs that record the past on purpose, so a read date in them never goes stale. Each entry is a regex over the doc's repo path, case ignored (Claudius collectors/simplicity/simplicity.mjs). Params merge key by key (Git Crafter quality/CONFIG.md, Overrides). So this list replaces the pack's and keeps its baseline entry. The concept brief is Draft v1, July 2026, and 02_substance/brief/ holds its parts. The brief's figures follow 02_substance/claims_register.md, whose rows carry each source and read date. The trade-off: a new undated figure in the brief is no longer flagged, so a brief edit takes its figure from a register row. docs/GO-LIVE.md is the go-live evidence, pinned to commit 0147c8f. Its two open rows are owner steps tracked on org project board 11. Issue #243.",
+   "comment": "not_living: docs that record the past on purpose, so a read date in them never goes stale. Each entry is a regex over the doc's repo path, case ignored (Tekton collectors/simplicity/simplicity.mjs). Params merge key by key (Bastion quality/CONFIG.md, Overrides). So this list replaces the pack's and keeps its baseline entry. The concept brief is Draft v1, July 2026, and 02_substance/brief/ holds its parts. The brief's figures follow 02_substance/claims_register.md, whose rows carry each source and read date. The trade-off: a new undated figure in the brief is no longer flagged, so a brief edit takes its figure from a register row. docs/GO-LIVE.md is the go-live evidence, pinned to commit 0147c8f. Its two open rows are owner steps tracked on org project board 11. Issue #243.",
    "not_living": [
     "baseline",
     "^02_substance/Space-Peak-Concept-Brief\\.md$",

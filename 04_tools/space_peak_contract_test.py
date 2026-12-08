@@ -24,7 +24,7 @@ files rather than inside one:
   C10 Every hook file on disk is actually wired in .claude/settings.json.
   C11 No workflow reimplements a check inline instead of calling a script.
   C13 is_exempt() honours every exempt glob C5 says is live.
-  C14 Every Git Crafter pin is one full SHA with its version comment, and
+  C14 Every Bastion pin is one full SHA with its version comment, and
       every Quality pack is pinned by a full SHA.
   C15 .claude/settings.json denies every rule claude_settings.required_deny
       lists in the rules file.
@@ -258,9 +258,9 @@ def ci_contracts(paths):
 
 
 def pin_contracts(paths):
-    """C14: one Git Crafter pin by full SHA, and every Quality pack by full SHA."""
+    """C14: one Bastion pin by full SHA, and every Quality pack by full SHA."""
     # ci.yml and pages.yml must move together, and a pack's collectors run in
-    # CI, so each is pinned like an action (Git Crafter quality/CONFIG.md).
+    # CI, so each is pinned like an action (Bastion quality/CONFIG.md).
     print()
     print("pins")
     pins = set()
@@ -269,7 +269,7 @@ def pin_contracts(paths):
             pins |= set(re.findall(
                 r"SoulCraft-Org/(?:bastion|git-crafter)/\S+@(\S+)( # v\d+\.\d+\.\d+)?",
                 read(rel)))
-    check("C14 one Git Crafter pin, full SHA with version comment",
+    check("C14 one Bastion pin, full SHA with version comment",
           len(pins) == 1 and all(re.fullmatch(r"[0-9a-f]{40}", sha) and tag
                                  for sha, tag in pins),
           f"pins: {sorted(pins)}")

@@ -1,5 +1,5 @@
 // node --test quality/local-check.test.mjs: the committed local run passes local-check.mjs, and each
-// forbidden kind of content, and each break from Git Crafter's run-file shape, fails it.
+// forbidden kind of content, and each break from Bastion's run-file shape, fails it.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";

@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| What | The spacepeak.co website, and the speculative thesis behind it. A concept for a ground-based electromagnetic mass driver bored through a Colorado peak, and the case for why cost-to-orbit is the choke point worth attacking |
+| What | The spacepeak.co website, and the speculative thesis behind it: the Satellite Sling, an electromagnetic mass driver bored through a Colorado peak. Its case: cost-to-orbit is the choke point worth attacking |
 | Site | [spacepeak.co](https://spacepeak.co), built from `main` |
 | Live | Since 2026-11-28, on Paul's word |
-| Where it stands | Next work: the [project board](https://github.com/orgs/Colorado-Startups/projects/11) ([docs/PROJECT.md](docs/PROJECT.md), with the map) |
+| Where it stands | The [project board](https://github.com/orgs/Colorado-Startups/projects/11): start at Next |
 | Start | [docs/START-HERE.md](docs/START-HERE.md), then [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Contribute | Open to anyone: corrections, sources, organisations, questions and tooling. Questions and ideas go to [Discussions](https://github.com/Colorado-Startups/space-peak/discussions). Everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md) |
 | Whose | The region for Southern Colorado, built jointly by [Colorado Startups](https://coloradostartups.org) and [Colorado Compute](https://coloradoai.us). Siblings: Photon Mountain, Fusion Canyon. [Brand guide](https://colorado-startups.github.io/brand/) |
@@ -28,22 +28,26 @@ flowchart LR
 | [docs/RULES.md](docs/RULES.md) | The two files to understand |
 | [docs/QUALITY.md](docs/QUALITY.md) | The Quality and Process pages |
 
+[![Map of the Space Peak region around Colorado Springs and Fountain](https://coloradostartups.org/maps/space-peak.svg)](https://colorado-startups.github.io/space-peak/map/)
+
+The region, not a launch site. Click for the live map.
+
 ## Folder map
 
 | Folder | Holds |
 | --- | --- |
-| `00_project_system/` | MASTER_PLAN.md. Read first |
+| `00_project_system/` | MASTER_PLAN.md: Paul's dated decisions |
 | `01_doctrine/` | voice.md and its parts. How this project writes, and what the linters enforce |
 | `02_substance/` | The concept brief, and claims_register.md |
-| `03_deliverables/` | The draft, the map (map/), the infographics |
-| `04_tools/` | The rules file, four checkers, the map builder |
+| `03_deliverables/` | The map (map/), the three infographics |
+| `04_tools/` | The rules file, three checkers, the map and card builders |
 | `site/` | The Astro 7 website, `site/src/`, `site/public/js/`; the /mcp Worker, `site/worker/` |
 | `data/` | Site data: one YAML file per organisation (data/orgs/), and the startup credits |
 | `scripts/` | The brand and startup credits pulls (scripts/brand/, scripts/resources/) |
-| `docs/` | Contributor start-here and topic docs |
+| `docs/` | Contributor start-here and topic docs; board-card pictures, `docs/cards/cards.json`, drawn by `04_tools/space_peak_cards.py` |
 | `LICENSES/` | The CC0 and 0BSD license texts |
 | `local/` | Operational files. Gitignored; the reviewer reads every path in the diff |
-| `.claude/` | Two skills, one agent, settings |
+| `.claude/` | Three skills, one agent, settings |
 | `.github/` | CI, templates, CODEOWNERS, rulesets |
 | `quality/` | Bastion Quality and Process page configs, and our collector, `quality/collectors/` |
 

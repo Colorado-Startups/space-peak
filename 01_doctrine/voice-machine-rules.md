@@ -16,8 +16,6 @@ Not in drafts, not in memos, not in commit messages, not in this doctrine. Use a
 
 Both checks block: `em-dash` and `spaced-en-dash`. Each is a literal character match, so each is deterministic, fast, and auto-fixable without judgement. No other purely stylistic rule gets that treatment.
 
-History: the original concept brief was written with 35 em dashes, before this rule existed. The repository's first commit preserves it exactly as written, and a later commit normalizes it. The history shows the project as it actually was, which matters more than a clean first commit.
-
 ## Warning: no bare figures
 
 Every number presented as a fact needs one of three things in the same sentence:

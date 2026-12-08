@@ -56,13 +56,12 @@ Open `http://localhost:3316/`. A `file://` page cannot fetch the GeoJSON.
 
 Summit points: USGS GNIS, public domain. Region loop: US Census TIGERweb road lines, via the coloradostartups.org repository; Census data is not copyrighted. OpenFreeMap's basemap tiles (OpenMapTiles, OpenStreetMap contributors) and Mapterhorn's terrain load at view time, credited on the map. The data here is CC0. This repository stores no OpenStreetMap data.
 
-## History
-
-| Date | Change |
-| --- | --- |
-| 2026-10-05 | Felt was the plan; its MCP was not on the workspace plan, and no register row held a coordinate |
-| 2026-11-15 | This page replaced an earlier Leaflet site map whose coordinates had no register rows and whose exclusions shared the summits' symbol |
-
 ## SVGs
 
-`03_deliverables/infographics/` holds three hand-drawn SVGs older than this map, each now superseded, kept for a different job, or retired. The mass-driver cross-section, a diagram and not a map, probably survives: a recommendation, not a decision.
+| `03_deliverables/infographics/` | Now |
+| --- | --- |
+| `01-Aerospace-Alley-map.svg` | Brand v5 inks (#255) |
+| `02-Springs-corridor-vs-Silicon-Valley.svg` | Brand v5 inks (#256) |
+| `03-Mass-driver-cross-section.svg` | The Satellite Sling, painted under code-built labels (#278) |
+
+The site serves none of them.

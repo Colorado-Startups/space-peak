@@ -10,19 +10,19 @@ This doctrine restates rules that live elsewhere. Where it does, the higher laye
 
 ```mermaid
 flowchart LR
-  H["1. Code-OS rules/writing-and-gates.md"] -->|wins over| J["2. 04_tools/space_peak_rules.json"]
+  H["1. Bastion rules/writing-and-gates.md"] -->|wins over| J["2. 04_tools/space_peak_rules.json"]
   J -->|wins over| P["3. This file and its parts"]
 ```
 
 | Layer | Role |
 | --- | --- |
-| 1. Code-OS `rules/writing-and-gates.md` | Canonical, and wins. It is the maintainer's house writing standard (not public) |
+| 1. [Bastion `rules/writing-and-gates.md`](https://github.com/SoulCraft-Org/bastion/blob/main/rules/writing-and-gates.md) | Canonical, and wins. It is the maintainer's house writing standard |
 | 2. `04_tools/space_peak_rules.json` | The machine-readable copy that the checkers read. It carries every house rule that applies here, so this repository is complete for contributors. It must agree with the house file, and loses to it |
 | 3. This file and its parts | The project prose layer. If it and the JSON disagree, the JSON wins |
 
 **The remedy, not just the precedence:** when a disagreement is found, the losing file is corrected in the same session. Precedence without a remedy becomes a standing excuse for drift.
 
-One correction has already run through that path. An earlier draft of this file argued that conditionals are honest framing for technology that does not exist yet. It un-flagged "potentially" along with "could", "might" and "may". The house rules name **"potentially"** in the hedging cut list. The house file won: "potentially" is now banned here too. The divergence covers only the three terms the house rules do not name: "could be", "might be" and "may be" ([Plain words](voice-plain-words.md#one-documented-divergence)).
+The house rules name **"potentially"** in the hedging cut list, so it is banned here. The one divergence is in [Plain words](voice-plain-words.md#one-documented-divergence).
 
 ## The parts
 
@@ -38,5 +38,5 @@ One correction has already run through that path. An earlier draft of this file 
 
 Deliberate gaps, to be filled when there is something real to say, not filled now for completeness:
 
-- Tone in long-form versus short-form. There is one draft; there is no evidence yet.
+- Tone in long-form versus short-form. There is no evidence yet.
 - Visual voice for the SVGs. The map has its convention, in [Map and site](voice-map-and-site.md); the three SVGs predate it.

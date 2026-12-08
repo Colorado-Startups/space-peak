@@ -22,9 +22,7 @@ flowchart LR
   T["The type of place: Peak, Mountain, Canyon"] --> N
 ```
 
-The brief's naming section now makes this case directly, and lists "Satellite" among the rejected alternatives beside "Aero" and "Radar". `00_project_system/MASTER_PLAN.md` still carries the old name in places; it is a frozen planning record from 2026-07-14 and is left as written.
-
-This was decided by the cross-session orchestrator on Paul's delegation. Paul can reverse it, and the pull request that landed it is the place to say so.
+The brief's naming section makes this case directly, and lists "Satellite" among the rejected alternatives beside "Aero" and "Radar".
 
 ## The launcher is the Satellite Sling
 

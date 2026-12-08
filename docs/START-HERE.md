@@ -60,9 +60,7 @@ python3 04_tools/space_peak_claims.py --register 02_substance/claims_register.md
 
 ## 5. Where the work is (3 min)
 
-The [Space Peak project board](https://github.com/orgs/Colorado-Startups/projects/11). Bugs and quick fixes are issues; larger work is a card.
-
-The master plan's phases are done: spacepeak.co went live on 2026-11-28. `00_project_system/MASTER_PLAN.md` keeps the decisions.
+The [Space Peak project board](https://github.com/orgs/Colorado-Startups/projects/11): start at Next. Bugs and quick fixes are issues; larger work is a card.
 
 ## 6. Add an organisation
 
@@ -74,11 +72,7 @@ The master plan's phases are done: spacepeak.co went live on 2026-11-28. `00_pro
 
 ## 7. Where checks run
 
-| Check | Where |
-| --- | --- |
-| One checker, one test file, the dev server | Your machine, briefly |
-| Claims, voice, self-tests, contract test, the Quality collector tests | CI, when a file they read changes (`paths:` in `ci.yml`) |
-| `astro check`, build, vitest, Playwright and axe, the MCP conformance suite | CI, when `site/`, `data/`, `package.json`, the lockfile, `.nvmrc` or `wrangler.jsonc` changes |
+One checker, one test file or the dev server runs on your machine, briefly. Everything else runs in CI: [RUNNING-CHECKS.md](RUNNING-CHECKS.md) says which block runs when.
 
 ## 8. Make your first contribution
 

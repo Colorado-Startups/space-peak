@@ -1,6 +1,6 @@
 # Quality and Process pages
 
-`.github/workflows/pages.yml` builds Bastion's Quality, Speed and Consumption page and its Process page, from `quality/config.json` and `quality/process/config.json`. They measure this repository's pull requests, CI and Claude sessions. They are not the thought-leadership piece, and publishing them publishes nothing about a mountain.
+`.github/workflows/pages.yml` builds Bastion's Quality, Speed and Consumption page and its Process page, from `quality/config.json` and `quality/process/config.json`. They measure this repository's pull requests, CI and Claude sessions. They are not spacepeak.co, and publishing them publishes nothing about a mountain.
 
 ```mermaid
 flowchart LR
@@ -39,9 +39,4 @@ Some metrics need this Mac's own data: deploys through Wrangler, the Claude tabs
 
 ## The map at /map/
 
-The same workflow serves the map in `03_deliverables/map/` at `/map/`. It is a repository deliverable, not the piece.
-
-| Where | Rule |
-| --- | --- |
-| The map page | It says "speculative" once, and every summit point keeps its USGS GNIS source |
-| Across the site | Each figure is labelled as the claims register's [labelling rule](../02_substance/claims_register.md#labelling-an-unconfirmed-figure) says |
+The same workflow serves the map in `03_deliverables/map/` at `/map/`. It is a repository deliverable, not spacepeak.co. Every summit point keeps its USGS GNIS source, and each figure follows the register's [labelling rule](../02_substance/claims_register.md#labelling-an-unconfirmed-figure).

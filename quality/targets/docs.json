@@ -166,25 +166,12 @@
      ]
     },
     {
-     "doc": "docs/PROJECT.md",
-     "area": [
-      "00_project_system/MASTER_PLAN.md"
-     ]
-    },
-    {
      "doc": "docs/PULL-REQUESTS.md",
      "area": [
       ".github/dco.yml",
       "LICENSE",
       "LICENSES/",
       "AGENTS.md"
-     ]
-    },
-    {
-     "doc": "docs/GO-LIVE.md",
-     "area": [
-      "wrangler.jsonc",
-      "site/src/pages/robots.txt.ts"
      ]
     },
     {

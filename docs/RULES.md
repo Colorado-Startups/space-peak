@@ -23,8 +23,6 @@ flowchart LR
   Q -- no --> F["It fails"]
 ```
 
-The contract test asserts that every check is classified in the rules file and that the exempt list stays honest. So a new rule cannot be added without being registered. It fails if a new check is unclassified, or if an exempt entry has no reason or no longer matches a real path. It also fails if a Claude hook is wired but missing.
-
 ## If a check is wrong
 
 Open a **Tooling** issue with the exact input. False positives are worth reporting as urgently as false negatives.
@@ -33,12 +31,7 @@ Do not work around a check by rewording a claim into something the regex misses.
 
 ## Two things no check can catch
 
-Verify these by hand before anything ships:
-
-| Drift | Example |
-| --- | --- |
-| A hedged source set as an exact number in display type | "About 200 g" becoming "200 g" in a pull quote |
-| A status verb drifting under compression | "The brief proposes" becoming "the plan is" |
+[Judgement rules](../01_doctrine/voice-judgement.md#two-failure-modes-no-lint-can-catch) lists both. Check them by hand before anything ships.
 
 ## A template for sibling projects
 

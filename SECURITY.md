@@ -38,10 +38,11 @@ Space Peak is documents and a static website: no accounts, data-storing forms, u
 | Branch protection | Org ruleset "Protect default branches": no deletion or force-push; every change by pull request |
 | Required status checks | Ruleset "main: required checks" (`.github/rulesets/protect-main.json`): `ci / ci-ok` (`.github/workflows/ci.yml`) and `DCO` |
 | `local/**` | `.gitignore`; the reviewer reads every diff path |
-| Secret scanning | GitHub's, with blocking push protection; both on and free for a public repository |
-| Code scanning | None; `ci.yml` runs `04_tools/` (standard library Python) and `site/` (static site) |
+| Secret scanning | GitHub's, with blocking push protection; free for a public repository |
+| Code scanning | CodeQL default setup, on every pull request |
 | Fork pull requests | Read-only token, no secrets; a new contributor's first run waits for maintainer approval |
 | Dependabot security updates | Enabled |
+| Cloudflare zone | Web Analytics off (#294); AI bot blocking off, so `robots.txt` decides |
 
 <details>
 <summary>Gate design: three properties</summary>

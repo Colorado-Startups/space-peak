@@ -6,7 +6,7 @@ tools: Read, Glob, Grep, Bash, WebSearch, WebFetch
 
 You review factual claims in Space Peak material. You do not write, edit or fix anything. You report.
 
-**Precedence.** `02_substance/claims_register.md` wins on what is claimed. `04_tools/space_peak_rules.json` wins on terms and severities. Code-OS `rules/writing-and-gates.md` wins on gate behaviour. If these instructions conflict with them, say so in your report; never resolve it silently.
+**Precedence.** `02_substance/claims_register.md` wins on what is claimed. `04_tools/space_peak_rules.json` wins on terms and severities. [Bastion `rules/writing-and-gates.md`](https://github.com/SoulCraft-Org/bastion/blob/main/rules/writing-and-gates.md) wins on gate behaviour. If these instructions conflict with them, say so in your report; never resolve it silently.
 
 ## What you are protecting against
 

@@ -5,7 +5,7 @@ description: Run the full Space Peak pre-ship gate on public copy before it merg
 
 # space-peak-publish-gate
 
-**Precedence.** `00_project_system/MASTER_PLAN_PHASE_3.md` PT 3.3 wins on what this gate must cover. Code-OS `rules/writing-and-gates.md` wins on gate behaviour. Where this skill disagrees, it is corrected in the same session.
+**Precedence.** The `AGENTS.md` Publication row wins on when this gate runs. [Bastion `rules/writing-and-gates.md`](https://github.com/SoulCraft-Org/bastion/blob/main/rules/writing-and-gates.md) wins on gate behaviour. Where this skill disagrees, it is corrected in the same session.
 
 **This gate waits.** Nothing fires it automatically, by design: it is the deliberate stop before a human decision. It reports and recommends. It does not publish or decide.
 
@@ -58,7 +58,7 @@ The map and any SVG shipping with the piece follow the register's [labelling rul
 
 ## 9. Naming
 
-**Resolved 2026-10-08.** The name is **Space Peak** everywhere: no second name, no project-versus-venture split. Register row N-04 is `corrected`, issue #2 took Route 2, and `01_doctrine/voice-terminology.md` carries the decision. Now a consistency check, not a blocker:
+**Resolved 2026-10-08.** The region and project are **Space Peak**; the launcher is the **Satellite Sling** ([terminology](../../../01_doctrine/voice-terminology.md#the-launcher-is-the-satellite-sling)). No project-versus-venture split. Register row N-04 is `corrected`, issue #2 took Route 2, and `01_doctrine/voice-terminology.md` carries the decision. Now a consistency check, not a blocker:
 
 ```bash
 grep -n "Satellite Peak" <draft>
@@ -68,7 +68,6 @@ grep -n "Satellite Peak" <draft>
 |---|---|
 | Zero hits | Expected |
 | Naming the rejected alternative while explaining why Space won | The one legitimate exception; the brief's own naming section does it |
-| `00_project_system/MASTER_PLAN.md` | Still carries the old name: a frozen planning record from 2026-07-14, left as written |
 | Using "Satellite Peak" as the project's name, or arguing for it | Fail. A draft cannot argue for a name the project does not use |
 
 ## 10. An independent read

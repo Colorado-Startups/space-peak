@@ -46,7 +46,7 @@ Space Peak is documents and a static website: no accounts, data-storing forms, u
 <details>
 <summary>Gate design: three properties</summary>
 
-From the maintainer's house standard, Code-OS `rules/writing-and-gates.md` (not public), which wins. `04_tools/space_peak_rules.json` carries each applicable rule, so contributors need nothing else.
+From the maintainer's house standard, [Bastion `rules/writing-and-gates.md`](https://github.com/SoulCraft-Org/bastion/blob/main/rules/writing-and-gates.md), which wins. `04_tools/space_peak_rules.json` carries each applicable rule, so contributors need nothing else.
 
 - **One definition, many call sites.** Every rule lives in that file. CI shells out to its `04_tools/` checker, and the contract test asserts no workflow reimplements one in YAML.
 - **Block on the certain, warn on the likely.** The data file sets severity; heuristics warn.

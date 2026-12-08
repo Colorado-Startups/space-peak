@@ -1,25 +1,11 @@
-# MASTER_PLAN.md - Space Peak (Satellite Peak)
+# MASTER_PLAN.md - Space Peak decisions
 
-Space Peak's master plan, written 2026-07-14: one decision, then branches. The phases are history. The decisions below record what changed; the site went live on 2026-11-28. Next work is on the [project board](https://github.com/orgs/Colorado-Startups/projects/11).
-
-## Plan map
+Paul's dated decisions for Space Peak, each kept word for word. The 2026-07-14 plan they answered is done and lives in git history. Next work is on the [project board](https://github.com/orgs/Colorado-Startups/projects/11).
 
 ```mermaid
 flowchart LR
-  P1["Phase 1: UA 1.1"] -->|"(a) Park"| P2["Phase 2: struck"]
-  P1 -->|"(b) Publish, Decision 2026-10-05"| P3["Phase 3: done, live 2026-11-28"]
-  P1 -->|"(c) Develop"| P4["Phase 4: struck"]
+  A["2026-10-05<br/>Publish"] --> B["2026-11-12<br/>Open source"] --> C["2026-11-16<br/>spacepeak.co"] --> D["2026-11-27<br/>Odds approved"] --> E["2026-11-28<br/>Live"]
 ```
-
-| Section | Its steps |
-| --- | --- |
-| [Terms](MASTER_PLAN_CONTEXT.md#terms), [Mission](MASTER_PLAN_CONTEXT.md#mission), [Current state](MASTER_PLAN_CONTEXT.md#current-state) | |
-| [Phase 1: The decision](MASTER_PLAN_PHASES_1_2.md#phase-1-the-decision) | [UA 1.1](MASTER_PLAN_PHASES_1_2.md#ua-11---disposition-decision) |
-| [Phase 2: Park](MASTER_PLAN_PHASES_1_2.md#phase-2-park-conditional-only-if-ua-11--park-struck-by-decision-2026-10-05) | PT 2.1 |
-| [Phase 3: Publish as thought leadership](MASTER_PLAN_PHASE_3.md#phase-3-publish-as-thought-leadership-conditional-only-if-ua-11--publish) | [PT 3.1](MASTER_PLAN_PHASE_3.md#pt-31---adapt-the-brief-into-a-publishable-draft), [UA 3.2](MASTER_PLAN_PHASE_3.md#ua-32---astraeon-reviews-and-places-the-piece), [PT 3.3](MASTER_PLAN_PHASE_3.md#pt-33---final-pre-ship-review) |
-| [Phase 4: Develop the thesis](MASTER_PLAN_PHASE_4.md#phase-4-develop-the-thesis-conditional-only-if-ua-11--develop-struck-by-decision-2026-10-05) | [PT 4.1](MASTER_PLAN_PHASE_4.md#pt-41---ruggedized-satellite-landscape-memo), [PT 4.2](MASTER_PLAN_PHASE_4.md#pt-42---power-and-cadence-model-memo), [PT 4.3](MASTER_PLAN_PHASE_4.md#pt-43---firing-lane-and-land-status-pre-diligence-memo), [UA 4.4](MASTER_PLAN_PHASE_4.md#ua-44---go-pivot-or-park) |
-| [Open questions for Astraeon](MASTER_PLAN_PHASES_1_2.md#open-questions-for-astraeon) | |
-| [Decisions](#decisions) | Below, in this file |
 
 ## Decisions
 

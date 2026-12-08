@@ -8,7 +8,7 @@ flowchart LR
   K -- red --> C
   K -- green --> R["A maintainer reads the whole diff"]
   R --> M["Squash merge"]
-  M --> W["Workers Builds updates the preview host"]
+  M --> W["Workers Builds deploys spacepeak.co"]
 ```
 
 Space Peak is open to everyone. Corrections, sources, organisations, tooling fixes and good questions all count. You do not need to be an engineer to help.
@@ -17,16 +17,7 @@ Mountain facts live in `02_substance/claims_register.md`, each with its status.
 
 ## Ways to help
 
-| You have | Start here |
-| --- | --- |
-| A question or an idea | [Discussions](https://github.com/Colorado-Startups/space-peak/discussions), in Q&A or Ideas |
-| A claim that is wrong, or a source that verifies one | The **Claim correction** issue form |
-| An organisation for spacepeak.co | The **Add your organisation** issue form, or a YAML file in `data/orgs/` |
-| A page that is hard to see, hear, read or use | The **Accessibility problem** issue form |
-| A page or an MCP tool that is broken | The **Site or MCP problem** issue template |
-| A checker that misfired | The **Tooling** issue form |
-| A change ready to go | A pull request, below |
-| A security concern | `SECURITY.md`. Never a public issue |
+[SUPPORT.md](SUPPORT.md) lists where each question, issue form and security concern goes. A change ready to go is a pull request, below. An organisation can also arrive as one YAML file in `data/orgs/`.
 
 Issues labelled `good first issue` are a good place to start.
 
@@ -53,10 +44,6 @@ Issues labelled `good first issue` are a good place to start.
 | Each fact and location names its source by `id` | The same schema |
 | A mountain claim goes in the claims register with its status | `04_tools/space_peak_claims.py` |
 | Prose cites as "(Publisher, read 2026-11-16)" | A reviewer, by hand |
-
-## What the checks do
-
-Two checks must pass before a pull request can merge: `ci / ci-ok` and `DCO`. The `DCO` check fails on a commit without a `Signed-off-by:` line.
 
 ## Who decides
 

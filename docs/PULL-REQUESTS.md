@@ -29,7 +29,7 @@ Space Peak is dedicated to the public domain under CC0 1.0, and its code is also
 
 ## Help from an AI agent
 
-Using an AI agent is fine. Say so in the pull request. Agents follow `CLAUDE.md`; see `AGENTS.md`.
+Using an AI agent is fine. Say so in the pull request. Agents follow `AGENTS.md`, which `CLAUDE.md` imports.
 
 ## For maintainers: reviewing outside pull requests
 

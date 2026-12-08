@@ -24,4 +24,4 @@ flowchart LR
   C -->|"no, and precise about that"| D["A conditional: not flagged"]
 ```
 
-This divergence is registered in the rules file under `hedge_words.deliberately_absent`, with its reason. The contract test asserted that `voice.md` explains it (C12b) until #32 dropped the prose agreement checks; no test reads this prose now. It covers only those three terms. "Potentially" is banned, because the house rules name it ([the correction](voice.md#precedence-stated-before-anything-else)).
+This divergence is registered in the rules file under `hedge_words.deliberately_absent`, with its reason. It covers only those three terms. "Potentially" is banned, because the house rules name it.

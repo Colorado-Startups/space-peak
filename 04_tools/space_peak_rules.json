@@ -2,7 +2,7 @@
   "_README": [
     "THE SINGLE SOURCE OF TRUTH for every Space Peak gate.",
     "",
-    "Required by Code-OS rules/writing-and-gates.md: 'Rules belong in data, not in",
+    "Required by Bastion rules/writing-and-gates.md: 'Rules belong in data, not in",
     "a regex. Put the terms, tokens and figures in one machine-readable file. Have a",
     "test assert that every human-facing surface still agrees with it.' That test is",
     "04_tools/space_peak_contract_test.py and it runs in CI (.github/workflows/ci.yml).",
@@ -12,7 +12,7 @@
     "prose surfaces (README, CLAUDE.md, voice.md) from drifting away from the",
     "checkers in silence.",
     "",
-    "If this file and Code-OS rules/writing-and-gates.md disagree, that file wins",
+    "If this file and Bastion rules/writing-and-gates.md disagree, that file wins",
     "and this one gets corrected in the same session."
   ],
 
@@ -41,7 +41,7 @@
       "stale-read"
     ],
     "_notes": {
-      "spaced-en-dash": "Blocks, moved from warning on 2026-10-08. Code-OS rules/writing-and-gates.md says a spaced en dash reads as an em dash, 'so that is out too', and that file wins. The test is a literal character match (space, U+2013, space), so it is deterministic, fast, and auto-fixable, the same as em-dash. An unspaced en dash in a range such as 3-4 does not match. Claude-OS voice_lint.py made the same correction in commit f3ece8b.",
+      "spaced-en-dash": "Blocks, moved from warning on 2026-10-08. Bastion rules/writing-and-gates.md says a spaced en dash reads as an em dash, 'so that is out too', and that file wins. The test is a literal character match (space, U+2013, space), so it is deterministic, fast, and auto-fixable, the same as em-dash. An unspaced en dash in a range such as 3-4 does not match. Claude-OS voice_lint.py made the same correction in commit f3ece8b.",
       "unattributed-figure": "Warns, not blocks. The upstream Photon Mountain script graded this FAIL, but its own docstring calls it a heuristic that 'flags candidates for human review'. Demoted here to match the house rule.",
       "unregistered-claim": "Warns. Regex detection of place-shaped proper nouns is a heuristic by construction.",
       "stale-read": "Warns. A confirmed register row whose newest source read is older than limits.max_read_age_days. The age is a guideline, so it never blocks (issue 243's follow-up)."
@@ -88,7 +88,7 @@
 
   "hedge_words": {
     "_README": [
-      "From Code-OS rules/writing-and-gates.md, which is canonical and wins.",
+      "From Bastion rules/writing-and-gates.md, which is canonical and wins.",
       "",
       "'potentially' appears here because the house rules name it. An earlier draft",
       "of 01_doctrine/voice.md argued that conditionals are honest framing for",
@@ -110,7 +110,7 @@
 
   "ai_tells": {
     "_README": [
-      "From Code-OS rules/writing-and-gates.md 'No AI tells'. Canonical there; this",
+      "From Bastion rules/writing-and-gates.md 'No AI tells'. Canonical there; this",
       "is the machine-readable copy the checker reads. Warning severity: a tell is a",
       "judgement call about register, not a certainty."
     ],
@@ -142,7 +142,7 @@
       { "glob": "04_tools/space_peak_rules.json", "reason": "Is the list of banned terms." },
       { "glob": "01_doctrine/voice.md", "reason": "States the rules, so it quotes bad examples beside good ones." },
       { "glob": "01_doctrine/voice-plain-words.md", "reason": "The voice doctrine's plain-words part lists the hedge words and AI tells by name, beside the conditionals it leaves unflagged." },
-      { "glob": "00_project_system/MASTER_PLAN*.md", "reason": "The dated record of Paul's decisions and the 2026-07-14 plan, kept word for word, so its long-sentence and hedge warnings stay." }
+      { "glob": "00_project_system/MASTER_PLAN*.md", "reason": "The dated record of Paul's decisions, kept word for word, so its long-sentence and hedge warnings stay." }
     ]
   },
 

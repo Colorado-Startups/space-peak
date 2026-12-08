@@ -5,11 +5,11 @@ description: Walk the Space Peak honesty gate against a named file, checking eve
 
 # space-peak-fact-guardrails
 
-**Precedence.** `02_substance/claims_register.md` wins on claims and their status. `04_tools/space_peak_rules.json` wins on term lists and severities. Code-OS `rules/writing-and-gates.md` wins on gate design. Where this skill disagrees, **it is corrected in the same session**.
+**Precedence.** `02_substance/claims_register.md` wins on claims and their status. `04_tools/space_peak_rules.json` wins on term lists and severities. [Bastion `rules/writing-and-gates.md`](https://github.com/SoulCraft-Org/bastion/blob/main/rules/writing-and-gates.md) wins on gate design. Where this skill disagrees, **it is corrected in the same session**.
 
 **This gate waits.** `ci.yml` runs the mechanical half on every pull request. This skill adds web verification and register updates no check can do.
 
-Use it when a file for external use states facts, figures or land statuses, and at MASTER_PLAN PT 3.3, the pre-ship gate. Skip pure process docs with no factual claims.
+Use it when a file for external use states facts, figures or land statuses, and before public copy merges, since every merge deploys. Skip pure process docs with no factual claims.
 
 | Hand off | To |
 |---|---|

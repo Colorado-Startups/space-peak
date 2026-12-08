@@ -2,7 +2,7 @@
 """space_peak_lint.py: the mechanical half of the Space Peak voice check.
 
 Rules source, in precedence order:
-  1. Code-OS rules/writing-and-gates.md   canonical, wins
+  1. Bastion rules/writing-and-gates.md   canonical, wins
   2. 04_tools/space_peak_rules.json         machine-readable copy
   3. 01_doctrine/voice.md and its parts     project prose, must agree with 2
   4. this script                            reads 2, decides nothing

@@ -1,6 +1,6 @@
 # Quality and Process pages
 
-`.github/workflows/pages.yml` builds Git Crafter's Quality, Speed and Consumption page and its Process page, from `quality/config.json` and `quality/process/config.json`. They measure this repository's pull requests, CI and Claude sessions. They are not the thought-leadership piece, and publishing them publishes nothing about a mountain.
+`.github/workflows/pages.yml` builds Bastion's Quality, Speed and Consumption page and its Process page, from `quality/config.json` and `quality/process/config.json`. They measure this repository's pull requests, CI and Claude sessions. They are not the thought-leadership piece, and publishing them publishes nothing about a mountain.
 
 ```mermaid
 flowchart LR
@@ -26,11 +26,11 @@ The MCP share comes from a notice that `ci.yml`'s standard job leaves on itself 
 
 ## Metrics from this Mac
 
-Some metrics need this Mac's own data: deploys through Wrangler, the Claude tabs from Claude Code transcripts, and credits. CI cannot read them. So a session runs Git Crafter's local collect and commits `quality/data/local.json` by pull request ([Git Crafter's Quality README](https://github.com/SoulCraft-Org/bastion/blob/feedd40e028a73d4eca485d455bdd20b8fa21a5a/quality/README.md)).
+Some metrics need this Mac's own data: deploys through Wrangler, the Claude tabs from Claude Code transcripts, and credits. CI cannot read them. So a session runs Bastion's local collect and commits `quality/data/local.json` by pull request ([Bastion's Quality README](https://github.com/SoulCraft-Org/bastion/blob/feedd40e028a73d4eca485d455bdd20b8fa21a5a/quality/README.md)).
 
 | Step | What happens |
 | --- | --- |
-| Checkout | A Git Crafter checkout at the pin, with the two packs in `CODE_OS_PACKS` |
+| Checkout | A Bastion checkout at the pin, with the two packs in `CODE_OS_PACKS` |
 | Collect | `collect.mjs --local --only NAME`, once per collector, because a full run would also run vitest and a browser, which stay in CI |
 | Scrub | Before the commit, `node quality/local-check.mjs --scrub` rewrites the local paths collectors leave |
 | Test | `quality/local-check.test.mjs` then fails on transcript text, home paths, emails, account names or keys |

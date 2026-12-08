@@ -4,7 +4,7 @@ Two checks are required on `main`: `ci / ci-ok` and `DCO`. A pull request cannot
 
 ```mermaid
 flowchart LR
-  P["Pull request to main"] --> C[".github/workflows/ci.yml<br/>calls Git Crafter ci-standard.yml"]
+  P["Pull request to main"] --> C[".github/workflows/ci.yml<br/>calls Bastion ci-standard.yml"]
   C --> K["ci / ci-ok"]
   P --> D["DCO"]
   K --> B{"Both pass?"}
@@ -15,7 +15,7 @@ flowchart LR
 
 | Control | Where | Blocking? |
 | --- | --- | --- |
-| The checks a change's files need, on every pull request, forks included | `.github/workflows/ci.yml`, which calls Git Crafter's `ci-standard.yml`. One short job runs every Space Peak checker in `04_tools/`. `ci / ci-ok` is the one verdict of all of `ci.yml`, its standard job included | **Yes**, required on `main` |
+| The checks a change's files need, on every pull request, forks included | `.github/workflows/ci.yml`, which calls Bastion's `ci-standard.yml`. One short job runs every Space Peak checker in `04_tools/`. `ci / ci-ok` is the one verdict of all of `ci.yml`, its standard job included | **Yes**, required on `main` |
 | Secrets | GitHub secret scanning with push protection | **Yes**, at push |
 | Deletion, force-push, and any change outside a pull request | The org ruleset "Protect default branches" | **Yes** |
 

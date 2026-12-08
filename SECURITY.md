@@ -60,7 +60,7 @@ From the maintainer's house standard, Code-OS `rules/writing-and-gates.md` (not 
 | --- | --- |
 | Site npm packages | Pinned to exact versions in `site/package.json` and `package-lock.json`; CI installs them with `npm ci` |
 | `04_tools/` | No third-party dependencies, deliberately: checks must run identically on a laptop and in CI, with nothing to install or go stale |
-| GitHub Actions | SHA-pinned, not tagged, so a moved tag cannot change what runs. Git Crafter's `ci-standard.yml` conformance step checks its own pin |
+| GitHub Actions | SHA-pinned, not tagged, so a moved tag cannot change what runs. Bastion's `ci-standard.yml` conformance step checks its own pin |
 | `.github/workflows/actions.lock` | Each action `pages.yml` runs, and those they call, at its commit. `gh actions-lock --verify` checks it; a pin change updates it in the same pull request |
 | Dependabot | Proposes updates weekly, after the cooldown in `.github/dependabot.yml`, all merged by hand |
 

@@ -1,5 +1,5 @@
 {
- "comment": "Space Peak's Quality, Speed and Consumption config, from Git Crafter templates/quality (v7.0.2). Projects reads the public Space Peak board, org project 11 (params.project_title in targets/github.json). The Claudius pack adds six Claude tabs and compute-crafter adds Credits; a pack's tabs join only the default list, so each is listed here as [\"id\", \"Name\"], as Claudius's own config does: actions/pages reads this file before it checks a pack out, and a bare pack id is unknown then. web turns on Pages for spacepeak.co. Keys: Git Crafter quality/CONFIG.md.",
+ "comment": "Space Peak's Quality, Speed and Consumption config, from Bastion (once Git Crafter) templates/quality (v7.0.2). Projects reads the public Space Peak board, org project 11 (params.project_title in targets/github.json). The Tekton pack (once Claudius) adds six Claude tabs and Pylon (once compute-crafter) adds Credits; a pack's tabs join only the default list, so each is listed here as [\"id\", \"Name\"], as Tekton's own config does: actions/pages reads this file before it checks a pack out, and a bare pack id is unknown then. web turns on Pages for spacepeak.co. Keys: Git Crafter quality/CONFIG.md.",
  "tabs": [
   "code",
   "documentation",
@@ -46,6 +46,6 @@
  "web": true,
  "packs": [
   "SoulCraft-Org/tekton@ed5876190fa37fdffc2fd4a7467741891c5188b2",
-  "SoulCraft-Org/compute-crafter@a1c6d5b6d5b05d4d4ffe650cd4374927d210bc9c"
+  "SoulCraft-Org/pylon@a1c6d5b6d5b05d4d4ffe650cd4374927d210bc9c"
  ]
 }

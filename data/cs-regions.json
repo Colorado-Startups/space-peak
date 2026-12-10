@@ -1,49 +1,15 @@
 [
   {
-    "activity": {
-      "asOf": "2026-12-10",
-      "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "rank": 1,
-      "score": 421,
-      "totalRegions": 6
-    },
-    "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/7",
+    "id": "photon-mountain",
+    "name": "Photon Mountain",
+    "summary": "Photon Mountain is the Colorado Startups region for Boulder, Golden, Arvada and Denver. It runs along the foothills, from the Flatirons to downtown Denver, and takes in the towns around them, from Longmont to Lakewood.",
+    "url": "/regions/photon-mountain/",
     "cities": [
       "Boulder",
       "Golden",
       "Arvada",
       "Denver"
     ],
-    "counts": {
-      "events": 32,
-      "investors": 55,
-      "resources": 249,
-      "startups": 85
-    },
-    "geography": {
-      "areaSqMi": 75,
-      "roads": [
-        "CO-93 and Broadway",
-        "Pearl St and Pearl Pkwy",
-        "Foothills Pkwy",
-        "US-36",
-        "McCaslin Blvd and Indiana St",
-        "W 64th Ave and Ward Rd",
-        "I-70",
-        "I-25",
-        "Park Ave West",
-        "Broadway",
-        "W Colfax Ave",
-        "Wadsworth Blvd",
-        "W 44th Ave",
-        "10th St and Washington Ave"
-      ],
-      "spanMi": 24.6,
-      "vsSiliconValley": 0.79
-    },
-    "id": "photon-mountain",
-    "mcpUrl": "https://photonmountain.co/mcp",
-    "name": "Photon Mountain",
     "nearby": [
       "Louisville",
       "Lafayette",
@@ -61,7 +27,6 @@
       "Wheat Ridge",
       "Evergreen"
     ],
-    "repoUrl": "https://github.com/Colorado-Startups/photon-mountain",
     "resources": [
       "3lines-venture-capital",
       "accenture",
@@ -351,43 +316,49 @@
       "zayo"
     ],
     "siteUrl": "https://photonmountain.co",
-    "summary": "Photon Mountain is the Colorado Startups region for Boulder, Golden, Arvada and Denver. It runs along the foothills, from the Flatirons to downtown Denver, and takes in the towns around them, from Longmont to Lakewood.",
-    "url": "/regions/photon-mountain/"
+    "repoUrl": "https://github.com/Colorado-Startups/photon-mountain",
+    "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/7",
+    "mcpUrl": "https://photonmountain.co/mcp",
+    "counts": {
+      "startups": 85,
+      "investors": 55,
+      "events": 32,
+      "resources": 249
+    },
+    "activity": {
+      "score": 421,
+      "rank": 1,
+      "totalRegions": 6,
+      "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
+      "asOf": "2026-12-10"
+    },
+    "geography": {
+      "areaSqMi": 99,
+      "spanMi": 25.4,
+      "vsSiliconValley": 1.04,
+      "roads": [
+        "CO-93 and Broadway",
+        "Pearl St",
+        "28th St and US-36",
+        "McCaslin Blvd and Indiana St",
+        "W 64th Ave and McIntyre St",
+        "CO-58",
+        "I-70",
+        "Brighton Blvd",
+        "Broadway",
+        "6th Ave and US-6"
+      ]
+    }
   },
   {
-    "activity": {
-      "asOf": "2026-12-10",
-      "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "rank": 2,
-      "score": 56,
-      "totalRegions": 6
-    },
-    "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/11",
+    "id": "space-peak",
+    "name": "Space Peak",
+    "summary": "Space Peak is the Colorado Startups region for Colorado Springs and Fountain, under Pikes Peak. Its line follows Interstate 25 and Powers Boulevard, from Northgate to Fountain. Monument, Manitou Springs, Woodland Park and Pueblo are nearby.",
+    "url": "/regions/space-peak/",
     "cities": [
       "Colorado Springs",
       "Fountain"
     ],
-    "counts": {
-      "events": 11,
-      "investors": 2,
-      "resources": 36,
-      "startups": 7
-    },
-    "geography": {
-      "areaSqMi": 89,
-      "roads": [
-        "I-25",
-        "Interquest Pkwy",
-        "Powers Blvd",
-        "Mesa Ridge Pkwy",
-        "US-85"
-      ],
-      "spanMi": 22.7,
-      "vsSiliconValley": 0.94
-    },
-    "id": "space-peak",
-    "mcpUrl": "https://spacepeak.co/mcp",
-    "name": "Space Peak",
     "nearby": [
       "Security-Widefield",
       "Manitou Springs",
@@ -396,7 +367,6 @@
       "Cascade",
       "Pueblo"
     ],
-    "repoUrl": "https://github.com/Colorado-Startups/space-peak",
     "resources": [
       "bradshaw-and-associates",
       "catalyst-campus-for-technology-and-innovation",
@@ -437,45 +407,45 @@
       "xtivia"
     ],
     "siteUrl": "https://spacepeak.co",
-    "summary": "Space Peak is the Colorado Startups region for Colorado Springs and Fountain, under Pikes Peak. Its line follows Interstate 25 and Powers Boulevard, from Northgate to Fountain. Monument, Manitou Springs, Woodland Park and Pueblo are nearby.",
-    "url": "/regions/space-peak/"
+    "repoUrl": "https://github.com/Colorado-Startups/space-peak",
+    "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/11",
+    "mcpUrl": "https://spacepeak.co/mcp",
+    "counts": {
+      "startups": 7,
+      "investors": 2,
+      "events": 11,
+      "resources": 36
+    },
+    "activity": {
+      "score": 56,
+      "rank": 2,
+      "totalRegions": 6,
+      "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
+      "asOf": "2026-12-10"
+    },
+    "geography": {
+      "areaSqMi": 89,
+      "spanMi": 22.7,
+      "vsSiliconValley": 0.94,
+      "roads": [
+        "I-25",
+        "Interquest Pkwy",
+        "Powers Blvd",
+        "Mesa Ridge Pkwy",
+        "US-85"
+      ]
+    }
   },
   {
-    "activity": {
-      "asOf": "2026-12-10",
-      "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "rank": 3,
-      "score": 37,
-      "totalRegions": 6
-    },
-    "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/8",
+    "id": "fusion-canyon",
+    "name": "Fusion Canyon",
+    "summary": "Fusion Canyon is the Colorado Startups region for Fort Collins, Loveland and Windsor. It is named for the canyon and built on the plain, in Larimer and Weld counties. Berthoud is nearby.",
+    "url": "/regions/fusion-canyon/",
     "cities": [
       "Fort Collins",
       "Loveland",
       "Windsor"
     ],
-    "counts": {
-      "events": 0,
-      "investors": 1,
-      "resources": 34,
-      "startups": 2
-    },
-    "geography": {
-      "areaSqMi": 81,
-      "roads": [
-        "US-287",
-        "CO-14",
-        "I-25",
-        "CO-392",
-        "CO-257",
-        "US-34"
-      ],
-      "spanMi": 16.7,
-      "vsSiliconValley": 0.85
-    },
-    "id": "fusion-canyon",
-    "mcpUrl": "https://fusioncanyon.co/mcp",
-    "name": "Fusion Canyon",
     "nearby": [
       "Timnath",
       "Wellington",
@@ -484,7 +454,6 @@
       "Evans",
       "Estes Park"
     ],
-    "repoUrl": "https://github.com/Colorado-Startups/fusion-canyon",
     "resources": [
       "analytive",
       "anzen-legal-group",
@@ -523,112 +492,98 @@
       "yellow-duck-capital"
     ],
     "siteUrl": "https://fusioncanyon.co",
-    "summary": "Fusion Canyon is the Colorado Startups region for Fort Collins, Loveland and Windsor. It is named for the canyon and built on the plain, in Larimer and Weld counties. Berthoud is nearby.",
-    "url": "/regions/fusion-canyon/"
+    "repoUrl": "https://github.com/Colorado-Startups/fusion-canyon",
+    "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/8",
+    "mcpUrl": "https://fusioncanyon.co/mcp",
+    "counts": {
+      "startups": 2,
+      "investors": 1,
+      "events": 0,
+      "resources": 34
+    },
+    "activity": {
+      "score": 37,
+      "rank": 3,
+      "totalRegions": 6,
+      "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
+      "asOf": "2026-12-10"
+    },
+    "geography": {
+      "areaSqMi": 81,
+      "spanMi": 16.7,
+      "vsSiliconValley": 0.85,
+      "roads": [
+        "US-287",
+        "CO-14",
+        "I-25",
+        "CO-392",
+        "CO-257",
+        "US-34"
+      ]
+    }
   },
   {
-    "activity": {
-      "asOf": "2026-12-10",
-      "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "rank": 6,
-      "score": 3,
-      "totalRegions": 6
-    },
-    "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/24",
+    "id": "genome-basin",
+    "name": "Genome Basin",
+    "summary": "Genome Basin is the Colorado Startups region from Fitzsimons Innovation Community and CU Anschutz in central Aurora west toward Denver. It anchors Colorado's cell and gene therapy, genomics and life sciences corridor across the Denver Basin.",
+    "url": "/regions/genome-basin/",
     "cities": [
       "Aurora",
       "Glendale",
       "Cherry Hills Village"
     ],
-    "counts": {
-      "events": 0,
-      "investors": 0,
-      "resources": 3,
-      "startups": 0
-    },
-    "geography": {
-      "areaSqMi": 82,
-      "roads": [
-        "E 56th Ave",
-        "Chambers Rd",
-        "Iliff Ave",
-        "I-25",
-        "Belleview Ave",
-        "Santa Fe Dr",
-        "Alameda Ave",
-        "Colorado Blvd"
-      ],
-      "spanMi": 16.1,
-      "vsSiliconValley": 0.86
-    },
-    "id": "genome-basin",
-    "mcpUrl": "https://genomebasin.co/mcp",
-    "name": "Genome Basin",
     "nearby": [
       "Sheridan",
       "Commerce City"
     ],
-    "repoUrl": "https://github.com/Colorado-Startups/genome-basin",
     "resources": [
       "cu-innovations",
       "fitzsimons-innovation-community",
       "gates-biomanufacturing-facility"
     ],
     "siteUrl": "https://genomebasin.co",
-    "summary": "Genome Basin is the Colorado Startups region from Fitzsimons Innovation Community and CU Anschutz in central Aurora west toward Denver. It anchors Colorado's cell and gene therapy, genomics and life sciences corridor across the Denver Basin.",
-    "url": "/regions/genome-basin/"
+    "repoUrl": "https://github.com/Colorado-Startups/genome-basin",
+    "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/24",
+    "mcpUrl": "https://genomebasin.co/mcp",
+    "counts": {
+      "startups": 0,
+      "investors": 0,
+      "events": 0,
+      "resources": 3
+    },
+    "activity": {
+      "score": 3,
+      "rank": 6,
+      "totalRegions": 6,
+      "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
+      "asOf": "2026-12-10"
+    },
+    "geography": {
+      "areaSqMi": 76,
+      "spanMi": 14.8,
+      "vsSiliconValley": 0.8,
+      "roads": [
+        "I-70",
+        "Chambers Rd",
+        "Iliff Ave",
+        "I-25",
+        "Belleview Ave",
+        "Santa Fe Dr",
+        "Alameda Ave",
+        "University Blvd and York St"
+      ]
+    }
   },
   {
-    "activity": {
-      "asOf": "2026-12-10",
-      "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "rank": 4,
-      "score": 13,
-      "totalRegions": 6
-    },
-    "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/25",
+    "id": "aero-plateau",
+    "name": "Aero Plateau",
+    "summary": "Aero Plateau is the Colorado Startups region from Denver International Airport and Colorado Air and Space Port through Buckley Space Force Base to Centennial Airport. It spans Colorado's High Plains aerospace, supersonic aviation and space corridor.",
+    "url": "/regions/aero-plateau/",
     "cities": [
       "Centennial",
       "Lone Tree",
       "Greenwood Village"
     ],
-    "counts": {
-      "events": 2,
-      "investors": 0,
-      "resources": 5,
-      "startups": 6
-    },
-    "geography": {
-      "areaSqMi": 92,
-      "roads": [
-        "S Buckley Rd",
-        "E Hampden Ave",
-        "S Tower Rd",
-        "E Mississippi Ave",
-        "S Buckley Rd and Airport Blvd",
-        "Peña Blvd",
-        "E 71st Ave and Jackson Gap Rd",
-        "Valley Head St",
-        "E 70th Ave and E 72nd Ave",
-        "Imboden Rd",
-        "E 56th Ave",
-        "Quail Run Rd",
-        "E 48th Ave",
-        "Hudson Rd",
-        "E 56th Ave",
-        "Picadilly Rd",
-        "S Gun Club Rd",
-        "E Quincy Ave",
-        "E-470",
-        "I-25",
-        "Arapahoe Rd"
-      ],
-      "spanMi": 24.1,
-      "vsSiliconValley": 0.97
-    },
-    "id": "aero-plateau",
-    "mcpUrl": "https://aeroplateau.co/mcp",
-    "name": "Aero Plateau",
     "nearby": [
       "Watkins",
       "Englewood",
@@ -642,7 +597,6 @@
       "Inverness",
       "Meridian"
     ],
-    "repoUrl": "https://github.com/Colorado-Startups/aero-plateau",
     "resources": [
       "arrow",
       "centennial-airport",
@@ -651,50 +605,47 @@
       "trizetto"
     ],
     "siteUrl": "https://aeroplateau.co",
-    "summary": "Aero Plateau is the Colorado Startups region from Denver International Airport and Colorado Air and Space Port through Buckley Space Force Base to Centennial Airport. It spans Colorado's High Plains aerospace, supersonic aviation and space corridor.",
-    "url": "/regions/aero-plateau/"
+    "repoUrl": "https://github.com/Colorado-Startups/aero-plateau",
+    "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/25",
+    "mcpUrl": "https://aeroplateau.co/mcp",
+    "counts": {
+      "startups": 6,
+      "investors": 0,
+      "events": 2,
+      "resources": 5
+    },
+    "activity": {
+      "score": 13,
+      "rank": 4,
+      "totalRegions": 6,
+      "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
+      "asOf": "2026-12-10"
+    },
+    "geography": {
+      "areaSqMi": 96,
+      "spanMi": 24.1,
+      "vsSiliconValley": 1.01,
+      "roads": [
+        "S Buckley Rd and Airport Blvd",
+        "Pe\u00f1a Blvd",
+        "E 72nd Ave and Jackson Gap Rd",
+        "Imboden Rd",
+        "E 56th Ave",
+        "E-470",
+        "I-25",
+        "Arapahoe Rd"
+      ]
+    }
   },
   {
-    "activity": {
-      "asOf": "2026-12-10",
-      "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "rank": 5,
-      "score": 8,
-      "totalRegions": 6
-    },
-    "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/26",
+    "id": "therma-mesa",
+    "name": "Therma Mesa",
+    "summary": "Therma Mesa is the Colorado Startups region for Durango, Bayfield and Southwest Colorado. It connects geothermal energy on Florida Mesa and in Pagosa Springs with solar, space, AI and regional founders.",
+    "url": "/regions/therma-mesa/",
     "cities": [
       "Durango",
       "Bayfield"
     ],
-    "counts": {
-      "events": 0,
-      "investors": 2,
-      "resources": 4,
-      "startups": 2
-    },
-    "geography": {
-      "areaSqMi": 97,
-      "roads": [
-        "Florida Rd",
-        "CR 234",
-        "US-160",
-        "CR 516",
-        "CO-172",
-        "CR 314 and CR 311",
-        "Anna Rd and Rattle Snake Dr",
-        "CR 309A and CR 307",
-        "CR 306 and CR 305",
-        "CR 302",
-        "US-550",
-        "US-550 and Camino del Rio"
-      ],
-      "spanMi": 17.3,
-      "vsSiliconValley": 1.02
-    },
-    "id": "therma-mesa",
-    "mcpUrl": "https://thermamesa.co/mcp",
-    "name": "Therma Mesa",
     "nearby": [
       "Ignacio",
       "Pagosa Springs",
@@ -708,7 +659,6 @@
       "Ridgway",
       "Rico"
     ],
-    "repoUrl": "https://github.com/Colorado-Startups/therma-mesa",
     "resources": [
       "ewing-school",
       "fort-lewis-college",
@@ -716,7 +666,35 @@
       "southwest-colorado-sbdc"
     ],
     "siteUrl": "https://thermamesa.co",
-    "summary": "Therma Mesa is the Colorado Startups region for Durango, Bayfield and Southwest Colorado. It connects geothermal energy on Florida Mesa and in Pagosa Springs with solar, space, AI and regional founders.",
-    "url": "/regions/therma-mesa/"
+    "repoUrl": "https://github.com/Colorado-Startups/therma-mesa",
+    "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/26",
+    "mcpUrl": "https://thermamesa.co/mcp",
+    "counts": {
+      "startups": 2,
+      "investors": 2,
+      "events": 0,
+      "resources": 4
+    },
+    "activity": {
+      "score": 8,
+      "rank": 5,
+      "totalRegions": 6,
+      "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
+      "asOf": "2026-12-10"
+    },
+    "geography": {
+      "areaSqMi": 71,
+      "spanMi": 17.3,
+      "vsSiliconValley": 0.75,
+      "roads": [
+        "Florida Rd",
+        "CR 234",
+        "US-160",
+        "CR 516",
+        "CO-172",
+        "CR 302",
+        "US-550 and Camino del Rio"
+      ]
+    }
   }
 ]

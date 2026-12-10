@@ -4,7 +4,7 @@
   "by": "04_tools/space_peak_map.py",
   "date": "2026-12-09",
   "register": "02_substance/claims_register.md",
-  "register_git_blob": "b4d760097208aad78807d19a9a54ec006376c8c0",
+  "register_git_blob": "f68ab666893e23c764a7929864c6edc3709c90ea",
   "license": "CC0-1.0"
  },
  "features": [
@@ -36,8 +36,8 @@
      "R-04",
      "R-05"
     ],
-    "source": "Colorado-Startups/website data/geo/regions.geojson at 103506df4352f09c9f62c3349815abafba1679ad",
-    "source_url": "https://github.com/Colorado-Startups/website/blob/103506df4352f09c9f62c3349815abafba1679ad/data/geo/regions.geojson"
+    "source": "Colorado-Startups/website data/geo/regions.geojson at 032238c185707b151e566e0430f29c73b5cc8f1b",
+    "source_url": "https://github.com/Colorado-Startups/website/blob/032238c185707b151e566e0430f29c73b5cc8f1b/data/geo/regions.geojson"
    },
    "geometry": {
     "type": "Polygon",
@@ -316,44 +316,28 @@
        38.94883
       ],
       [
-       -104.72128,
-       38.95035
+       -104.72117,
+       38.95016
       ],
       [
-       -104.72281,
-       38.95253
+       -104.72209,
+       38.95163
+      ],
+      [
+       -104.72342,
+       38.9532
       ],
       [
        -104.72469,
        38.95438
       ],
       [
-       -104.75922,
-       38.9804
+       -104.77381,
+       38.99147
       ],
       [
-       -104.76129,
-       38.98168
-      ],
-      [
-       -104.76469,
-       38.98316
-      ],
-      [
-       -104.76652,
-       38.98504
-      ],
-      [
-       -104.7681,
-       38.98701
-      ],
-      [
-       -104.77413,
-       38.99175
-      ],
-      [
-       -104.77787,
-       38.99555
+       -104.7769,
+       38.99449
       ],
       [
        -104.77939,

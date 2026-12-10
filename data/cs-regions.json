@@ -21,19 +21,25 @@
       "startups": 85
     },
     "geography": {
-      "areaSqMi": 170,
+      "areaSqMi": 75,
       "roads": [
         "CO-93 and Broadway",
         "Pearl St and Pearl Pkwy",
         "Foothills Pkwy",
         "US-36",
+        "McCaslin Blvd and Indiana St",
+        "W 64th Ave and Ward Rd",
+        "I-70",
         "I-25",
         "Park Ave West",
         "Broadway",
-        "6th Ave and US-6"
+        "W Colfax Ave",
+        "Wadsworth Blvd",
+        "W 44th Ave",
+        "10th St and Washington Ave"
       ],
-      "spanMi": 25.4,
-      "vsSiliconValley": 1.79
+      "spanMi": 24.6,
+      "vsSiliconValley": 0.79
     },
     "id": "photon-mountain",
     "mcpUrl": "https://photonmountain.co/mcp",
@@ -455,15 +461,17 @@
       "startups": 2
     },
     "geography": {
-      "areaSqMi": 113,
+      "areaSqMi": 81,
       "roads": [
         "US-287",
         "CO-14",
+        "I-25",
+        "CO-392",
         "CO-257",
         "US-34"
       ],
       "spanMi": 16.7,
-      "vsSiliconValley": 1.19
+      "vsSiliconValley": 0.85
     },
     "id": "fusion-canyon",
     "mcpUrl": "https://fusioncanyon.co/mcp",
@@ -528,6 +536,7 @@
     },
     "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/24",
     "cities": [
+      "Aurora",
       "Glendale",
       "Cherry Hills Village"
     ],
@@ -538,26 +547,24 @@
       "startups": 0
     },
     "geography": {
-      "areaSqMi": 80,
+      "areaSqMi": 82,
       "roads": [
         "E 56th Ave",
-        "Peoria St",
-        "Montview Blvd",
-        "I-225",
+        "Chambers Rd",
+        "Iliff Ave",
         "I-25",
         "Belleview Ave",
         "Santa Fe Dr",
         "Alameda Ave",
         "Colorado Blvd"
       ],
-      "spanMi": 14.9,
-      "vsSiliconValley": 0.84
+      "spanMi": 16.1,
+      "vsSiliconValley": 0.86
     },
     "id": "genome-basin",
     "mcpUrl": "https://genomebasin.co/mcp",
     "name": "Genome Basin",
     "nearby": [
-      "Aurora",
       "Sheridan",
       "Commerce City"
     ],
@@ -568,7 +575,7 @@
       "gates-biomanufacturing-facility"
     ],
     "siteUrl": "https://genomebasin.co",
-    "summary": "Genome Basin is the Colorado Startups region from Fitzsimons Innovation Community and CU Anschutz west toward central Denver. It anchors Colorado's cell and gene therapy, genomics and life sciences corridor across the Denver Basin.",
+    "summary": "Genome Basin is the Colorado Startups region from Fitzsimons Innovation Community and CU Anschutz in central Aurora west toward Denver. It anchors Colorado's cell and gene therapy, genomics and life sciences corridor across the Denver Basin.",
     "url": "/regions/genome-basin/"
   },
   {
@@ -592,18 +599,32 @@
       "startups": 6
     },
     "geography": {
-      "areaSqMi": 105,
+      "areaSqMi": 92,
       "roads": [
+        "S Buckley Rd",
+        "E Hampden Ave",
+        "S Tower Rd",
+        "E Mississippi Ave",
         "S Buckley Rd and Airport Blvd",
-        "I-70",
-        "Watkins Rd",
-        "Quincy Ave",
+        "Peña Blvd",
+        "E 71st Ave and Jackson Gap Rd",
+        "Valley Head St",
+        "E 70th Ave and E 72nd Ave",
+        "Imboden Rd",
+        "E 56th Ave",
+        "Quail Run Rd",
+        "E 48th Ave",
+        "Hudson Rd",
+        "E 56th Ave",
+        "Picadilly Rd",
+        "S Gun Club Rd",
+        "E Quincy Ave",
         "E-470",
         "I-25",
         "Arapahoe Rd"
       ],
-      "spanMi": 19.1,
-      "vsSiliconValley": 1.11
+      "spanMi": 24.1,
+      "vsSiliconValley": 0.97
     },
     "id": "aero-plateau",
     "mcpUrl": "https://aeroplateau.co/mcp",
@@ -653,19 +674,23 @@
       "startups": 2
     },
     "geography": {
-      "areaSqMi": 148,
+      "areaSqMi": 97,
       "roads": [
         "Florida Rd",
         "CR 234",
         "US-160",
         "CR 516",
         "CO-172",
-        "CR 318 and CR 310",
+        "CR 314 and CR 311",
+        "Anna Rd and Rattle Snake Dr",
+        "CR 309A and CR 307",
+        "CR 306 and CR 305",
+        "CR 302",
         "US-550",
         "US-550 and Camino del Rio"
       ],
-      "spanMi": 18.7,
-      "vsSiliconValley": 1.56
+      "spanMi": 17.3,
+      "vsSiliconValley": 1.02
     },
     "id": "therma-mesa",
     "mcpUrl": "https://thermamesa.co/mcp",

@@ -1,7 +1,7 @@
 name: sync-cs-data
 
-# Daily sync of https://coloradostartups.org/data/regions.json into data/cs-regions.json.
-# Opens a pull request with a signed-off commit when the upstream data changes.
+# Daily sync check against coloradostartups.org/data/regions.json.
+# Files one deduplicated handoff issue when upstream data diverges from data/cs-regions.json.
 on:
   schedule:
     - cron: "21 6 * * *"
@@ -16,44 +16,91 @@ concurrency:
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
 
-      - name: Fetch and validate regions.json
-        run: |
-          mkdir -p data
-          curl -fsSL "https://coloradostartups.org/data/regions.json" -o "$RUNNER_TEMP/cs-regions.json"
-          jq -e 'type == "array" and length > 0' "$RUNNER_TEMP/cs-regions.json" >/dev/null
-          jq . "$RUNNER_TEMP/cs-regions.json" > data/cs-regions.json
-
-      - name: Check for changes
-        id: diff
-        run: |
-          if [ -z "$(git status --porcelain -- data/cs-regions.json)" ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Commit and open pull request
-        if: steps.diff.outputs.changed == 'true'
+      - name: Check upstream regions.json and open handoff issue if changed
         env:
           GH_TOKEN: ${{ github.token }}
-          BRANCH: chore/sync-cs-data-${{ github.run_id }}
+          REGION_SLUG: "space-peak"
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
-          git add data/cs-regions.json
-          git commit -s -m "chore(data): sync cs-regions.json from coloradostartups.org"
-          git push -u origin "$BRANCH"
-          gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "chore(data): sync cs-regions.json" \
-            --body "Automated daily sync of https://coloradostartups.org/data/regions.json into data/cs-regions.json."
+          set -euo pipefail
+          tmp="$(mktemp)"
+          body_file="$(mktemp)"
+          trap 'rm -f "$tmp" "$body_file"' EXIT
+
+          curl -fsSL --max-time 20 "https://coloradostartups.org/data/regions.json" -o "$tmp"
+
+          python3 -I - "$tmp" "data/cs-regions.json" "$REGION_SLUG" "$body_file" "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          tmp_path, target_path, slug, body_path, run_url = sys.argv[1:6]
+          raw = pathlib.Path(tmp_path).read_text(encoding="utf-8")
+          payload = json.loads(raw)
+          regions = payload.get("regions") if isinstance(payload, dict) else payload
+          if not isinstance(regions, list) or len(regions) == 0:
+              raise SystemExit("Upstream regions.json is missing a non-empty regions list")
+
+          normalized = json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+          target = pathlib.Path(target_path)
+          existing = ""
+          if target.is_file():
+              try:
+                  existing_data = json.loads(target.read_text(encoding="utf-8"))
+                  existing = json.dumps(existing_data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+              except Exception:
+                  existing = ""
+
+          if normalized == existing:
+              print("data/cs-regions.json matches upstream coloradostartups.org/data/regions.json.")
+              sys.exit(0)
+
+          entry = next((r for r in regions if isinstance(r, dict) and r.get("id") == slug), {})
+          counts = entry.get("counts") if isinstance(entry.get("counts"), dict) else {}
+          startups = counts.get("startups", entry.get("startups", "n/a"))
+          investors = counts.get("investors", entry.get("investors", "n/a"))
+          events = counts.get("events", entry.get("events", "n/a"))
+          resources = counts.get("resources", entry.get("resources", "n/a"))
+          rank = entry.get("rank", entry.get("activity_rank", "n/a"))
+
+          lines = [
+              "Upstream `https://coloradostartups.org/data/regions.json` changed relative to `data/cs-regions.json`.",
+              "",
+              "| Field | Value |",
+              "|---|---|",
+              f"| Region | `{slug}` |",
+              f"| Rank | {rank} |",
+              f"| Startups | {startups} |",
+              f"| Investors | {investors} |",
+              f"| Upcoming Events | {events} |",
+              f"| Non-Investor Resources | {resources} |",
+              "| Source | https://coloradostartups.org/data/regions.json |",
+              f"| Workflow Run | {run_url} |",
+          ]
+          pathlib.Path(body_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("CHANGED")
+          PY
+
+          if [ ! -s "$body_file" ]; then
+            exit 0
+          fi
+
+          open_num="$(gh issue list --state open --search 'in:title "chore(data): sync coloradostartups.org regions"' --json number --jq '.[0].number // empty')"
+          if [ -n "$open_num" ]; then
+            echo "Open sync issue #${open_num} exists; skipping duplicate."
+            exit 0
+          fi
+
+          gh issue create \
+            --title "chore(data): sync coloradostartups.org regions" \
+            --body-file "$body_file"

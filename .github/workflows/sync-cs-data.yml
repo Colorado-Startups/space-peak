@@ -1,0 +1,118 @@
+name: sync-cs-data
+
+# Daily sync check against coloradostartups.org/data/regions.json.
+# Files one deduplicated handoff issue when upstream data diverges from data/cs-regions.json.
+on:
+  schedule:
+    - cron: "21 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-cs-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+
+      - name: Check upstream regions.json and open handoff issue if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REGION_SLUG: "space-peak"
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp)"
+          body_file="$(mktemp)"
+          trap 'rm -f "$tmp" "$body_file"' EXIT
+
+          curl -fsSL --max-time 20 "https://coloradostartups.org/data/regions.json" -o "$tmp"
+
+          python3 -I - "$tmp" "data/cs-regions.json" "$REGION_SLUG" "$body_file" "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          tmp_path, target_path, slug, body_path, run_url = sys.argv[1:6]
+          raw = pathlib.Path(tmp_path).read_text(encoding="utf-8")
+          payload = json.loads(raw)
+          regions = payload.get("regions") if isinstance(payload, dict) else payload
+          if not isinstance(regions, list) or len(regions) == 0:
+              raise SystemExit("Upstream regions.json is missing a non-empty regions list")
+
+          normalized = json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+          target = pathlib.Path(target_path)
+          existing = ""
+          if target.is_file():
+              try:
+                  existing_data = json.loads(target.read_text(encoding="utf-8"))
+                  existing = json.dumps(existing_data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+              except Exception:
+                  existing = ""
+
+          if normalized == existing:
+              print("data/cs-regions.json matches upstream coloradostartups.org/data/regions.json.")
+              sys.exit(0)
+
+          entry = next((r for r in regions if isinstance(r, dict) and r.get("id") == slug), {})
+          counts = entry.get("counts") if isinstance(entry.get("counts"), dict) else {}
+          activity = entry.get("activity") if isinstance(entry.get("activity"), dict) else {}
+
+          lines = [
+              "Upstream `https://coloradostartups.org/data/regions.json` changed relative to `data/cs-regions.json`.",
+              "",
+              "| Field | Value |",
+              "|---|---|",
+              f"| Region | `{slug}` |",
+              f"| Regions in payload | {len(regions)} |",
+          ]
+
+          rank = activity.get("rank", entry.get("rank"))
+          if isinstance(rank, (int, str)) and str(rank):
+              lines.append(f"| Activity Rank | {rank} |")
+
+          for label, key in [
+              ("Startups", "startups"),
+              ("Investors", "investors"),
+              ("Upcoming Events", "events"),
+              ("Non-Investor Resources", "resources"),
+          ]:
+              val = counts.get(key)
+              if isinstance(val, (int, float)):
+                  lines.append(f"| {label} | {val} |")
+
+          if isinstance(entry.get("resources"), list):
+              lines.append(f"| Listed Resources | {len(entry['resources'])} |")
+          if isinstance(entry.get("cities"), list):
+              lines.append(f"| Core Cities | {len(entry['cities'])} |")
+
+          lines.extend([
+              "| Source | https://coloradostartups.org/data/regions.json |",
+              f"| Workflow Run | {run_url} |",
+          ])
+          pathlib.Path(body_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("CHANGED")
+          PY
+
+          if [ ! -s "$body_file" ]; then
+            exit 0
+          fi
+
+          open_num="$(gh issue list --state open --app github-actions --limit 100 --json number,title --jq '[.[] | select(.title == "chore(data): sync coloradostartups.org regions")][0].number // empty')"
+          if [ -n "$open_num" ]; then
+            echo "Open sync issue #${open_num} exists; skipping duplicate."
+            exit 0
+          fi
+
+          gh issue create             --title "chore(data): sync coloradostartups.org regions"             --body-file "$body_file"

@@ -85,7 +85,10 @@ describe("MCP worker (11 tools + HTTP semantics)", () => {
     const summits = JSON.parse((await summitsRes.json()).result.content[0].text);
     expect(summits.total).toBe(4);
     for (const s of summits.summits) expect(s.gnis_id).toBeTypeOf("number");
-    expect(summits.summits.find((s: { name: string }) => s.name === "Pikes Peak")?.gnis_id).toBe(204770);
+    const pikes = summits.summits.find((s: { name: string }) => s.name === "Pikes Peak");
+    expect(pikes?.gnis_id).toBe(204770);
+    expect(pikes?.claims[0]?.claim).toBeTypeOf("string");
+    expect(pikes?.claims[0]?.claim.length).toBeGreaterThan(5);
 
     const estRes = await callModern("tools/call", { name: "list_estimates", arguments: {} });
     const est = JSON.parse((await estRes.json()).result.content[0].text);

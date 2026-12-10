@@ -303,7 +303,7 @@ function summaryTools(server: McpServer, data: OpenData): void {
       gnis_id: s.gnis_id,
       coordinates: s.at,
       source_url: s.source_url,
-      claims: s.claims.map((c) => claimItem(c, data.generated)),
+      claims: s.claims.map((c) => claimItem(data.claims.find((x) => x.id === c.id) ?? c, data.generated)),
     })),
   }));
 

@@ -1,0 +1,49 @@
+---
+// Home section 2.5, "Colorado Startups network" (W4): Space Peak's rank (#2 of 6), score,
+// and 4-way activity counts read dynamically from data/cs-regions.json, with a link to coloradostartups.org/regions/.
+import { spacePeakActivity } from "../../lib/data/cs-regions";
+
+const sp = spacePeakActivity();
+const { rank, totalRegions, score, asOf, formula } = sp.activity;
+const KPIS = [
+  { key: "startups", label: "Startups", value: sp.counts.startups },
+  { key: "investors", label: "Investors", value: sp.counts.investors },
+  { key: "events", label: "Upcoming Events", value: sp.counts.events },
+  { key: "resources", label: "Non-Investor Resources", value: sp.counts.resources },
+] as const;
+---
+<section class="activity" aria-labelledby="activity-title">
+  <div class="activity-head">
+    <h2 id="activity-title">Regional activity</h2>
+    <p class="activity-rank" data-region-rank={`#${rank} of ${totalRegions}`} data-region-score={score}>
+      <strong>#{rank} of {totalRegions}</strong> regions (score {score})
+    </p>
+  </div>
+  <ul class="activity-kpis" role="list">
+    {KPIS.map((k) => (
+      <li data-kpi={k.key}>
+        <span class="activity-n">{k.value}</span>
+        <span class="activity-label">{k.label}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="activity-meta">
+    {formula}. Snapshot as of {asOf} from{" "}
+    <a href="https://coloradostartups.org/regions/">Colorado Startups regions</a>.
+  </p>
+</section>
+
+<style>
+  .activity { margin-block: var(--s-8) 0; }
+  .activity-head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align-items: baseline; justify-content: space-between; margin-block-end: var(--s-4); }
+  .activity-head h2 { margin: 0; }
+  .activity-rank { margin: 0; padding: var(--s-1) var(--s-3); border-radius: var(--size-tap); background: var(--c-region-space-peak); color: var(--c-on-region-space-peak); font-size: var(--t-step--1); }
+  .activity-kpis { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; max-width: none; }
+  .activity-kpis li { display: grid; gap: var(--s-1); padding: var(--s-4) var(--s-5); border: var(--line-hair) solid var(--c-rule); border-inline-start: var(--size-ledge) solid var(--cs-region-ink); border-radius: var(--r-chisel); }
+  .activity-n { font-family: var(--font-display); font-size: var(--t-step-4); font-weight: 700; line-height: 1; }
+  .activity-label { font-weight: 700; }
+  .activity-meta { margin-block: var(--s-3) 0; color: var(--c-text-dim); font-size: var(--t-step--1); }
+  @media (min-width: 48rem) {
+    .activity-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

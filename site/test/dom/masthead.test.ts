@@ -85,14 +85,14 @@ describe.skipIf(!ready && !process.env.CI)("built pages", () => {
     const doc = parse(html);
     expect(doc.querySelector("header img[src='/art/crest-96.webp']")?.getAttribute("srcset")).toContain("/art/crest-192.webp 2x");
     expect(supportProblems(doc.querySelector("header"))).toEqual([]);
-    expect(text(doc.querySelector("footer [data-credits]"))).toMatch(/AI-made.*Source photo by Huttarl, CC BY 2\.5/);
+    expect(text(doc.querySelector("footer [data-credits]"))).toMatch(/AI-made.*Source photo by Thomson200, CC0 1\.0/);
     expect(text(doc.querySelector("footer"))).toContain("No cookies. No tracking.");
   });
   it("home: one <h1>, the plan's word budgets as warnings, the support line in get listed, the loop hidden until motion is allowed", () => {
     const doc = parse(pages.find((p) => p.route === "/")!.html);
     expect(doc.querySelectorAll("h1")).toHaveLength(1);
     // Issue #153: the painting's credit is the footer's alone, not repeated under the hero.
-    expect(text(doc.querySelector("main"))).not.toMatch(/Huttarl|CC BY/);
+    expect(text(doc.querySelector("main"))).not.toMatch(/Thomson200|Huttarl|CC BY/);
     // Plan budgets, guidelines that warn (issue #154): aerie 15 words beside the brand's lore line (its caption quote), get listed 20.
     const budgets = [
       ["section.aerie", visibleWords(doc.querySelector("section.aerie")!, `${SKIP}, figcaption > span`), 15],

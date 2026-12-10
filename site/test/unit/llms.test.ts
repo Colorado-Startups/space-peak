@@ -50,24 +50,46 @@ describe("Markdown twins", () => {
   const fences = (lang: string) => [...ai.matchAll(new RegExp(`^\`\`\`${lang}\\n([\\s\\S]*?)\\n\`\`\`$`, "gm"))].map((m) => m[1]);
 
   it("/ai/ twin holds every URL, command, Claude step and doc link the page shows", () => {
-    expect(ai).toMatch(/^# Use it with your AI\n\n> Free\. No key\. Read-only\. CC0\.\n/);
-    expect(ai.match(/^## .+$/gm)).toEqual(["## Any chat", "## Claude", "## Claude Code", "## OpenCode", `## Docs (read ${DOCS_READ})`, "## Open data"]);
+    expect(ai).toMatch(/^# Use it with your AI\n\n> Free\. No key\. Read-only\. 11 tools\. CC0\.\n/);
+    expect(ai.match(/^## .+$/gm)).toEqual([
+      "## Any chat",
+      "## Claude",
+      "## Claude Code",
+      "## OpenCode",
+      "## Devin Desktop",
+      "## Zed Desktop",
+      "## Goose Desktop",
+      "## Copilot Desktop",
+      "## Gemini Desktop and Antigravity",
+      `## Docs (read ${DOCS_READ})`,
+      "## Open data",
+    ]);
     const connect = readFileSync(new URL("../../src/lib/ai/connect.ts", import.meta.url), "utf8");
     expect(connect.match(/read on (\d{4}-\d{2}-\d{2})/)?.[1]).toBe(DOCS_READ);
     expect(ai).toContain(`\nConnector URL: \`${s.mcp}\`\n`);
     for (const u of [s.llms, s.site, s.catalog]) expect(ai).toContain(u);
     CLAUDE_STEPS.forEach((step, i) => expect(ai).toContain(`\n${i + 1}. ${step}\n`));
     for (const [name, href] of DOCS) expect(ai).toContain(`- [${name}](${href})`);
-    expect(fences("bash")).toEqual([s.claudeCode, s.opencode]);
+    expect(fences("bash")).toEqual([s.claudeCode, s.opencode, s.devin, s.gemini, s.antigravity]);
+    expect(ai).toContain("~/.config/devin/mcp_config.json:");
+    expect(ai).toContain("~/.gemini/config/mcp_config.json:");
     expect(ai).not.toContain("Read the full page at");
     expect(ai).not.toMatch(/—|\s–\s/);
   });
 
-  it("/ai/ twin holds both OpenCode configs, and each fenced json block parses", () => {
+  it("/ai/ twin holds all JSON configs, and each fenced json block parses", () => {
     const blocks = fences("json");
-    expect(blocks).toEqual([s.opencodeV2, s.opencodeV1]);
-    expect(blocks.map((b) => JSON.parse(b))).toEqual([JSON.parse(s.opencodeV2), JSON.parse(s.opencodeV1)]);
-    expect(ai.match(/^```/gm)).toHaveLength(2 * (blocks.length + 2));
+    expect(blocks).toEqual([
+      s.opencodeV2,
+      s.opencodeV1,
+      s.devinConfig,
+      s.zedConfig,
+      s.copilotConfig,
+      s.geminiConfig,
+      s.antigravityConfig,
+    ]);
+    expect(blocks.map((b) => JSON.parse(b))).toEqual(blocks.map((b) => JSON.parse(b)));
+    expect(ai.match(/^```/gm)).toHaveLength(2 * (blocks.length + 5));
   });
 });
 

@@ -4,9 +4,9 @@
 import { color } from "../tokens";
 
 export const VIEW = { width: 720, height: 360 } as const;
-/** Pikes Peak's summit in the painting. */
-export const SUMMIT = [372, 30] as const;
-/** The star, in the clear sky above the griffin. */
+/** Cheyenne Mountain's summit in the painting. */
+export const SUMMIT = [364, 87] as const;
+/** The star, in the clear sky to the right and above the summit. */
 export const STAR = [668, 16] as const;
 const STAR_R = 10;
 

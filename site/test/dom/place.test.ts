@@ -17,9 +17,9 @@ const firstNumber = (s: string) => Number(/\d+(?:\.\d+)?/.exec(s)?.[0]);
 
 /** The file the register's loop rows cite, at the commit it names, as a GitHub link. */
 function loopSource(register: string): string {
-  const m = /`Colorado-Startups\/coloradostartups\.org`, \[([^\]]+)\]\(([^)]+)\), feature `space-peak`, at commit `([0-9a-f]{40})`/.exec(register);
+  const m = /`Colorado-Startups\/website`, \[([^\]]+)\]\(([^)]+)\), feature `space-peak`, at commit `([0-9a-f]{40})`/.exec(register);
   if (!m) throw new Error("claims register: the loop section no longer names its source file and commit");
-  const url = `https://github.com/Colorado-Startups/coloradostartups.org/blob/${m[3]}/${m[1]}`;
+  const url = `https://github.com/Colorado-Startups/website/blob/${m[3]}/${m[1]}`;
   if (m[2] !== url) throw new Error(`claims register: the loop source links ${m[2]}, not its file at its commit`);
   return url;
 }
@@ -58,7 +58,7 @@ const tile = (id: string, value: string) =>
 const GOOD = `<section class="place"><h2>The place</h2><img src="/maps/region.svg" alt="The region" width="800" height="761"><ul class="place-tiles">${tile("R-03", "89 sq mi")}${tile("R-04", "22.7 mi")}${tile("R-05", "0.94×")}</ul></section>`;
 
 describe("the place check", () => {
-  it("names the register's loop source", () => expect(SOURCE).toMatch(/^https:\/\/github\.com\/Colorado-Startups\/coloradostartups\.org\/blob\/[0-9a-f]{40}\/data\/geo\/regions\.geojson$/));
+  it("names the register's loop source", () => expect(SOURCE).toMatch(/^https:\/\/github\.com\/Colorado-Startups\/website\/blob\/[0-9a-f]{40}\/data\/geo\/regions\.geojson$/));
   it("passes a known-good section", () => expect(placeProblems(parse(GOOD))).toEqual([]));
   it.each([
     ["a number off its row", GOOD.replace("89 sq mi", "90 sq mi"), /R-03 shows 90/],

@@ -1,31 +1,27 @@
 {
-  "comment": "The brand release Space Peak uses, read by scripts/brand/pull.mjs. files: hashes from the release's dist/brand.json (v5.0.0-beta.1), except a held file, whose hash is from its hold tag. hold: a file pulled from an older tag, with why in hold_why. outputs: written by the pull. Change the tag and hashes together, then run node scripts/brand/pull.mjs.",
+  "comment": "The brand release Space Peak uses, read by scripts/brand/pull.mjs. files: hashes from the release's dist/brand.json (v5.0.0-rc.3). outputs: written by the pull. Change the tag and hashes together, then run node scripts/brand/pull.mjs.",
   "repo": "Colorado-Startups/brand",
-  "tag": "v5.0.0-beta.1",
-  "hold": {
-    "dist/places/springs.jpg": "v5.0.0-alpha.7"
-  },
-  "hold_why": "beta.1's dist/clips/space.* still animates the alpha.7 painting, and site/src/lib/hero/draw.ts places the arc on it. Drop the hold when the brand ships a clip made from the new still.",
+  "tag": "v5.0.0-rc.3",
   "files": {
-    "dist/tokens.css": "b164fd68c31a77e711a6d88d76f8e6d3bc5e8300709be30860fbc7ea29c97b67",
+    "dist/tokens.css": "d90e3b10a553de1ab8a0c32b4bd291a6e233607c9a214c7da6b3da0723815655",
     "dist/crests/space-peak-512.png": "6d177f9e38fd3201d3c3ae37b12ad5536ccd281c6cb54d622aae9df8aa5df573",
-    "dist/places/springs.jpg": "2a89a855f339c58bff478fe9828114d65f06c961e044370c8c29356ebdeb1bb6",
-    "dist/clips/space.webm": "51a682f80165b8f3806bf69b6c4f1673d0a527cb989a7c6d5991b649ae898dad",
-    "dist/clips/space.mp4": "80f011fbdde6b84691f8709bd9386725de200ff9fe441ed1b155803285c0b23b",
-    "dist/social/space-peak.jpg": "856cdd46e8a00ba51b283f76b2fd31d4c1dfcb7ecdd167d60461e18e3d5fbd48",
+    "dist/places/springs.jpg": "35333e34d06aaeb9deba9fdfaee3397c9ebc329b2183d01e061e91323791c46a",
+    "dist/clips/space.webm": "117f954aa27944588238eea7364256f5013c50f594b9a171eef91803e58c23dd",
+    "dist/clips/space.mp4": "81ed00f81c8078adf041d09329cb2b27cf402cd0222f6bbbc245e400b69b665e",
+    "dist/social/space-peak.jpg": "778ed2d666f9b55e11691fd26829fae31761d9089bff65d4df9e616f19579a28",
     "dist/favicons/space-peak/favicon.ico": "c61f5624e373b671e845823c4fdd15060125b1096743d9f873249dc504fb361d"
   },
   "outputs": {
-    "site/src/styles/tokens.css": "e5ccf94d2caf21c98073aa943291be70371d053558aa8c8584d436252d9b49d5",
+    "site/src/styles/tokens.css": "50507f577b3b3b7930f97fe5ccc6d474fd250cc627755c20387ff5f5d7a4db87",
     "site/public/art/crest-96.webp": "2d7fecf48e101fb4642abbbf976a9baa4b1e416e8605effc35455103bd7c137a",
     "site/public/art/crest-192.webp": "2543e1472e2a0329713b2499172113d28e4808d665d6e4aeb9131a187f823e5b",
     "site/public/art/crest-384.webp": "413b6f341af987e337ad152381b48e5ad5d43072ad27d7ec5da429b9b713ef44",
-    "site/public/art/springs-680.webp": "4a892b4e467c1959734959e6079fca6c08cdd8c5221e8d67876e07359ec25b6e",
-    "site/public/art/springs-720.webp": "8dc575bf13fd8e6156e53c92f2e54e458218f4af308ee3e9d0416f409e130ba5",
-    "site/public/art/springs-1440.webp": "44bf849c018883cd5fdc5ac38e07692ac0f2188605fc7bc4845e17d6ace5a432",
-    "site/public/art/space.webm": "51a682f80165b8f3806bf69b6c4f1673d0a527cb989a7c6d5991b649ae898dad",
-    "site/public/art/space.mp4": "80f011fbdde6b84691f8709bd9386725de200ff9fe441ed1b155803285c0b23b",
-    "site/public/art/space-peak.jpg": "856cdd46e8a00ba51b283f76b2fd31d4c1dfcb7ecdd167d60461e18e3d5fbd48",
+    "site/public/art/springs-680.webp": "1936e70a26ec048f64a3c5df7754296391f4322d8e272d1654089bfe42b7327a",
+    "site/public/art/springs-720.webp": "029ab90d73f7e6218f53340ade15aab159b18ade8f8ed67d06632aecba3f6258",
+    "site/public/art/springs-1440.webp": "e0a76c3fb0e6ddca712eafa02be833bff6e03791d53292e08224c4e83aba035a",
+    "site/public/art/space.webm": "117f954aa27944588238eea7364256f5013c50f594b9a171eef91803e58c23dd",
+    "site/public/art/space.mp4": "81ed00f81c8078adf041d09329cb2b27cf402cd0222f6bbbc245e400b69b665e",
+    "site/public/art/space-peak.jpg": "778ed2d666f9b55e11691fd26829fae31761d9089bff65d4df9e616f19579a28",
     "site/public/favicon.ico": "c61f5624e373b671e845823c4fdd15060125b1096743d9f873249dc504fb361d"
   }
 }

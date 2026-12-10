@@ -16,7 +16,19 @@ const META = {
   "io.modelcontextprotocol/clientInfo": { name: "spacepeak-e2e", version: "1.0.0" },
   "io.modelcontextprotocol/clientCapabilities": {},
 };
-const TOOLS = ["get_claim", "get_metrics", "get_org", "list_claims", "region_info", "search_orgs"];
+const TOOLS = [
+  "get_claim",
+  "get_metrics",
+  "get_org",
+  "list_claims",
+  "list_estimates",
+  "list_summits",
+  "network_regions",
+  "region_activity",
+  "region_info",
+  "search_credits",
+  "search_orgs",
+];
 
 // The checks that do not apply to this read-only, tools-only server, each with what it needs and why, from
 // one reviewed list (test/unit/mcp-not-applicable.test.ts holds each to the server). They go to the suite as
@@ -32,7 +44,7 @@ const rpc = (method: string, params: Record<string, unknown> = {}, headers: Reco
   data: { jsonrpc: "2.0", id: 1, method, params: { ...params, _meta: META } },
 });
 
-test("tools/list returns the six read-only tools", async ({ request }) => {
+test("tools/list returns the eleven read-only tools", async ({ request }) => {
   const res = await request.post(MCP_URL, rpc("tools/list"));
   expect(res.status()).toBe(200);
   const tools = (await res.json()).result.tools as { name: string; annotations: { readOnlyHint: boolean } }[];

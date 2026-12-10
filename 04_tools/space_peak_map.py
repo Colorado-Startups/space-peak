@@ -38,8 +38,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTER = os.path.join(ROOT, "02_substance", "claims_register.md")
 OUT = os.path.join(ROOT, "03_deliverables", "map", "space_peak_map.geojson")
 
-WEBSITE_REPO = "Colorado-Startups/coloradostartups.org"
-WEBSITE_COMMIT = "37232431f9bab6a2a3cb2e09701642f40b446187"
+WEBSITE_REPO = "Colorado-Startups/website"
+WEBSITE_COMMIT = "032238c185707b151e566e0430f29c73b5cc8f1b"
 REGION_ID = "space-peak"
 REGION_URL = (f"https://raw.githubusercontent.com/{WEBSITE_REPO}/"
               f"{WEBSITE_COMMIT}/data/geo/regions.geojson")

@@ -50,7 +50,7 @@ describe("about facts against the repo", () => {
     expect(HOSTS.map((h) => h.host).sort()).toEqual(cspHosts(headers));
     expect(headers).toMatch(/script-src 'self';/);
     for (const file of ["site/public/_headers", "site/worker/mcp.ts"]) expect(read(file), file).not.toMatch(/set-cookie|document\.cookie/i);
-    expect(read("wrangler.jsonc")).toMatch(/"observability": \{ "enabled": true \}/);
+    expect(read("wrangler.jsonc")).toMatch(/"observability":\s*\{\s*"enabled":\s*true/);
   });
 
   it("links the same outside credit pages as the README's License section, item for item", () => {

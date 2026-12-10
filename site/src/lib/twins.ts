@@ -1,6 +1,6 @@
 // Markdown twins (llmstxt.org, read 2026-11-27): each live page also serves <path>index.md, built from the
 // data the page draws, never from its HTML. A page without its own body below still gets a twin that links it.
-import { CLAUDE_STEPS, DOCS, snippets } from "./ai/connect";
+import { CLAUDE_STEPS, COPILOT_STEPS, DOCS, GOOSE_STEPS, ZED_STEPS, snippets } from "./ai/connect";
 import { SITE } from "./data/build";
 import { TAGLINE } from "./jsonld";
 import type { MapData } from "./map/data";
@@ -30,7 +30,7 @@ function home(links: NavLink[]): string[] {
 }
 
 /** The date DOCS was checked, from the comment in lib/ai/connect.ts. That file wins if they differ. */
-export const DOCS_READ = "2026-11-27";
+export const DOCS_READ = "2026-12-09";
 
 /** /ai/: the same snippets the page shows, from lib/ai/connect.ts. */
 function ai(): string[] {
@@ -38,7 +38,7 @@ function ai(): string[] {
   return [
     "# Use it with your AI",
     "",
-    "> Free. No key. Read-only. CC0.",
+    "> Free. No key. Read-only. 11 tools. CC0.",
     "",
     ...section("Any chat", ["Paste a link into any chat.", "", `- [${s.llms}](${s.llms})`, `- [${s.site}](${s.site})`]),
     ...section("Claude", [`Connector URL: \`${s.mcp}\``, "", ...CLAUDE_STEPS.map((step, i) => `${i + 1}. ${step}`)]),
@@ -54,6 +54,23 @@ function ai(): string[] {
     "opencode.json, OpenCode 1:",
     "",
     ...fence("json", s.opencodeV1),
+    "## Devin Desktop",
+    "",
+    ...fence("bash", s.devin),
+    "~/.config/devin/mcp_config.json:",
+    "",
+    ...fence("json", s.devinConfig),
+    ...section("Zed Desktop", [...ZED_STEPS.map((step, i) => `${i + 1}. ${step}`), "", "```json", s.zedConfig, "```"]),
+    ...section("Goose Desktop", [...GOOSE_STEPS.map((step, i) => `${i + 1}. ${step}`), "", "Or run `goose configure` in a terminal and pick Remote Extension (Streamable HTTP)."]),
+    ...section("Copilot Desktop", [...COPILOT_STEPS.map((step, i) => `${i + 1}. ${step}`), "", "```json", s.copilotConfig, "```"]),
+    "## Gemini Desktop and Antigravity",
+    "",
+    ...fence("bash", s.gemini),
+    ...fence("json", s.geminiConfig),
+    ...fence("bash", s.antigravity),
+    "~/.gemini/config/mcp_config.json:",
+    "",
+    ...fence("json", s.antigravityConfig),
     ...section(`Docs (read ${DOCS_READ})`, DOCS.map(([name, href]) => `- [${name}](${href})`)),
     ...footer([`- [Data catalog](${s.catalog}): the schema.org DataCatalog of every open data file`]),
   ];

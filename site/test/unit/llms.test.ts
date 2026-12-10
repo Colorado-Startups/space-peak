@@ -71,6 +71,8 @@ describe("Markdown twins", () => {
     CLAUDE_STEPS.forEach((step, i) => expect(ai).toContain(`\n${i + 1}. ${step}\n`));
     for (const [name, href] of DOCS) expect(ai).toContain(`- [${name}](${href})`);
     expect(fences("bash")).toEqual([s.claudeCode, s.opencode, s.devin, s.gemini, s.antigravity]);
+    expect(ai).toContain("~/.config/devin/mcp_config.json:");
+    expect(ai).toContain("~/.gemini/config/mcp_config.json:");
     expect(ai).not.toContain("Read the full page at");
     expect(ai).not.toMatch(/—|\s–\s/);
   });

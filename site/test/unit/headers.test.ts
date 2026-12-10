@@ -59,6 +59,14 @@ describe("_headers", () => {
     expect(rules.get("/.well-known/security.txt")).toEqual({ "Content-Type": "text/plain; charset=utf-8" });
   });
 
+  it("keeps .well-known discovery JSON files valid and concise", () => {
+    const card = JSON.parse(read("public/.well-known/mcp/server-card.json"));
+    expect(card.description.length).toBeLessThanOrEqual(100);
+    expect(card.remotes[0].url).toBe("https://spacepeak.co/mcp");
+    const aiCatalog = JSON.parse(read("public/.well-known/ai-catalog.json"));
+    expect(aiCatalog.entries[0].url).toBe("https://spacepeak.co/.well-known/mcp/server-card.json");
+  });
+
   it("stays inside the Workers limits: 100 rules, 2,000 characters a line, one splat a rule", () => {
     expect(rules.size).toBeLessThanOrEqual(100);
     for (const line of read("public/_headers").split("\n")) expect(line.length).toBeLessThanOrEqual(2000);

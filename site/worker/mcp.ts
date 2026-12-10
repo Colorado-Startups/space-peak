@@ -21,9 +21,10 @@ const SECURITY_HEADERS: ReadonlyArray<readonly [string, string]> = [
   ["Referrer-Policy", "strict-origin-when-cross-origin"],
 ];
 
-function withSecurityHeaders(response: Response): Response {
+function withSecurityHeaders(response: Response, hostname: string): Response {
   const headers = new Headers(response.headers);
   for (const [name, value] of SECURITY_HEADERS) headers.set(name, value);
+  if (hostname.toLowerCase().endsWith(".workers.dev")) headers.set("X-Robots-Tag", "noindex");
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -38,7 +39,7 @@ type Org = { id: string; name: string; summary: string; kind: string; subkind: s
   fact: { text: string; source: string }; sources: Source[]; location: { lat: number; lon: number; precision: string } };
 type Claim = { id: string; series: string; section: string; site?: string; claim: string; status: string; source: string; notes: string };
 type Ring = [number, number][];
-type Summit = { name: string; register: string; gnis_id: number; source_url: string; at: [number, number]; claims: Claim[] };
+type Summit = { name: string; register: string; gnis_id?: number; source_url: string; at: [number, number]; claims: Claim[] };
 type Estimate = { id: string; question: string; resolves: { date: string; criteria: string }; p: number; reasoning: string; claims: string[]; approved: boolean; date: string };
 type Credit = { id: string; program: string; provider: string; bucket: string; credit_first: number | null; credit_max: number | null; amount_note: string; covers: string[]; link: string; checked: string };
 type CsRegion = {
@@ -101,14 +102,17 @@ function loadData(assets: Assets | undefined): Promise<OpenData> {
       const loop = r ? { name: r.properties.name, roads: r.properties.roads, ring: r.geometry.coordinates[0], note: r.properties.note, source_url: r.properties.source_url } : null;
       const summits: Summit[] = map.features
         .filter((f: any) => f.properties?.layer === "summit" && f.geometry?.type === "Point")
-        .map((f: any) => ({
-          name: f.properties.name,
-          register: f.properties.register,
-          gnis_id: f.properties.gnis_id,
-          source_url: f.properties.source_url,
-          at: f.geometry.coordinates,
-          claims: Array.isArray(f.properties.claims) ? f.properties.claims : [],
-        }));
+        .map((f: any) => {
+          const m = /USGS GNIS feature (\d+)/.exec(String(f.properties.source ?? ""));
+          return {
+            name: f.properties.name,
+            register: f.properties.register,
+            gnis_id: typeof f.properties.gnis_id === "number" ? f.properties.gnis_id : m ? Number(m[1]) : undefined,
+            source_url: f.properties.source_url,
+            at: f.geometry.coordinates,
+            claims: Array.isArray(f.properties.claims) ? f.properties.claims : [],
+          };
+        });
       const csRegions: CsRegion[] = Array.isArray(csRegionsPayload)
         ? csRegionsPayload
         : Array.isArray(csRegionsPayload?.regions)
@@ -366,19 +370,19 @@ export default {
 
     const accept = request.headers.get("Accept") ?? "";
     if (request.method === "GET" && accept.includes("text/html")) {
-      return withSecurityHeaders(new Response(null, { status: 303, headers: { Location: "/ai/" } }));
+      return withSecurityHeaders(new Response(null, { status: 303, headers: { Location: "/ai/" } }), url.hostname);
     }
 
     // DNS-rebinding rule: the Host must be the site, a workers.dev preview or localhost (wrangler dev),
     // and a browser Origin must be that same host or the site's own. CLI/AI clients send no Origin.
     const host = url.hostname;
     if (![...SITE_HOSTS, ...localhostAllowedHostnames()].includes(host) && !host.endsWith(".workers.dev"))
-      return withSecurityHeaders(Response.json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Host not allowed" } }, { status: 403 }));
+      return withSecurityHeaders(Response.json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Host not allowed" } }, { status: 403 }), host);
     const rejected = originValidationResponse(request, [...SITE_HOSTS, host]);
-    if (rejected) return withSecurityHeaders(rejected);
+    if (rejected) return withSecurityHeaders(rejected, host);
 
     if (request.method === "GET") {
-      return withSecurityHeaders(new Response("Method not allowed.", { status: 405, headers: { Allow: "POST" } }));
+      return withSecurityHeaders(new Response("Method not allowed.", { status: 405, headers: { Allow: "POST" } }), host);
     }
 
     try {
@@ -387,10 +391,10 @@ export default {
         legacy: "stateless", responseMode: "json", maxRequestBodySize: 64 * 1024,
         onerror: (err) => console.error(JSON.stringify({ msg: "mcp", err: err.message })),
       }).fetch(request);
-      return withSecurityHeaders(res);
+      return withSecurityHeaders(res, host);
     } catch (err) {
       console.error(JSON.stringify({ msg: "mcp failed", err: String(err) }));
-      return withSecurityHeaders(Response.json({ jsonrpc: "2.0", id: null, error: { code: -32603, message: "unavailable" } }, { status: 503 }));
+      return withSecurityHeaders(Response.json({ jsonrpc: "2.0", id: null, error: { code: -32603, message: "unavailable" } }, { status: 503 }), host);
     }
   },
 };

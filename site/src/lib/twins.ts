@@ -57,6 +57,8 @@ function ai(): string[] {
     "## Devin Desktop",
     "",
     ...fence("bash", s.devin),
+    "~/.config/devin/mcp_config.json:",
+    "",
     ...fence("json", s.devinConfig),
     ...section("Zed Desktop", [...ZED_STEPS.map((step, i) => `${i + 1}. ${step}`), "", "```json", s.zedConfig, "```"]),
     ...section("Goose Desktop", [...GOOSE_STEPS.map((step, i) => `${i + 1}. ${step}`), "", "Or run `goose configure` in a terminal and pick Remote Extension (Streamable HTTP)."]),

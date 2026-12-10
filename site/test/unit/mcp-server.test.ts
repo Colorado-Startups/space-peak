@@ -84,6 +84,8 @@ describe("MCP worker (11 tools + HTTP semantics)", () => {
     const summitsRes = await callModern("tools/call", { name: "list_summits", arguments: {} });
     const summits = JSON.parse((await summitsRes.json()).result.content[0].text);
     expect(summits.total).toBe(4);
+    for (const s of summits.summits) expect(s.gnis_id).toBeTypeOf("number");
+    expect(summits.summits.find((s: { name: string }) => s.name === "Pikes Peak")?.gnis_id).toBe(204770);
 
     const estRes = await callModern("tools/call", { name: "list_estimates", arguments: {} });
     const est = JSON.parse((await estRes.json()).result.content[0].text);
@@ -152,5 +154,22 @@ describe("MCP worker (11 tools + HTTP semantics)", () => {
     }), { ASSETS });
     expect(badOrigin.status).toBe(403);
     expect(badOrigin.headers.get("Strict-Transport-Security")).toBe("max-age=31536000; includeSubDomains");
+    expect(badOrigin.headers.get("X-Robots-Tag")).toBeNull();
+
+    const prodTools = await callModern("tools/list");
+    expect(prodTools.headers.get("X-Robots-Tag")).toBeNull();
+
+    const previewTools = await worker.fetch(new Request("https://spacepeak.coloradostartups.workers.dev/mcp", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+        "MCP-Protocol-Version": VERSION,
+        "Mcp-Method": "tools/list",
+      },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: { _meta: META } }),
+    }), { ASSETS });
+    expect(previewTools.status).toBe(200);
+    expect(previewTools.headers.get("X-Robots-Tag")).toBe("noindex");
   });
 });

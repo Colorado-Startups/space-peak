@@ -1,4 +1,4 @@
-/* /ai/ (issue #131), on one screen at 1280 px: a name and its snippets per row on the left, OpenCode on the right. */
+/* /ai/ (issue #131, expanded for 7 desktop AI apps in W4): tokens only. */
 .ai-head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align-items: center; margin-block-end: var(--s-3); }
 .ai-head h1 { margin: 0; }
 .ai-facts { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
@@ -7,9 +7,16 @@
 .ai-row { display: grid; gap: var(--s-2) var(--s-4); padding-block: var(--s-2); border-top: var(--line-hair) solid var(--c-rule); }
 .ai-row h2 { margin: 0; font-size: var(--t-step-1); }
 .ai-row > div { display: grid; gap: var(--s-2); min-width: 0; }
-.ai-row p, .ai-row ol { margin: 0; font-size: var(--t-step--1); }
-.ai-row ol { padding-inline-start: var(--s-5); line-height: 1.4; }
+.ai-row p, .ai-row ol, .ai-card p, .ai-card ol { margin: 0; font-size: var(--t-step--1); }
+.ai-row ol, .ai-card ol { padding-inline-start: var(--s-5); line-height: 1.4; }
 .ai-configs { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s-3); }
+.ai-configs > div { display: grid; gap: var(--s-2); min-width: 0; align-content: start; }
 .ai-docs { margin-block: var(--s-3) 0; color: var(--c-text-dim); font-size: var(--t-step--1); }
+.ai-desktop { margin-block-start: var(--s-6); padding-block-start: var(--s-5); border-top: var(--line-hair) solid var(--c-rule); }
+.ai-desktop h2 { margin-block: 0 var(--s-4); font-size: var(--t-step-2); }
+.ai-desktop-grid { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); align-items: start; }
+.ai-card { display: grid; gap: var(--s-2); padding: var(--s-4); border: var(--line-hair) solid var(--c-rule); border-radius: var(--r-card); min-width: 0; }
+.ai-card h3 { margin: 0; font-size: var(--t-step-1); }
+.ai-note { color: var(--c-text-dim); }
 @media (min-width: 48rem) { .ai-row { grid-template-columns: 7rem minmax(0, 1fr); } .ai-row h2 { padding-block-start: var(--s-2); } }
-@media (min-width: 64rem) { .ai-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ai-opencode { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 64rem) { .ai-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ai-opencode { grid-template-columns: minmax(0, 1fr); } .ai-card-wide { grid-column: span 2; } }

@@ -31,7 +31,19 @@ describe("MCP checks marked not applicable", async () => {
 
   it("declares a tool list that never changes", () => {
     expect(capabilities.tools).toEqual({ listChanged: false });
-    expect(tools.map((t) => t.name).sort()).toEqual(["get_claim", "get_metrics", "get_org", "list_claims", "region_info", "search_orgs"]);
+    expect(tools.map((t) => t.name).sort()).toEqual([
+      "get_claim",
+      "get_metrics",
+      "get_org",
+      "list_claims",
+      "list_estimates",
+      "list_summits",
+      "network_regions",
+      "region_activity",
+      "region_info",
+      "search_credits",
+      "search_orgs",
+    ]);
   });
 
   it("names each check once, with what it needs and why", () => {

@@ -25,6 +25,21 @@ https://spacepeak.coloradostartups.workers.dev/*
 /.well-known/api-catalog
   Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
 
+# AI catalog and SEP-2127 MCP server card
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET
+  Access-Control-Expose-Headers: ETag
+  Cache-Control: public, max-age=3600
+
+/.well-known/mcp/server-card.json
+  Content-Type: application/mcp-server-card+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Access-Control-Expose-Headers: ETag
+  Cache-Control: public, max-age=3600
+
 # RFC 9116 section 3: security.txt is text/plain with charset utf-8; the extension alone gives no charset
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8

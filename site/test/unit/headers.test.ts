@@ -44,10 +44,18 @@ describe("_headers", () => {
     expect(rules.get("/data/*")).toEqual({ "Access-Control-Allow-Origin": "*" });
   });
 
-  it("types GeoJSON, Markdown, the API catalog and security.txt", () => {
+  it("types GeoJSON, Markdown, the API catalog, AI catalog, MCP server card and security.txt", () => {
     expect(rules.get("/*.geojson")).toEqual({ "Content-Type": "application/geo+json" });
     expect(rules.get("/*.md")).toEqual({ "Content-Type": "text/markdown; charset=utf-8" });
     expect(rules.get("/.well-known/api-catalog")).toEqual({ "Content-Type": 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"' });
+    expect(rules.get("/.well-known/ai-catalog.json")).toMatchObject({
+      "Content-Type": "application/ai-catalog+json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
+    });
+    expect(rules.get("/.well-known/mcp/server-card.json")).toMatchObject({
+      "Content-Type": "application/mcp-server-card+json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
+    });
     expect(rules.get("/.well-known/security.txt")).toEqual({ "Content-Type": "text/plain; charset=utf-8" });
   });
 

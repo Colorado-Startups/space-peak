@@ -1,0 +1,45 @@
+---
+// The /ai/ rows for the remaining 5 desktop AI apps (Devin, Zed, Goose, Copilot, Gemini & Antigravity),
+// completing all 7 desktop AI apps alongside Claude and OpenCode.
+import Snippet from "../../components/Snippet.astro";
+import { COPILOT_STEPS, GOOSE_STEPS, ZED_STEPS, snippets } from "../../lib/ai/connect";
+const s = snippets(Astro.site!);
+---
+<section class="ai-desktop" id="desktop" aria-labelledby="desktop-title">
+  <h2 id="desktop-title">More desktop AI apps</h2>
+  <div class="ai-desktop-grid">
+    <section class="ai-card" id="devin" aria-labelledby="devin-title">
+      <h3 id="devin-title">Devin Desktop</h3>
+      <Snippet id="ai-devin" label="Devin CLI and Desktop" text={s.devin} />
+      <Snippet id="ai-devin-config" label="MCP config JSON" text={s.devinConfig} />
+    </section>
+    <section class="ai-card" id="zed" aria-labelledby="zed-title">
+      <h3 id="zed-title">Zed Desktop</h3>
+      <ol>{ZED_STEPS.map((step) => <li>{step}</li>)}</ol>
+      <Snippet id="ai-zed-config" label="settings.json" text={s.zedConfig} />
+    </section>
+    <section class="ai-card" id="goose" aria-labelledby="goose-title">
+      <h3 id="goose-title">Goose Desktop</h3>
+      <ol>{GOOSE_STEPS.map((step) => <li>{step}</li>)}</ol>
+      <p class="ai-note">Or run <code>goose configure</code> in a terminal and pick Remote Extension (Streamable HTTP).</p>
+    </section>
+    <section class="ai-card" id="copilot" aria-labelledby="copilot-title">
+      <h3 id="copilot-title">Copilot Desktop</h3>
+      <ol>{COPILOT_STEPS.map((step) => <li>{step}</li>)}</ol>
+      <Snippet id="ai-copilot-config" label="~/.copilot/mcp-config.json" text={s.copilotConfig} />
+    </section>
+    <section class="ai-card ai-card-wide" id="gemini" aria-labelledby="gemini-title">
+      <h3 id="gemini-title">Gemini Desktop and Antigravity</h3>
+      <div class="ai-configs">
+        <div>
+          <Snippet id="ai-gemini" label="Gemini CLI" text={s.gemini} />
+          <Snippet id="ai-gemini-config" label="~/.gemini/settings.json" text={s.geminiConfig} />
+        </div>
+        <div>
+          <Snippet id="ai-antigravity" label="Antigravity CLI" text={s.antigravity} />
+          <Snippet id="ai-antigravity-config" label="~/.gemini/config/mcp_config.json" text={s.antigravityConfig} />
+        </div>
+      </div>
+    </section>
+  </div>
+</section>

@@ -35,7 +35,7 @@ export const ACCESS = {
 export const CREDITS: { id: string; part: string; from: Part[]; terms: Part[]; liveMap?: true }[] = [
   { id: "content", part: "Words and data", from: ["Colorado Startups"], terms: [link("CC0 1.0", blob("LICENSE"))] },
   { id: "code", part: "Code", from: ["Colorado Startups"], terms: [link("CC0 1.0", blob("LICENSES/CC0-1.0.txt")), " or ", link("0BSD", blob("LICENSES/0BSD.txt"))] },
-  { id: "photo", part: "The painting's source photo", from: ["Huttarl, edited. ", link("Art credits", "/art/NOTICE.md")], terms: [link("CC BY 2.5", "https://creativecommons.org/licenses/by/2.5/")] },
+  { id: "photo", part: "The painting's source photo", from: ["Thomson200, edited. ", link("Art credits", "/art/NOTICE.md")], terms: [link("CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/")] },
   { id: "aileron", part: "Aileron font", from: [link("Dot Colon", "https://www.dotcolon.net/fonts/aileron/")], terms: [link("CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/")] },
   {
     id: "atkinson", part: "Atkinson Hyperlegible font", from: [link("Braille Institute", "https://www.brailleinstitute.org/freefont/")],

@@ -1,7 +1,7 @@
-// /mcp: spacepeak.co's keyless, read-only MCP server (Streamable HTTP 2026-07-28, stateless).
+// /mcp: spacepeak.co's keyless, read-only MCP server (Streamable HTTP 2026-07-28 + 2025 stateless fallback).
 // wrangler.jsonc runs this Worker first only for /mcp, so every other request stays a free static asset.
 // The tools read the built /data/*.json files through the ASSETS binding; nothing is written anywhere.
-// Shaped like Colorado-Startups/coloradostartups.org site/worker/mcp/.
+// Shaped like Colorado-Startups/website site/worker/mcp/.
 import { createMcpHandler, localhostAllowedHostnames, McpServer, originValidationResponse } from "@modelcontextprotocol/server";
 import * as z from "zod";
 import { CITIES, KINDS } from "../src/lib/orgs/kinds";
@@ -13,6 +13,24 @@ const MAX = 50;
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
 const LABELS = "Every item carries its status and its read date. Repeat each status to the user; when it is unverified, say \"unverified\" beside the claim, every time.";
 
+const SECURITY_HEADERS: ReadonlyArray<readonly [string, string]> = [
+  ["Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"],
+  ["Strict-Transport-Security", "max-age=31536000; includeSubDomains"],
+  ["X-Content-Type-Options", "nosniff"],
+  ["X-Frame-Options", "DENY"],
+  ["Referrer-Policy", "strict-origin-when-cross-origin"],
+];
+
+function withSecurityHeaders(response: Response): Response {
+  const headers = new Headers(response.headers);
+  for (const [name, value] of SECURITY_HEADERS) headers.set(name, value);
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 interface Assets { fetch(request: Request): Promise<Response> }
 interface Env { ASSETS?: Assets }
 type Source = { id: string; url: string; publisher: string; read: string };
@@ -20,9 +38,36 @@ type Org = { id: string; name: string; summary: string; kind: string; subkind: s
   fact: { text: string; source: string }; sources: Source[]; location: { lat: number; lon: number; precision: string } };
 type Claim = { id: string; series: string; section: string; site?: string; claim: string; status: string; source: string; notes: string };
 type Ring = [number, number][];
-interface OpenData { generated: string; orgs: Org[]; claims: Claim[]; metrics: unknown; loop: { name: string; roads: string[]; ring: Ring; note: string; source_url: string } | null }
+type Summit = { name: string; register: string; gnis_id: number; source_url: string; at: [number, number]; claims: Claim[] };
+type Estimate = { id: string; question: string; resolves: { date: string; criteria: string }; p: number; reasoning: string; claims: string[]; approved: boolean; date: string };
+type Credit = { id: string; program: string; provider: string; bucket: string; credit_first: number | null; credit_max: number | null; amount_note: string; covers: string[]; link: string; checked: string };
+type CsRegion = {
+  id: string;
+  name: string;
+  summary: string;
+  url: string;
+  cities: string[];
+  nearby: string[];
+  siteUrl?: string;
+  repoUrl?: string;
+  mcpUrl?: string;
+  counts: { startups: number; investors: number; events: number; resources: number };
+  activity: { score: number; rank: number; totalRegions: number; formula: string; asOf: string };
+};
 
-const EMPTY: OpenData = { generated: "", orgs: [], claims: [], metrics: null, loop: null };
+interface OpenData {
+  generated: string;
+  orgs: Org[];
+  claims: Claim[];
+  metrics: unknown;
+  loop: { name: string; roads: string[]; ring: Ring; note: string; source_url: string } | null;
+  summits: Summit[];
+  csRegions: CsRegion[];
+  estimates: Estimate[];
+  credits: { checked: string; rows: Credit[] } | null;
+}
+
+const EMPTY: OpenData = { generated: "", orgs: [], claims: [], metrics: null, loop: null, summits: [], csRegions: [], estimates: [], credits: null };
 let cached: Promise<OpenData> | null = null;
 
 async function read(assets: Assets, path: string): Promise<any> {
@@ -31,15 +76,47 @@ async function read(assets: Assets, path: string): Promise<any> {
   return res.json();
 }
 
+async function readOptional(assets: Assets, path: string): Promise<any> {
+  const res = await assets.fetch(new Request(`https://assets.invalid/data/${path}`));
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`/data/${path}: HTTP ${res.status}`);
+  return res.json();
+}
+
 /** The open data, read once per isolate. A failed read is not kept, so the next request tries again. */
 function loadData(assets: Assets | undefined): Promise<OpenData> {
   if (!assets) return Promise.resolve(EMPTY);
-  cached ??= Promise.all(["orgs.json", "claims.json", "metrics.json", "map.geojson"].map((p) => read(assets, p)))
-    .then(([o, c, metrics, map]) => {
+  cached ??= Promise.all([
+    read(assets, "orgs.json"),
+    read(assets, "claims.json"),
+    read(assets, "metrics.json"),
+    read(assets, "map.geojson"),
+    readOptional(assets, "cs-regions.json"),
+    readOptional(assets, "estimates.json"),
+    readOptional(assets, "resources.json"),
+  ])
+    .then(([o, c, metrics, map, csRegionsPayload, estimatesPayload, resourcesPayload]) => {
       if (!Array.isArray(o.orgs) || !Array.isArray(c.claims) || !Array.isArray(map.features)) throw new Error("/data/: unexpected shape");
       const r = map.features.find((f: any) => f.properties?.layer === "region" && f.geometry?.type === "Polygon");
       const loop = r ? { name: r.properties.name, roads: r.properties.roads, ring: r.geometry.coordinates[0], note: r.properties.note, source_url: r.properties.source_url } : null;
-      return { generated: c.generated, orgs: o.orgs, claims: c.claims, metrics, loop };
+      const summits: Summit[] = map.features
+        .filter((f: any) => f.properties?.layer === "summit" && f.geometry?.type === "Point")
+        .map((f: any) => ({
+          name: f.properties.name,
+          register: f.properties.register,
+          gnis_id: f.properties.gnis_id,
+          source_url: f.properties.source_url,
+          at: f.geometry.coordinates,
+          claims: Array.isArray(f.properties.claims) ? f.properties.claims : [],
+        }));
+      const csRegions: CsRegion[] = Array.isArray(csRegionsPayload)
+        ? csRegionsPayload
+        : Array.isArray(csRegionsPayload?.regions)
+          ? csRegionsPayload.regions
+          : [];
+      const estimates: Estimate[] = Array.isArray(estimatesPayload) ? estimatesPayload : [];
+      const credits = resourcesPayload && Array.isArray(resourcesPayload.rows) ? resourcesPayload : null;
+      return { generated: c.generated, orgs: o.orgs, claims: c.claims, metrics, loop, summits, csRegions, estimates, credits };
     })
     .catch((err: unknown) => {
       console.error(JSON.stringify({ msg: "mcp: open data unavailable", err: String(err) }));
@@ -52,7 +129,7 @@ function loadData(assets: Assets | undefined): Promise<OpenData> {
 const words = (s: string) => s.toLowerCase().normalize("NFKC").match(/[\p{L}\p{N}]{2,}/gu) ?? [];
 const latestRead = (o: Org) => o.sources.map((s) => s.read).sort().at(-1) ?? "";
 const orgItem = (o: Org) => ({ id: o.id, name: o.name, kind: o.kind, subkind: o.subkind, city: o.city, summary: o.summary, status: o.status, read: latestRead(o), url: `https://spacepeak.co/data/orgs.json#${o.id}` });
-const claimItem = (c: Claim, read: string) => ({ ...c, read });
+const claimItem = (c: Claim, readDate: string) => ({ ...c, read: readDate });
 const text = (data: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(data) }] });
 const missing = (what: string, tool: string) => ({ ...text({ error: `No ${what} with that id. Use ${tool} to find one.` }), isError: true });
 
@@ -68,9 +145,9 @@ function inside([x, y]: [number, number], ring: Ring): boolean {
 
 const INSTRUCTIONS = [
   "Space Peak (spacepeak.co) is a speculative venture thesis for a mass driver in a Colorado peak, and an open map of its space region in Southern Colorado.",
-  "This server is read-only and needs no key. It reads the site's open data under CC0: organisations, the claims register and metrics.",
+  "This server is read-only and needs no key. It reads the site's open data under CC0: organisations, the claims register, metrics, summits, speculative estimates, startup credits and Colorado Startups regional activity.",
   `Each list returns at most ${MAX} items. ${LABELS}`,
-  "Most claims are unverified. Never present an unverified claim as fact.",
+  "Most claims are unverified. Estimates are opinions, never verified facts. Never present an unverified claim or estimate as fact.",
 ].join(" ");
 
 const limit = z.int().min(1).max(MAX).optional().describe(`At most this many items, 1 to ${MAX}; 10 when left out`);
@@ -131,7 +208,7 @@ function claimTools(server: McpServer, data: OpenData): void {
   });
 }
 
-/** The counts and the region: get_metrics and region_info. */
+/** The counts, region loop, summits, estimates, credits and CS network tools. */
 function summaryTools(server: McpServer, data: OpenData): void {
   server.registerTool("get_metrics", {
     title: "Space Peak metrics",
@@ -152,11 +229,125 @@ function summaryTools(server: McpServer, data: OpenData): void {
     const claims = data.claims.filter((c) => c.series === "R").slice(0, MAX).map((c) => claimItem(c, data.generated));
     return text({ ...loop, ...point, claims });
   });
+
+  server.registerTool("region_activity", {
+    title: "Space Peak regional activity snapshot",
+    description: "Space Peak's rank, score and 4-way counts (startups, investors, upcoming events, non-investor resources) synced from coloradostartups.org/data/regions.json.",
+    inputSchema: z.object({}),
+    annotations: READ_ONLY,
+  }, async () => {
+    const sp = data.csRegions.find((r) => r.id === "space-peak");
+    if (!sp) return { ...text({ error: "region activity unavailable" }), isError: true };
+    return text({
+      id: sp.id,
+      name: sp.name,
+      rank: sp.activity.rank,
+      totalRegions: sp.activity.totalRegions,
+      score: sp.activity.score,
+      formula: sp.activity.formula,
+      asOf: sp.activity.asOf,
+      counts: sp.counts,
+      cities: sp.cities,
+      nearby: sp.nearby,
+      networkUrl: "https://coloradostartups.org/regions/",
+      regionUrl: `https://coloradostartups.org${sp.url}`,
+    });
+  });
+
+  server.registerTool("network_regions", {
+    title: "Colorado Startups network regions",
+    description: "All six Colorado Startups regions ranked by verifiable activity (startups, investors, upcoming events, non-investor resources), from data/cs-regions.json.",
+    inputSchema: z.object({
+      region_id: id.optional().describe("Optional region id such as 'space-peak' or 'photon-mountain'"),
+    }),
+    annotations: READ_ONLY,
+  }, async ({ region_id }) => {
+    if (data.csRegions.length === 0) return { ...text({ error: "network regions unavailable" }), isError: true };
+    const sorted = [...data.csRegions].sort((a, b) => a.activity.rank - b.activity.rank || a.id.localeCompare(b.id));
+    if (region_id) {
+      const match = sorted.find((r) => r.id === region_id);
+      return match ? text(match) : missing("region", "network_regions");
+    }
+    return text({
+      total: sorted.length,
+      source: "https://coloradostartups.org/data/regions.json",
+      regions: sorted.map((r) => ({
+        id: r.id,
+        name: r.name,
+        rank: r.activity.rank,
+        score: r.activity.score,
+        asOf: r.activity.asOf,
+        counts: r.counts,
+        cities: r.cities,
+        siteUrl: r.siteUrl ?? null,
+        mcpUrl: r.mcpUrl ?? null,
+      })),
+    });
+  });
+
+  server.registerTool("list_summits", {
+    title: "Speculative thesis summits",
+    description: `The four toured summits in Southern Colorado from map.geojson, each with its USGS GNIS feature ID, coordinates and speculative claims. ${LABELS}`,
+    inputSchema: z.object({}),
+    annotations: READ_ONLY,
+  }, async () => text({
+    total: data.summits.length,
+    status: "speculative",
+    summits: data.summits.map((s) => ({
+      name: s.name,
+      register: s.register,
+      gnis_id: s.gnis_id,
+      coordinates: s.at,
+      source_url: s.source_url,
+      claims: s.claims.map((c) => claimItem(c, data.generated)),
+    })),
+  }));
+
+  server.registerTool("list_estimates", {
+    title: "Speculative odds and estimates",
+    description: "Yes/no estimates for the Space Peak venture thesis from data/estimates.json. Every estimate is a speculative opinion, never a verified fact.",
+    inputSchema: z.object({
+      approved_only: z.boolean().optional().describe("When true, keep only approved estimates"),
+    }),
+    annotations: READ_ONLY,
+  }, async ({ approved_only }) => {
+    const rows = approved_only ? data.estimates.filter((e) => e.approved) : data.estimates;
+    return text({
+      total: rows.length,
+      note: "Estimates are speculative opinions, never verified facts.",
+      estimates: rows,
+    });
+  });
+
+  server.registerTool("search_credits", {
+    title: "Search startup compute and cloud credits",
+    description: "Startup cloud, GPU and inference credit programs from data/resources.json, filtered by words, bucket and resource type.",
+    inputSchema: z.object({
+      query: z.string().max(200).optional().describe("Words to match in program, provider or note"),
+      bucket: z.enum(["incorporated", "funded_or_partner"]).optional(),
+      cover: z.enum(["cpu", "gpu", "inference", "other"]).optional(),
+      limit,
+    }),
+    annotations: READ_ONLY,
+  }, async ({ query, bucket, cover, limit: n }) => {
+    if (!data.credits) return { ...text({ error: "credits catalog unavailable" }), isError: true };
+    const q = [...new Set(words(query ?? ""))];
+    const hits = data.credits.rows
+      .filter((r) => (!bucket || r.bucket === bucket) && (!cover || r.covers.includes(cover)))
+      .map((r) => ({ r, score: q.filter((w) => words(`${r.program} ${r.provider} ${r.amount_note}`).some((x) => x.startsWith(w))).length }))
+      .filter((h) => q.length === 0 || h.score > 0)
+      .sort((a, b) => b.score - a.score || a.r.id.localeCompare(b.r.id));
+    return text({
+      checked: data.credits.checked,
+      total: hits.length,
+      credits: hits.slice(0, n ?? 10).map((h) => h.r),
+    });
+  });
 }
 
-/** A new MCP server with the six read-only tools over one copy of the open data. */
+/** A new MCP server with all 11 read-only tools over one copy of the open data. */
 export function buildServer(data: OpenData): McpServer {
-  // The six tools are fixed when the site builds, and each request gets a new server, so the list never
+  // The 11 tools are fixed when the site builds, and each request gets a new server, so the list never
   // changes and no change notice could reach a client. The SDK declares listChanged: true unless told.
   const server = new McpServer({ name: "spacepeak", title: "Space Peak", version: "1.0.0" }, {
     instructions: INSTRUCTIONS,
@@ -172,22 +363,34 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname !== "/mcp") return env.ASSETS ? env.ASSETS.fetch(request) : new Response(null, { status: 404 });
+
+    const accept = request.headers.get("Accept") ?? "";
+    if (request.method === "GET" && accept.includes("text/html")) {
+      return withSecurityHeaders(new Response(null, { status: 303, headers: { Location: "/ai/" } }));
+    }
+
     // DNS-rebinding rule: the Host must be the site, a workers.dev preview or localhost (wrangler dev),
-    // and a browser Origin must be that same host or the site's own. Claude Code sends no Origin.
+    // and a browser Origin must be that same host or the site's own. CLI/AI clients send no Origin.
     const host = url.hostname;
     if (![...SITE_HOSTS, ...localhostAllowedHostnames()].includes(host) && !host.endsWith(".workers.dev"))
-      return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Host not allowed" } }, { status: 403 });
+      return withSecurityHeaders(Response.json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Host not allowed" } }, { status: 403 }));
     const rejected = originValidationResponse(request, [...SITE_HOSTS, host]);
-    if (rejected) return rejected;
+    if (rejected) return withSecurityHeaders(rejected);
+
+    if (request.method === "GET") {
+      return withSecurityHeaders(new Response("Method not allowed.", { status: 405, headers: { Allow: "POST" } }));
+    }
+
     try {
       const data = await loadData(env.ASSETS);
-      return await createMcpHandler(() => buildServer(data), {
+      const res = await createMcpHandler(() => buildServer(data), {
         legacy: "stateless", responseMode: "json", maxRequestBodySize: 64 * 1024,
         onerror: (err) => console.error(JSON.stringify({ msg: "mcp", err: err.message })),
       }).fetch(request);
+      return withSecurityHeaders(res);
     } catch (err) {
       console.error(JSON.stringify({ msg: "mcp failed", err: String(err) }));
-      return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32603, message: "unavailable" } }, { status: 503 });
+      return withSecurityHeaders(Response.json({ jsonrpc: "2.0", id: null, error: { code: -32603, message: "unavailable" } }, { status: 503 }));
     }
   },
 };

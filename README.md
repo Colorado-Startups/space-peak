@@ -57,7 +57,7 @@ The region, not a launch site. Click for the live map.
 | --- | --- | --- |
 | Everything Colorado Startups wrote here | Colorado Startups | Public domain under [CC0 1.0](LICENSE). Use it for anything, no credit needed |
 | The code, `04_tools/` and `.github/workflows/` | Colorado Startups | Also [0BSD](LICENSES/0BSD.txt), whichever you prefer |
-| The painting in `site/public/art/` | AI-made from a source photo by Huttarl, edited. See `site/public/art/NOTICE.md` | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) |
+| The painting in `site/public/art/` | AI-made from a source photo by Thomson200, edited. See `site/public/art/NOTICE.md` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Display font, Aileron | [Dot Colon](https://www.dotcolon.net/fonts/aileron/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Body font, Atkinson Hyperlegible | [Braille Institute](https://www.brailleinstitute.org/freefont/) | [SIL OFL 1.1](https://github.com/google/fonts/blob/main/ofl/atkinsonhyperlegible/OFL.txt) |
 | `CODE_OF_CONDUCT.md` | Adapted from the [Contributor Covenant 3.0](https://www.contributor-covenant.org/version/3/0/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |

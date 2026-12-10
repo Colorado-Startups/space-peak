@@ -95,12 +95,12 @@
   --c-on-region-space-peak: #001970;
   --c-region-fusion-canyon: #FF9B5A;
   --c-on-region-fusion-canyon: #001970;
-  --c-region-outdoor-mesa: #75E07C;
-  --c-on-region-outdoor-mesa: #001970;
-  --c-region-aerospace-ridge: #FD7276;
-  --c-on-region-aerospace-ridge: #001970;
-  --c-region-bioscience-basin: #14DFE0;
-  --c-on-region-bioscience-basin: #001970;
+  --c-region-therma-mesa: #75E07C;
+  --c-on-region-therma-mesa: #001970;
+  --c-region-aero-plateau: #FD7276;
+  --c-on-region-aero-plateau: #001970;
+  --c-region-genome-basin: #14DFE0;
+  --c-on-region-genome-basin: #001970;
   /* Deprecated: the night band's names, light now (decision 69); removed in v6.0.0. */
   --c-night: #EBF5FE;
   --c-on-night: #001970;

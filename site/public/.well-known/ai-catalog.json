@@ -1,0 +1,10 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:spacepeak.co:mcp:spacepeak",
+      "type": "application/mcp-server-card+json",
+      "url": "https://spacepeak.co/.well-known/mcp/server-card.json"
+    }
+  ]
+}

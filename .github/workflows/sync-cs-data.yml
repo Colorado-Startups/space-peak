@@ -67,11 +67,7 @@ jobs:
 
           entry = next((r for r in regions if isinstance(r, dict) and r.get("id") == slug), {})
           counts = entry.get("counts") if isinstance(entry.get("counts"), dict) else {}
-          startups = counts.get("startups", entry.get("startups", "n/a"))
-          investors = counts.get("investors", entry.get("investors", "n/a"))
-          events = counts.get("events", entry.get("events", "n/a"))
-          resources = counts.get("resources", entry.get("resources", "n/a"))
-          rank = entry.get("rank", entry.get("activity_rank", "n/a"))
+          activity = entry.get("activity") if isinstance(entry.get("activity"), dict) else {}
 
           lines = [
               "Upstream `https://coloradostartups.org/data/regions.json` changed relative to `data/cs-regions.json`.",
@@ -79,14 +75,32 @@ jobs:
               "| Field | Value |",
               "|---|---|",
               f"| Region | `{slug}` |",
-              f"| Rank | {rank} |",
-              f"| Startups | {startups} |",
-              f"| Investors | {investors} |",
-              f"| Upcoming Events | {events} |",
-              f"| Non-Investor Resources | {resources} |",
+              f"| Regions in payload | {len(regions)} |",
+          ]
+
+          rank = activity.get("rank", entry.get("rank"))
+          if isinstance(rank, (int, str)) and str(rank):
+              lines.append(f"| Activity Rank | {rank} |")
+
+          for label, key in [
+              ("Startups", "startups"),
+              ("Investors", "investors"),
+              ("Upcoming Events", "events"),
+              ("Non-Investor Resources", "resources"),
+          ]:
+              val = counts.get(key)
+              if isinstance(val, (int, float)):
+                  lines.append(f"| {label} | {val} |")
+
+          if isinstance(entry.get("resources"), list):
+              lines.append(f"| Listed Resources | {len(entry['resources'])} |")
+          if isinstance(entry.get("cities"), list):
+              lines.append(f"| Core Cities | {len(entry['cities'])} |")
+
+          lines.extend([
               "| Source | https://coloradostartups.org/data/regions.json |",
               f"| Workflow Run | {run_url} |",
-          ]
+          ])
           pathlib.Path(body_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
           print("CHANGED")
           PY
@@ -95,12 +109,10 @@ jobs:
             exit 0
           fi
 
-          open_num="$(gh issue list --state open --search 'in:title "chore(data): sync coloradostartups.org regions"' --json number --jq '.[0].number // empty')"
+          open_num="$(gh issue list --state open --app github-actions --limit 100 --json number,title --jq '[.[] | select(.title == "chore(data): sync coloradostartups.org regions")][0].number // empty')"
           if [ -n "$open_num" ]; then
             echo "Open sync issue #${open_num} exists; skipping duplicate."
             exit 0
           fi
 
-          gh issue create \
-            --title "chore(data): sync coloradostartups.org regions" \
-            --body-file "$body_file"
+          gh issue create             --title "chore(data): sync coloradostartups.org regions"             --body-file "$body_file"

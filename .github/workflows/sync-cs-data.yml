@@ -1,0 +1,59 @@
+name: sync-cs-data
+
+# Daily sync of https://coloradostartups.org/data/regions.json into data/cs-regions.json.
+# Opens a pull request with a signed-off commit when the upstream data changes.
+on:
+  schedule:
+    - cron: "21 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-cs-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Fetch and validate regions.json
+        run: |
+          mkdir -p data
+          curl -fsSL "https://coloradostartups.org/data/regions.json" -o "$RUNNER_TEMP/cs-regions.json"
+          jq -e 'type == "array" and length > 0' "$RUNNER_TEMP/cs-regions.json" >/dev/null
+          jq . "$RUNNER_TEMP/cs-regions.json" > data/cs-regions.json
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if [ -z "$(git status --porcelain -- data/cs-regions.json)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and open pull request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: chore/sync-cs-data-${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/cs-regions.json
+          git commit -s -m "chore(data): sync cs-regions.json from coloradostartups.org"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(data): sync cs-regions.json" \
+            --body "Automated daily sync of https://coloradostartups.org/data/regions.json into data/cs-regions.json."

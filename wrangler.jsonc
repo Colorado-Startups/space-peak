@@ -3,7 +3,7 @@
   "name": "spacepeak",
   // The Colorado Startups account, so Wrangler never picks another account the same login sees.
   "account_id": "437b80fdd39fee1c4daab6da32fa5aeb",
-  "compatibility_date": "2026-12-09",
+  "compatibility_date": "2026-11-23",
   // The /mcp server. Only /mcp runs the Worker; every other path is a static asset, free and unlimited.
   // Worker requests count against the Free plan's 100,000 a day and fail closed past it.
   "main": "./site/worker/mcp.ts",

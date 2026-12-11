@@ -15,7 +15,7 @@ const views = Object.keys(VIEWS) as View[];
 describe("map data and drawing", () => {
   it("draws the region loop as one closed ring of the five roads", () => {
     const { loop } = buildMapData([]);
-    expect(loop.roads).toEqual(["I-25", "Interquest Pkwy", "Powers Blvd", "Mesa Ridge Pkwy", "US-85"]);
+    expect(loop.roads).toEqual(["I-25", "Northgate Blvd", "CO-83", "CO-21", "CO-16"]);
     expect([loop.ring.length > 100, loop.ring.at(0)]).toEqual([true, loop.ring.at(-1)]);
     for (const v of views) expect(drawMap(buildMapData([]), v).match(/data-layer="loop"/g)).toHaveLength(1);
   });

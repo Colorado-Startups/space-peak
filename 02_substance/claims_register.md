@@ -98,15 +98,15 @@ Notes the table cannot hold:
 
 These rows record the website's definition, not this repository's. On coloradostartups.org, "Space Peak" is also the Colorado Startups region for Colorado Springs and Fountain. That region is a loop of major roads. It is not a launch complex and says nothing about where a mass driver would go. The map draws it as its own layer. spacepeak.co now labels its region Southern Colorado ([brand plan §7](https://github.com/Colorado-Startups/brand/blob/97932f439f6b894b3d804374d674f4b99b20936e/docs/brand-update/plan-r4.md#7-regions-symbols-3d-and-motion)). Its loop and towns wait for Paul's word.
 
-Every row cites one source: `Colorado-Startups/website`, [data/geo/regions.geojson](https://github.com/Colorado-Startups/website/blob/032238c185707b151e566e0430f29c73b5cc8f1b/data/geo/regions.geojson), feature `space-peak`, at commit `032238c185707b151e566e0430f29c73b5cc8f1b`. That repository's [data/geo/README.md](https://github.com/Colorado-Startups/website/blob/032238c185707b151e566e0430f29c73b5cc8f1b/data/geo/README.md) says the loop is traced from US Census TIGERweb road lines and was measured on 2026-11-15.
+Every row cites one source: `Colorado-Startups/website`, [data/geo/regions.geojson](https://github.com/Colorado-Startups/website/blob/a5dfeb75477561c87b8f6231b92e33644802754c/data/geo/regions.geojson), feature `space-peak`, at commit `a5dfeb75477561c87b8f6231b92e33644802754c`. That repository's [data/geo/README.md](https://github.com/Colorado-Startups/website/blob/a5dfeb75477561c87b8f6231b92e33644802754c/data/geo/README.md) says the loop is traced from US Census TIGERweb road lines (updated 2026-12-11).
 
 | ID | Claim | Status | Source | Notes |
 | --- | --- | --- | --- | --- |
-| R-01 | The loop is closed by I-25, Interquest Pkwy, Powers Blvd, Mesa Ridge Pkwy and US-85 | `verified` | Field `roads` | A proposal, not a legal line |
+| R-01 | The loop is closed by I-25, Northgate Blvd, CO-83, CO-21 and CO-16 | `verified` | Field `roads` | A proposal, not a legal line |
 | R-02 | Its corner cities are Colorado Springs and Fountain | `verified` | Field `cities` | |
-| R-03 | It encloses 89 sq mi, per the website | `verified` | Field `area_sq_mi` | A shoelace check of the ring here gave 89.2 sq mi |
-| R-04 | Its widest span is 22.7 mi, per the website | `verified` | Field `span_mi` | A haversine check of the ring here gave 22.85 mi |
-| R-05 | It is 0.94 times the website's Silicon Valley loop, per the website | `verified` | Field `vs_silicon_valley` | US-101, I-280, CA-84; 95 sq mi, per the website |
+| R-03 | It encloses 93 sq mi, per the website | `verified` | Field `area_sq_mi` | A shoelace check of the ring here gave 92.7 sq mi |
+| R-04 | Its widest span is 22.7 mi, per the website | `verified` | Field `span_mi` | A haversine check of the ring here gave 22.79 mi |
+| R-05 | It is 0.98 times the website's Silicon Valley loop, per the website | `verified` | Field `vs_silicon_valley` | US-101, I-280, CA-84; 95 sq mi, per the website |
 
 ## Physics and engineering claims
 

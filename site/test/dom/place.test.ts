@@ -55,13 +55,13 @@ function placeProblems(doc: Document): string[] {
 
 const tile = (id: string, value: string) =>
   `<li><span class="figure" data-claim="${id}"><span class="figure-value">${value}</span><a class="figure-source" href="${SOURCE}">source</a></span><span>a label</span></li>`;
-const GOOD = `<section class="place"><h2>The place</h2><img src="/maps/region.svg" alt="The region" width="800" height="761"><ul class="place-tiles">${tile("R-03", "89 sq mi")}${tile("R-04", "22.7 mi")}${tile("R-05", "0.94×")}</ul></section>`;
+const GOOD = `<section class="place"><h2>The place</h2><img src="/maps/region.svg" alt="The region" width="800" height="761"><ul class="place-tiles">${tile("R-03", "93 sq mi")}${tile("R-04", "22.7 mi")}${tile("R-05", "0.98×")}</ul></section>`;
 
 describe("the place check", () => {
   it("names the register's loop source", () => expect(SOURCE).toMatch(/^https:\/\/github\.com\/Colorado-Startups\/website\/blob\/[0-9a-f]{40}\/data\/geo\/regions\.geojson$/));
   it("passes a known-good section", () => expect(placeProblems(parse(GOOD))).toEqual([]));
   it.each([
-    ["a number off its row", GOOD.replace("89 sq mi", "90 sq mi"), /R-03 shows 90/],
+    ["a number off its row", GOOD.replace("93 sq mi", "94 sq mi"), /R-03 shows 94/],
     ["a fourth tile", GOOD.replace("</ul>", `${tile("R-01", "5")}</ul>`), /want R-03,R-04,R-05/],
     ["no source link", GOOD.replace(`<a class="figure-source" href="${SOURCE}">source</a>`, ""), /R-03 has no "source" link/],
     ["a file name for the link", GOOD.replace(">source</a>", ">regions.geojson</a>"), /R-03 has no "source" link/],

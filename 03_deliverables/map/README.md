@@ -5,7 +5,7 @@ The Space Peak map: one MapLibre page over OpenFreeMap with Mapterhorn hillshade
 ```mermaid
 flowchart LR
   G("USGS GNIS summits") --> R("claims_register.md") --> B("04_tools/space_peak_map.py") --> D("space_peak_map.geojson") --> P("index.html") --> S("Pages site, /map/")
-  W("coloradostartups.org regions.geojson at 3723243") --> R & B
+  W("coloradostartups.org regions.geojson at a5dfeb7") --> R & B
 ```
 
 ## Files

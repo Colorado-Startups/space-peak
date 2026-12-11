@@ -330,30 +330,29 @@
       "rank": 1,
       "totalRegions": 6,
       "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "asOf": "2026-12-10"
+      "asOf": "2026-12-11"
     },
     "geography": {
-      "areaSqMi": 99,
-      "spanMi": 25.4,
-      "vsSiliconValley": 1.04,
+      "areaSqMi": 92,
+      "spanMi": 27.3,
+      "vsSiliconValley": 0.97,
       "roads": [
         "CO-93 and Broadway",
-        "Pearl St",
-        "28th St and US-36",
+        "US-36 and 28th St",
         "McCaslin Blvd and Indiana St",
         "W 64th Ave and McIntyre St",
         "CO-58",
         "I-70",
         "Brighton Blvd",
         "Broadway",
-        "6th Ave and US-6"
+        "W Colfax Ave (I-70 Bus) and US-6"
       ]
     }
   },
   {
     "id": "space-peak",
     "name": "Space Peak",
-    "summary": "Space Peak is the Colorado Startups region for Colorado Springs and Fountain, under Pikes Peak. Its line follows Interstate 25 and Powers Boulevard, from Northgate to Fountain. Monument, Manitou Springs, Woodland Park and Pueblo are nearby.",
+    "summary": "Space Peak is the Colorado Startups region for Colorado Springs and Fountain, under Pikes Peak. Its line follows Interstate 25, Northgate Boulevard, CO-83, CO-21 (Powers Boulevard) and CO-16 (Mesa Ridge Parkway). Monument, Manitou Springs, Woodland Park and Pueblo are nearby.",
     "url": "/regions/space-peak/",
     "cities": [
       "Colorado Springs",
@@ -413,38 +412,39 @@
     "counts": {
       "startups": 7,
       "investors": 2,
-      "events": 11,
+      "events": 9,
       "resources": 36
     },
     "activity": {
-      "score": 56,
+      "score": 54,
       "rank": 2,
       "totalRegions": 6,
       "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "asOf": "2026-12-10"
+      "asOf": "2026-12-11"
     },
     "geography": {
-      "areaSqMi": 89,
+      "areaSqMi": 93,
       "spanMi": 22.7,
-      "vsSiliconValley": 0.94,
+      "vsSiliconValley": 0.98,
       "roads": [
         "I-25",
-        "Interquest Pkwy",
-        "Powers Blvd",
-        "Mesa Ridge Pkwy",
-        "US-85"
+        "Northgate Blvd",
+        "CO-83",
+        "CO-21",
+        "CO-16"
       ]
     }
   },
   {
     "id": "fusion-canyon",
     "name": "Fusion Canyon",
-    "summary": "Fusion Canyon is the Colorado Startups region for Fort Collins, Loveland and Windsor. It is named for the canyon and built on the plain, in Larimer and Weld counties. Berthoud is nearby.",
+    "summary": "Fusion Canyon is the Colorado Startups region for Fort Collins, Loveland, Windsor and Greeley. It is named for the canyon and built on the plain, in Larimer and Weld counties. Berthoud is nearby.",
     "url": "/regions/fusion-canyon/",
     "cities": [
       "Fort Collins",
       "Loveland",
-      "Windsor"
+      "Windsor",
+      "Greeley"
     ],
     "nearby": [
       "Timnath",
@@ -496,28 +496,30 @@
     "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/8",
     "mcpUrl": "https://fusioncanyon.co/mcp",
     "counts": {
-      "startups": 2,
+      "startups": 3,
       "investors": 1,
       "events": 0,
       "resources": 34
     },
     "activity": {
-      "score": 37,
+      "score": 38,
       "rank": 3,
       "totalRegions": 6,
       "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "asOf": "2026-12-10"
+      "asOf": "2026-12-11"
     },
     "geography": {
-      "areaSqMi": 81,
-      "spanMi": 16.7,
-      "vsSiliconValley": 0.85,
+      "areaSqMi": 98,
+      "spanMi": 24.9,
+      "vsSiliconValley": 1.03,
       "roads": [
         "US-287",
         "CO-14",
         "I-25",
         "CO-392",
         "CO-257",
+        "US-34 Bus",
+        "US-85",
         "US-34"
       ]
     }
@@ -556,7 +558,7 @@
       "rank": 6,
       "totalRegions": 6,
       "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "asOf": "2026-12-10"
+      "asOf": "2026-12-11"
     },
     "geography": {
       "areaSqMi": 76,
@@ -619,7 +621,7 @@
       "rank": 4,
       "totalRegions": 6,
       "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "asOf": "2026-12-10"
+      "asOf": "2026-12-11"
     },
     "geography": {
       "areaSqMi": 96,
@@ -627,7 +629,7 @@
       "vsSiliconValley": 1.01,
       "roads": [
         "S Buckley Rd and Airport Blvd",
-        "Pe\u00f1a Blvd",
+        "Peña Blvd",
         "E 72nd Ave and Jackson Gap Rd",
         "Imboden Rd",
         "E 56th Ave",
@@ -640,14 +642,14 @@
   {
     "id": "therma-mesa",
     "name": "Therma Mesa",
-    "summary": "Therma Mesa is the Colorado Startups region for Durango, Bayfield and Southwest Colorado. It connects geothermal energy on Florida Mesa and in Pagosa Springs with solar, space, AI and regional founders.",
+    "summary": "Therma Mesa is the Colorado Startups region for Durango, Bayfield, Ignacio and Southwest Colorado. It connects geothermal energy on Florida Mesa and in Pagosa Springs with solar, space, AI and regional founders.",
     "url": "/regions/therma-mesa/",
     "cities": [
       "Durango",
-      "Bayfield"
+      "Bayfield",
+      "Ignacio"
     ],
     "nearby": [
-      "Ignacio",
       "Pagosa Springs",
       "Cortez",
       "Mancos",
@@ -680,18 +682,19 @@
       "rank": 5,
       "totalRegions": 6,
       "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "asOf": "2026-12-10"
+      "asOf": "2026-12-11"
     },
     "geography": {
-      "areaSqMi": 71,
-      "spanMi": 17.3,
-      "vsSiliconValley": 0.75,
+      "areaSqMi": 98,
+      "spanMi": 21.8,
+      "vsSiliconValley": 1.03,
       "roads": [
         "Florida Rd",
         "CR 234",
         "US-160",
-        "CR 516",
-        "CO-172",
+        "CR 526 and CR 523",
+        "CR 334",
+        "CO-151 and CO-172",
         "CR 302",
         "US-550 and Camino del Rio"
       ]

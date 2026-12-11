@@ -5,10 +5,10 @@
 | What | The spacepeak.co website, and the speculative thesis behind it: the Satellite Sling, an electromagnetic mass driver bored through a Colorado peak. Its case: cost-to-orbit is the choke point worth attacking |
 | Site | [spacepeak.co](https://spacepeak.co), built from `main` |
 | Live | Since 2026-11-28, on Paul's word |
-| Where it stands | The [project board](https://github.com/orgs/Colorado-Startups/projects/11): start at Next |
+| Where it stands | The [project board](https://github.com/orgs/Colorado-Startups/projects/11) (start at Next) and [Wiki](https://github.com/Colorado-Startups/space-peak/wiki) |
 | Start | [docs/START-HERE.md](docs/START-HERE.md), then [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Contribute | Open to anyone: corrections, sources, organisations, questions and tooling. Questions and ideas go to [Discussions](https://github.com/Colorado-Startups/space-peak/discussions). Everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md) |
-| Whose | The region for Southern Colorado, built jointly by [Colorado Startups](https://coloradostartups.org) and [Colorado Compute](https://coloradoai.us). Siblings: Photon Mountain, Fusion Canyon. [Brand guide](https://colorado-startups.github.io/brand/) |
+| Whose | The region for Southern Colorado, built jointly by [Colorado Startups](https://coloradostartups.org) and [Colorado Compute](https://coloradoai.us). Siblings: Photon Mountain, Fusion Canyon, Genome Basin, Aero Plateau, Therma Mesa. [Brand guide](https://colorado-startups.github.io/brand/) |
 
 **A speculative venture thesis, not an engineering proposal.** The physics is sound. The engineering is 2040s-hard. Every fact about a specific mountain in this repository is a starting point for real diligence, not a verified site assessment.
 

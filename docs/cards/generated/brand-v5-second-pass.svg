@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="104" viewBox="0 0 640 104" font-family="Atkinson Hyperlegible, system-ui, sans-serif" role="img">
-<title>Flow: Space Peak pinned brand beta.1 with the griffin crest in #283, the Springs painting holds at alpha.7 until brand#221 ships a matching loop, then the final pin at v5.0.0 drops the hold</title>
+<title>Flow: Space Peak pinned brand v5.0.0-rc.3 in #302 and dropped the alpha.7 hold after brand#221 closed; upstream Brand is now v5.4.0, so next step bumps brand.lock.json to v5.4.0</title>
 <rect width="640" height="104" fill="#FFFFFF"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D47B8"/></marker></defs>
 <text x="104.667" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#001970">Pinned</text>
 <rect x="12" y="34" width="185.333" height="58" rx="6" fill="#EBF5FE" stroke="#6D47B8" stroke-width="2"/>
-<text x="104.667" y="59" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">beta.1, griffin crest</text>
-<text x="104.667" y="77" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">(#283)</text>
-<text x="320" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#001970">Waits on</text>
+<text x="104.667" y="59" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">v5.0.0-rc.3 (#302),</text>
+<text x="104.667" y="77" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">alpha.7 hold dropped</text>
+<text x="320" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#001970">Upstream</text>
 <rect x="227.333" y="34" width="185.333" height="58" rx="6" fill="#EBF5FE" stroke="#6D47B8" stroke-width="2"/>
-<text x="320" y="59" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">brand#221: a loop</text>
-<text x="320" y="77" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">from the new painting</text>
+<text x="320" y="59" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">Brand v5.4.0 released</text>
+<text x="320" y="77" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">(brand#221 closed)</text>
 <line x1="200.333" y1="63" x2="224.333" y2="63" stroke="#6D47B8" stroke-width="2" marker-end="url(#a)"/>
-<text x="535.333" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#001970">Final</text>
+<text x="535.333" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#001970">Next</text>
 <rect x="442.667" y="34" width="185.333" height="58" rx="6" fill="#71BFFF" stroke="#6D47B8" stroke-width="2"/>
-<text x="535.333" y="59" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">Pin v5.0.0,</text>
-<text x="535.333" y="77" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">drop the hold</text>
+<text x="535.333" y="59" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">Pin v5.4.0 in</text>
+<text x="535.333" y="77" font-size="14" font-weight="normal" text-anchor="middle" fill="#001970">brand.lock.json</text>
 <line x1="415.667" y1="63" x2="439.667" y2="63" stroke="#6D47B8" stroke-width="2" marker-end="url(#a)"/>
 </svg>

@@ -2,13 +2,13 @@
 
 | | |
 | --- | --- |
-| What | The spacepeak.co website, and the speculative thesis behind it: the Satellite Sling, an electromagnetic mass driver bored through a Colorado peak. Its case: cost-to-orbit is the choke point worth attacking |
+| What | [spacepeak.co](https://spacepeak.co) and its speculative thesis: the Satellite Sling, an electromagnetic mass driver bored through a Colorado peak to cut cost-to-orbit |
 | Site | [spacepeak.co](https://spacepeak.co), built from `main` |
 | Live | Since 2026-11-28, on Paul's word |
-| Where it stands | The [project board](https://github.com/orgs/Colorado-Startups/projects/11): start at Next |
+| Where it stands | The [project board](https://github.com/orgs/Colorado-Startups/projects/11) (start at Next) and [Wiki](https://github.com/Colorado-Startups/space-peak/wiki) |
 | Start | [docs/START-HERE.md](docs/START-HERE.md), then [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Contribute | Open to anyone: corrections, sources, organisations, questions and tooling. Questions and ideas go to [Discussions](https://github.com/Colorado-Startups/space-peak/discussions). Everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md) |
-| Whose | The region for Southern Colorado, built jointly by [Colorado Startups](https://coloradostartups.org) and [Colorado Compute](https://coloradoai.us). Siblings: Photon Mountain, Fusion Canyon. [Brand guide](https://colorado-startups.github.io/brand/) |
+| Contribute | Corrections, sources, organisations, questions and tooling welcome via [Discussions](https://github.com/Colorado-Startups/space-peak/discussions) under the [Code of Conduct](CODE_OF_CONDUCT.md) |
+| Whose | Southern Colorado region, built jointly by [Colorado Startups](https://coloradostartups.org) and [Colorado Compute](https://coloradoai.us). Siblings: Photon Mountain, Fusion Canyon, Genome Basin, Aero Plateau, Therma Mesa. [Brand guide](https://colorado-startups.github.io/brand/) |
 
 **A speculative venture thesis, not an engineering proposal.** The physics is sound. The engineering is 2040s-hard. Every fact about a specific mountain in this repository is a starting point for real diligence, not a verified site assessment.
 
@@ -44,7 +44,7 @@ The region, not a launch site. Click for the live map.
 | `site/` | The Astro 7 website, `site/src/`, `site/public/js/`; the /mcp Worker, `site/worker/` |
 | `data/` | Site data: one YAML file per organisation (data/orgs/), and the startup credits |
 | `scripts/` | The brand and startup credits pulls (scripts/brand/, scripts/resources/) |
-| `docs/` | Contributor start-here and topic docs; board-card pictures, `docs/cards/cards.json`, drawn by `04_tools/space_peak_cards.py` |
+| `docs/` | Topic docs and board-card pictures (`docs/cards/cards.json`, `04_tools/space_peak_cards.py`) |
 | `LICENSES/` | The CC0 and 0BSD license texts |
 | `local/` | Operational files. Gitignored; the reviewer reads every path in the diff |
 | `.claude/` | Three skills, one agent, settings |
@@ -64,4 +64,4 @@ The region, not a launch site. Click for the live map.
 | The basemap tiles in `03_deliverables/map/index.html`, loaded at view time | [OpenFreeMap](https://openfreemap.org/) ([OpenMapTiles](https://openmaptiles.org/), [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)), and its terrain from [Mapterhorn](https://mapterhorn.com/attribution) | The map displays their credit |
 | The map's stored data | USGS GNIS points and US Census road lines | CC0 |
 
-Others' parts keep their own terms. Both fonts download at build time. The site's `/about/` page credits the same list, and `site/test/dom/about.test.ts` checks that the two match.
+Both fonts download at build time. `/about/` credits the same list (`site/test/dom/about.test.ts`).

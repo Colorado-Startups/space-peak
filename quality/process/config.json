@@ -1,5 +1,5 @@
 {
- "comment": "Space Peak's Process page config and maps file, from Bastion templates/process (v7.0.2). Fusion Canyon's seven maps, plus guard and decide from the Tekton pack, found through quality_config. Contribute keeps its deploy step: its metric is on the Pages tab, which web turns on. Triage keeps its card step: a feature is a card on the Space Peak board. Keys: Bastion actions/pages/action.yml; maps: pages/maps/README.md.",
+ "comment": "Space Peak's Process page config and maps file, from Bastion templates/process (v7.0.2). Fusion Canyon's seven maps, plus guard and decide from the Tekton pack, found through quality_config. Contribute drops its deploy step because spacepeak.co now builds in Colorado-Startups/website. Triage keeps its card step: a feature is a card on the Space Peak board. Keys: Bastion actions/pages/action.yml; maps: pages/maps/README.md.",
  "repos": [
   "space-peak"
  ],
@@ -12,7 +12,12 @@
    "use": "delivery"
   },
   {
-   "use": "contribute"
+   "use": "contribute",
+   "steps": {
+    "deploy": {
+     "drop": true
+    }
+   }
   },
   {
    "use": "triage"

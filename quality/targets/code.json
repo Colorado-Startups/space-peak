@@ -3,13 +3,8 @@
   "id": "code.loc_change_pct",
   "params": {
    "areas": [
-    "site/src",
-    "site/public/js",
-    "site/worker",
     "04_tools",
-    "quality",
-    "quality/collectors",
-    "scripts"
+    "quality"
    ],
    "naming": [
     {
@@ -54,23 +49,6 @@
      "cases": [
       "kebab"
      ]
-    }
-   ],
-   "workers": [
-    "."
-   ],
-   "client_dist": {
-    "dir": "site/dist",
-    "source": "site"
-   },
-   "test_suites": [
-    {
-     "label": "Site (vitest)",
-     "cwd": "site",
-     "args": [],
-     "cover": {
-      "site/src/lib": "src/lib/**"
-     }
     }
    ]
   }

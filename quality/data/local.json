@@ -37,7 +37,7 @@
           "unit": "minutes",
           "stage": "ci",
           "kind": "workflow",
-          "runs": "On every pull request touching **/*.md, quality/**, .github/workflows/pages.yml, 03_deliverables/map/**, site/**, package-lock.json: build on ubuntu-latest: uses actions/checkout, uses actions/setup-node, Build the site for the Quality collect, uses SoulCraft-Org/bastion/actions/pages, Check the local metrics on the p…",
+          "runs": "On every pull request touching **/*.md, quality/**, .github/workflows/pages.yml, 03_deliverables/map/**, site/**, package-lock.json: build on ubuntu-latest: uses actions/checkout, uses actions/setup-node, Build the site for the Quality collect, uses SoulCraft-Org/bastion/actions/pages, Check the local metrics on the p\u2026",
           "file": ".github/workflows/pages.yml",
           "pass_rate": 100
         },
@@ -519,183 +519,37 @@
       "unit": "ms"
     },
     "deploy.waiting_merges": {
-      "value": 0,
-      "detail": [],
-      "source": "npx wrangler deployments list --json and npx wrangler versions list --json (read-only, the 10 most recent of each) in .; git log --first-parent origin/main; merges on main touching any path that production does not hold now; detail is hours each has waited; the latest code deploy, 2026-11-28T16:37Z, holds 0147c8f (main when it was uploaded)",
-      "read_at": "2026-11-28T16:46:51.318Z",
+      "not_applicable": "Live site moved to Colorado-Startups/website (@cs/region)",
+      "source": "retired with site/",
       "unit": "merges"
     },
     "deploy.oldest_waiting_hours": {
-      "value": 0,
-      "source": "npx wrangler deployments list --json and npx wrangler versions list --json (read-only, the 10 most recent of each) in .; git log --first-parent origin/main; hours since the oldest merge production does not hold was merged, 0 when none waits; the latest code deploy, 2026-11-28T16:37Z, holds 0147c8f (main when it was uploaded)",
-      "read_at": "2026-11-28T16:46:51.318Z",
+      "not_applicable": "Live site moved to Colorado-Startups/website (@cs/region)",
+      "source": "retired with site/",
       "unit": "h"
     },
     "deploy.latest_lead_hours": {
-      "value": 0,
-      "detail": [
-        {
-          "label": "0147c8f",
-          "value": 0,
-          "unit": "h"
-        }
-      ],
-      "source": "npx wrangler deployments list --json and npx wrangler versions list --json (read-only, the 10 most recent of each) in .; git log --first-parent origin/main; the latest deploy that shipped a merge, 2026-11-28T16:37Z (0147c8f): hours from its earliest merge to the deploy",
-      "read_at": "2026-11-28T16:46:51.318Z",
+      "not_applicable": "Live site moved to Colorado-Startups/website (@cs/region)",
+      "source": "retired with site/",
       "unit": "h"
     },
     "deploy.latest_failed": {
-      "value": 0,
-      "detail": [
-        {
-          "label": "2026-11-28 16:37 0147c8f",
-          "value": 0,
-          "unit": ""
-        }
-      ],
-      "source": "npx wrangler deployments list --json and npx wrangler versions list --json (read-only, the 10 most recent of each) in .; git log --first-parent origin/main; a deploy failed when the next one rolled it back or when it first shipped a PR that a bug issue names in a \"Regressed-by: #N\" line (gh issue list -R Colorado-Startups/space-peak --search \"Regressed-by\" in:body); restored at the rollback or at the first deploy after the issue closed; 1 when the latest code deploy failed or was itself a rollback",
-      "read_at": "2026-11-28T16:46:51.318Z",
-      "unit": ""
+      "not_applicable": "Live site moved to Colorado-Startups/website (@cs/region)",
+      "source": "retired with site/"
     },
     "deploy.failure_rate_last10": {
-      "value": 0,
-      "detail": [
-        {
-          "label": "2026-11-28 06:02",
-          "value": 97,
-          "unit": "merges",
-          "commit": "0a6a779",
-          "commit_from": "time",
-          "lead_hours": 6.5,
-          "rollback": false,
-          "failed": null,
-          "restore_hours": null
-        },
-        {
-          "label": "2026-11-28 06:19",
-          "value": 1,
-          "unit": "merges",
-          "commit": "ecddb7d",
-          "commit_from": "time",
-          "lead_hours": 0,
-          "rollback": false,
-          "failed": null,
-          "restore_hours": null
-        },
-        {
-          "label": "2026-11-28 06:29",
-          "value": 2,
-          "unit": "merges",
-          "commit": "fc49b06",
-          "commit_from": "time",
-          "lead_hours": 0,
-          "rollback": false,
-          "failed": null,
-          "restore_hours": null
-        },
-        {
-          "label": "2026-11-28 06:30",
-          "value": 0,
-          "unit": "merges",
-          "commit": "fc49b06",
-          "commit_from": "time",
-          "lead_hours": null,
-          "rollback": false,
-          "failed": null,
-          "restore_hours": null
-        },
-        {
-          "label": "2026-11-28 15:35",
-          "value": 1,
-          "unit": "merges",
-          "commit": "06a0610",
-          "commit_from": "time",
-          "lead_hours": 0,
-          "rollback": false,
-          "failed": null,
-          "restore_hours": null
-        },
-        {
-          "label": "2026-11-28 16:17",
-          "value": 3,
-          "unit": "merges",
-          "commit": "b91e418",
-          "commit_from": "time",
-          "lead_hours": 0,
-          "rollback": false,
-          "failed": null,
-          "restore_hours": null
-        },
-        {
-          "label": "2026-11-28 16:17",
-          "value": 4,
-          "unit": "merges",
-          "commit": "295fe1b",
-          "commit_from": "time",
-          "lead_hours": 0,
-          "rollback": false,
-          "failed": null,
-          "restore_hours": null
-        },
-        {
-          "label": "2026-11-28 16:18",
-          "value": 1,
-          "unit": "merges",
-          "commit": "37a8104",
-          "commit_from": "time",
-          "lead_hours": 0,
-          "rollback": false,
-          "failed": null,
-          "restore_hours": null
-        },
-        {
-          "label": "2026-11-28 16:19",
-          "value": 0,
-          "unit": "merges",
-          "commit": "37a8104",
-          "commit_from": "time",
-          "lead_hours": null,
-          "rollback": false,
-          "failed": null,
-          "restore_hours": null
-        },
-        {
-          "label": "2026-11-28 16:37",
-          "value": 1,
-          "unit": "merges",
-          "commit": "0147c8f",
-          "commit_from": "time",
-          "lead_hours": 0,
-          "rollback": false,
-          "failed": null,
-          "restore_hours": null
-        }
-      ],
-      "source": "npx wrangler deployments list --json and npx wrangler versions list --json (read-only, the 10 most recent of each) in .; git log --first-parent origin/main; a deploy failed when the next one rolled it back or when it first shipped a PR that a bug issue names in a \"Regressed-by: #N\" line (gh issue list -R Colorado-Startups/space-peak --search \"Regressed-by\" in:body); restored at the rollback or at the first deploy after the issue closed; the last 10 code deploys (secret-only deploys left out), N = 10 because Wrangler lists only the 10 most recent",
-      "read_at": "2026-11-28T16:46:51.318Z",
+      "not_applicable": "Live site moved to Colorado-Startups/website (@cs/region)",
+      "source": "retired with site/",
       "unit": "%"
     },
     "deploy.latest_restore_hours": {
-      "could_not_check": "none of the last 10 deploys failed, so there is nothing to restore",
-      "source": "npx wrangler deployments list --json and npx wrangler versions list --json (read-only, the 10 most recent of each) in .; git log --first-parent origin/main; a deploy failed when the next one rolled it back or when it first shipped a PR that a bug issue names in a \"Regressed-by: #N\" line (gh issue list -R Colorado-Startups/space-peak --search \"Regressed-by\" in:body); restored at the rollback or at the first deploy after the issue closed",
+      "not_applicable": "Live site moved to Colorado-Startups/website (@cs/region)",
+      "source": "retired with site/",
       "unit": "h"
     },
     "deploy.latest_build_minutes": {
-      "value": 8,
-      "detail": [
-        {
-          "label": "pages",
-          "value": 3,
-          "unit": "min"
-        },
-        {
-          "label": "ci",
-          "value": 5,
-          "unit": "min"
-        }
-      ],
-      "source": "latest: the workflow runs the push to main of the latest production deploy's commit started (gh api actions/runs?head_sha=&event=push, then runs/{id}/jobs), each job rounded up to the whole minute as GitHub bills it (docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions); Workers Builds minutes are not read; the deploy of 2026-11-28T16:37Z (0147c8f)",
-      "read_at": "2026-11-28T16:46:51.318Z",
+      "not_applicable": "Live site moved to Colorado-Startups/website (@cs/region)",
+      "source": "retired with site/",
       "unit": "min"
     },
     "design.raw_hex": {
@@ -1866,39 +1720,13 @@
       "unit": "%"
     },
     "security.lockfile_registry_share": {
-      "value": 100,
-      "detail": [
-        {
-          "label": "from an allowed registry",
-          "value": 540,
-          "unit": ""
-        }
-      ],
-      "source": "package-lock.json at the root: each package's resolved URL against params.registries, parsed: https, the registry's host, under its path",
-      "read_at": "2026-12-07T20:01:56.764Z",
+      "not_applicable": "No npm lockfile in repo after @cs/region cutover",
+      "source": "retired with site/",
       "unit": "%"
     },
     "security.young_lockfile_packages": {
-      "value": 0,
-      "detail": [
-        {
-          "label": "entries added within the cooldown",
-          "value": 28,
-          "unit": ""
-        },
-        {
-          "label": "downloads asked for Last-Modified (no body)",
-          "value": 28,
-          "unit": ""
-        },
-        {
-          "label": "full documents fetched to confirm",
-          "value": 0,
-          "unit": ""
-        }
-      ],
-      "source": "package-lock.json at the root against itself params.cooldown_days ago (git); for each entry added since on an allowed registry, a HEAD of its download for Last-Modified, then the registry's full document only where that is recent; no redirects, at most params.max_registry_reads requests",
-      "read_at": "2026-12-07T20:01:57.297Z",
+      "not_applicable": "No npm lockfile in repo after @cs/region cutover",
+      "source": "retired with site/",
       "unit": "packages"
     },
     "security.threat_model_current": {
@@ -5174,12 +5002,12 @@
       "value": 47,
       "detail": [
         {
-          "label": "Weekly · all models",
+          "label": "Weekly \u00b7 all models",
           "value": 47,
           "unit": "%"
         },
         {
-          "label": "Weekly · Fable",
+          "label": "Weekly \u00b7 Fable",
           "value": 38,
           "unit": "%"
         },
@@ -5189,7 +5017,7 @@
           "unit": "days"
         }
       ],
-      "source": "state: quality/data/plan-usage.json, the app's get_usage weekly windows as a session last read them: percent used now of the tightest one (Weekly · all models), read 2026-11-28T16:46Z",
+      "source": "state: quality/data/plan-usage.json, the app's get_usage weekly windows as a session last read them: percent used now of the tightest one (Weekly \u00b7 all models), read 2026-11-28T16:46Z",
       "read_at": "2026-11-28T16:47:29.791Z",
       "unit": "%"
     },

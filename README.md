@@ -14,11 +14,8 @@
 
 ```mermaid
 flowchart LR
-  D["data/ and 02_substance/"] --> A["Astro 7 static build<br/>site/ to site/dist"]
-  A --> B["Cloudflare Workers Builds<br/>main and each branch"]
-  B --> C["Workers static assets<br/>wrangler.jsonc, _headers"]
-  C -- "each branch" --> P["Preview host"]
-  C -- "main" --> S["spacepeak.co"]
+  D["data/ and 02_substance/"] --> A["Colorado-Startups/website<br/>@cs/region build"]
+  A --> S["spacepeak.co<br/>Workers static assets + /mcp"]
 ```
 
 | Read next | For |
@@ -41,15 +38,14 @@ The region, not a launch site. Click for the live map.
 | `02_substance/` | The concept brief, and claims_register.md |
 | `03_deliverables/` | The map (map/), the three infographics |
 | `04_tools/` | The rules file, the checkers, the map and card-picture builders |
-| `site/` | The Astro 7 website, `site/src/`, `site/public/js/`; the /mcp Worker, `site/worker/` |
-| `data/` | Site data: one YAML file per organisation (data/orgs/), and the startup credits |
-| `scripts/` | The brand and startup credits pulls (scripts/brand/, scripts/resources/) |
+| `website` | Live [`spacepeak.co`](https://spacepeak.co) Astro build and `/mcp` Worker live in [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website) |
+| `data/` | Regional organisation YAML records (`data/orgs/`) and launch estimates |
 | `docs/` | Topic docs and board-card pictures (`docs/cards/cards.json`, `04_tools/space_peak_cards.py`) |
 | `LICENSES/` | The CC0 and 0BSD license texts |
 | `local/` | Operational files. Gitignored; the reviewer reads every path in the diff |
 | `.claude/` | Three skills, one agent, settings |
 | `.github/` | CI, templates, CODEOWNERS, rulesets |
-| `quality/` | Bastion Quality and Process page configs, and our collector, `quality/collectors/` |
+| `quality/` | Bastion Quality and Process page configs |
 
 ## License
 
@@ -57,11 +53,11 @@ The region, not a launch site. Click for the live map.
 | --- | --- | --- |
 | Everything Colorado Startups wrote here | Colorado Startups | Public domain under [CC0 1.0](LICENSE). Use it for anything, no credit needed |
 | The code, `04_tools/` and `.github/workflows/` | Colorado Startups | Also [0BSD](LICENSES/0BSD.txt), whichever you prefer |
-| The painting in `site/public/art/` | AI-made from a source photo by Thomson200, edited. See `site/public/art/NOTICE.md` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Original hero painting source | Edited from a source photo by Thomson200 in `Colorado-Startups/website` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Display font, Aileron | [Dot Colon](https://www.dotcolon.net/fonts/aileron/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Body font, Atkinson Hyperlegible | [Braille Institute](https://www.brailleinstitute.org/freefont/) | [SIL OFL 1.1](https://github.com/google/fonts/blob/main/ofl/atkinsonhyperlegible/OFL.txt) |
 | `CODE_OF_CONDUCT.md` | Adapted from the [Contributor Covenant 3.0](https://www.contributor-covenant.org/version/3/0/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | The basemap tiles in `03_deliverables/map/index.html`, loaded at view time | [OpenFreeMap](https://openfreemap.org/) ([OpenMapTiles](https://openmaptiles.org/), [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)), and its terrain from [Mapterhorn](https://mapterhorn.com/attribution) | The map displays their credit |
 | The map's stored data | USGS GNIS points and US Census road lines | CC0 |
 
-Both fonts download at build time. `/about/` credits the same list (`site/test/dom/about.test.ts`).
+Both fonts are bundled with `spacepeak.co` in `Colorado-Startups/website`.

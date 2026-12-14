@@ -1,12 +1,8 @@
-# Dependabot keeps the GitHub Actions and the site's npm packages current
+# Dependabot keeps the GitHub Actions current
 # and opens a pull request when one has a known vulnerability. Low-risk
 # updates are grouped to keep review light.
 #
 # Dependabot security updates are free and need no extra setup.
-#
-# npm points at the workspace root, which holds the one package-lock.json.
-# An entry for site/ alone would change site/package.json without the
-# lockfile and break `npm ci` (the failure in #53).
 #
 # No pip entry: 04_tools/ is standard library Python with no
 # requirements.txt. Add one the day 04_tools/ grows a dependency.
@@ -26,26 +22,4 @@ updates:
       default-days: 14
     groups:
       minor-and-patch:
-        update-types: ["minor", "patch"]
-
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    cooldown:
-      default-days: 14
-    # TypeScript 7 waits for Astro. @astrojs/check 0.9.12, its newest release,
-    # accepts typescript ^5 or ^6, its language server pins ^6.0.3, and
-    # typescript 7.0.2 no longer exports the compiler API they call. Drop
-    # this once @astrojs/check accepts 7. Minor and patch updates still come.
-    ignore:
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-    # A dependency joins the first group it matches, so astro comes first.
-    groups:
-      astro:
-        patterns: ["astro", "@astrojs/*"]
-      dev-minor-and-patch:
-        dependency-type: "development"
         update-types: ["minor", "patch"]

@@ -1,4 +1,0 @@
-/* <Figure>: a value, then a small "source" link when its register row has one (issue #153). */
-.figure { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2); }
-.figure-value { font-weight: 700; color: var(--c-text); }
-.figure-source { font-size: var(--t-step--1); color: var(--c-text-dim); }

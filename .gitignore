@@ -32,11 +32,6 @@ __pycache__/
 # Borrowed from Colorado-AI/colorado-ai, which learned it the hard way.
 .claude/skills/*
 !.claude/skills/space-peak-*
-# Node and Astro
-node_modules/
-site/dist/
-site/.astro/
-site/coverage/
 
 # A local Quality collect's own files (docs/QUALITY.md, Metrics from this Mac). Only quality/data/local.json is committed.
 quality/history/

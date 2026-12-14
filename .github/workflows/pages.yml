@@ -14,8 +14,6 @@ on:
       - "quality/**"
       - ".github/workflows/pages.yml"
       - "03_deliverables/map/**"
-      - "site/**"
-      - "package-lock.json"
   workflow_dispatch:
 
 permissions:
@@ -49,15 +47,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
-          cache: npm
-
-      # The site's Design and Usability metrics read the built site (params.site_dir: site/dist) and the design
-      # tokens as JSON; code.test_coverage_pct runs the repo's vitest. So install, build and write the tokens first.
-      - name: Build the site for the Quality collect
-        run: |
-          npm ci --no-audit --no-fund
-          npm run build
-          node quality/tokens-from-css.mjs quality/design-tokens.json site/src/styles/tokens.css site/src/styles/space-peak.css
 
       - uses: SoulCraft-Org/bastion/actions/pages@0719662ec0229ad14c8d1aca4a5f2dfd4c954abf # v7.2.0
         with:

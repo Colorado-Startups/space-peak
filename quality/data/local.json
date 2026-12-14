@@ -1632,31 +1632,8 @@
       "unit": "findings"
     },
     "security.headers": {
-      "value": 4,
-      "detail": [
-        {
-          "label": "Content-Security-Policy",
-          "value": 1,
-          "unit": ""
-        },
-        {
-          "label": "Strict-Transport-Security",
-          "value": 1,
-          "unit": ""
-        },
-        {
-          "label": "X-Content-Type-Options",
-          "value": 1,
-          "unit": ""
-        },
-        {
-          "label": "Referrer-Policy",
-          "value": 1,
-          "unit": ""
-        }
-      ],
-      "source": "HEAD https://spacepeak.co/",
-      "read_at": "2026-12-07T20:01:57.028Z",
+      "not_applicable": "Live site moved to Colorado-Startups/website (@cs/region)",
+      "source": "retired with site/",
       "unit": "of 4"
     },
     "security.token_default_read": {

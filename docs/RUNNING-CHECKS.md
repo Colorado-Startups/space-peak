@@ -28,7 +28,7 @@ python3 04_tools/space_peak_lint.py --self-test
 
 [CHECKS.md](CHECKS.md) says what blocks and what warns.
 
-## Documentation & scorecard setup
+## Live-site setup
 
 | Topic | Fact |
 | --- | --- |

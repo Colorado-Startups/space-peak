@@ -64,7 +64,7 @@ The [Space Peak project board](https://github.com/orgs/Colorado-Startups/project
 
 ## 7. Where checks run
 
-One checker, one test file or the dev server runs on your machine, briefly. Everything else runs in CI: [RUNNING-CHECKS.md](RUNNING-CHECKS.md) says which block runs when.
+One checker runs on your machine, briefly. Everything else runs in CI: [RUNNING-CHECKS.md](RUNNING-CHECKS.md) says which checks run.
 
 ## 8. Make your first contribution
 

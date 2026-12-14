@@ -9,7 +9,7 @@ description: Run the full Space Peak pre-ship gate on public copy before it merg
 
 **This gate waits.** Nothing fires it automatically, by design: it is the deliberate stop before a human decision. It reports and recommends. It does not publish or decide.
 
-Input: the draft or page path. Site pages live under `site/src/`.
+Input: the draft or page path. Live site pages for `spacepeak.co` build in `Colorado-Startups/website`.
 
 Run and report every check as pass, fail or not applicable, with evidence. **Do not stop at the first failure**; a complete picture is the point.
 

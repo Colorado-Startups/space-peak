@@ -23,7 +23,7 @@
     },
     {
      "glob": "02_substance/claims_register.md",
-     "why": "Space Peak's own call under this list: the register is a reference table read by lookup, not a doc read end to end, and the single source four tools depend on. site/src/lib/claims/parse.ts and 04_tools/space_peak_claims.py parse it, the map generator pins its git blob, and the MCP server serves the /data/claims.json that parse.ts builds from it"
+     "why": "Space Peak's own call under this list: the register is a reference table read by lookup, not a doc read end to end, and the single source the map and claims checker depend on."
     }
    ],
    "areas": [
@@ -76,8 +76,7 @@
      "doc": "01_doctrine/voice-map-and-site.md",
      "area": [
       "03_deliverables/map/",
-      ":(exclude)03_deliverables/map/space_peak_map.geojson",
-      "site/src/pages/map/"
+      ":(exclude)03_deliverables/map/space_peak_map.geojson"
      ]
     },
     {
@@ -113,9 +112,7 @@
      "doc": "docs/START-HERE.md",
      "area": [
       "04_tools/",
-      ".github/workflows/",
-      "package.json",
-      "site/src/lib/orgs/"
+      ".github/workflows/"
      ]
     },
     {
@@ -145,12 +142,10 @@
      "doc": "docs/DATA.md",
      "area": [
       "data/",
-      "site/src/content.config.ts",
-      "site/src/lib/claims/parse.ts",
+      "01_doctrine/tokens.css",
+      "04_tools/space_peak_claims.py",
       "04_tools/space_peak_map.py",
-      "scripts/brand/pull.mjs",
-      "scripts/resources/pull.mjs",
-      "site/src/sections/guide/20-resources.astro"
+      "04_tools/space_peak_cards.py"
      ]
     },
     {
@@ -159,8 +154,6 @@
       ".github/workflows/pages.yml",
       "quality/config.json",
       "quality/process/config.json",
-      "quality/collectors/space-peak.mjs",
-      "quality/targets/space-peak.json",
       "quality/local-check.mjs",
       "quality/local-check.test.mjs"
      ]
@@ -177,11 +170,11 @@
     {
      "doc": "README.md",
      "area": [
-      "site/",
+      "04_tools/",
       "data/",
-      "scripts/",
-      "wrangler.jsonc",
-      ".github/workflows/"
+      "docs/",
+      ".github/workflows/",
+      "quality/"
      ]
     },
     {
@@ -190,15 +183,12 @@
       ".github/ISSUE_TEMPLATE/",
       ".github/pull_request_template.md",
       ".github/dco.yml",
-      "site/src/lib/orgs/schema.ts",
       "04_tools/space_peak_rules.json"
      ]
     },
     {
      "doc": "SECURITY.md",
      "area": [
-      "site/public/_headers",
-      "site/src/pages/.well-known/security.txt.ts",
       ".github/rulesets/",
       ".github/dependabot.yml"
      ]
@@ -207,8 +197,6 @@
      "doc": "AGENTS.md",
      "area": [
       ".github/workflows/ci.yml",
-      "package.json",
-      "site/package.json",
       "04_tools/space_peak_rules.json"
      ]
     },
@@ -237,13 +225,6 @@
       ".claude/skills/",
       ".claude/agents/",
       "AGENTS.md"
-     ]
-    },
-    {
-     "doc": "site/**",
-     "area": [
-      "{dir}/",
-      "scripts/brand/"
      ]
     },
     {

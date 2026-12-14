@@ -13,7 +13,7 @@ A picture is a flow: two to four [tag, text] steps, drawn as boxes joined by
 arrows, the last one filled as the goal. A newline in a step's text starts a
 new line in its box.
 
-Colours come from site/src/styles/tokens.css by name, so the pictures follow
+Colours come from 01_doctrine/tokens.css by name, so the pictures follow
 the brand: navy text, Columbine lines, Bluebird fills.
 
 Deterministic, no network, standard library only.
@@ -32,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CARDS = ROOT / "docs/cards/cards.json"
-TOKENS = ROOT / "site/src/styles/tokens.css"
+TOKENS = ROOT / "01_doctrine/tokens.css"
 OUT = ROOT / "docs/cards/generated"
 COLOURS = {"text": "cs-navy", "line": "cs-columbine-ink", "fill": "cs-bluebird-mist", "goal": "cs-bluebird-glow"}
 W, M, GAP, TOP = 640, 12, 30, 34
@@ -41,7 +41,7 @@ CHAR_PX = 7.6  # a rough 14 px character, for wrapping
 
 
 def palette(css):
-    """The first six-digit hex tokens.css gives each colour role, as site/src/lib/tokens.ts reads it."""
+    """The first six-digit hex tokens.css gives each colour role."""
     hexes = {}
     for name, hex_ in re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6});", css):
         hexes.setdefault(name, hex_)

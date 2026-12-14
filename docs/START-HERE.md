@@ -2,8 +2,8 @@
 
 | You want to | Go to |
 | --- | --- |
-| Run the site locally | [3. Set up](#3-set-up-5-min) |
-| Add an organisation | [6. Add an organisation](#6-add-an-organisation) |
+| Run checks locally | [3. Set up](#3-set-up-5-min) |
+| View live `spacepeak.co` code | [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website) |
 | Know where checks run | [7. Where checks run](#7-where-checks-run) |
 | Fix a mountain claim | `02_substance/claims_register.md` |
 
@@ -25,18 +25,11 @@ Put each checkable claim about a peak in `02_substance/claims_register.md`, with
 
 ## 3. Set up (5 min)
 
-Fork the repository on GitHub and clone your fork. You need Node 26 or later (`.nvmrc`) and `python3`.
+Fork the repository on GitHub and clone your fork. You need `python3`.
 
 ```bash
-npm ci
-npm run dev
+python3 04_tools/space_peak_contract_test.py
 ```
-
-| Command | Does |
-| --- | --- |
-| `npm run dev` | Serves the site at `http://localhost:3320/`; it exits if the port is taken |
-| `npm run build` | Writes the static site to `site/dist` |
-| `npm run check` | Runs `astro check` |
 
 The latest run on `main` should be green on the [Actions page](https://github.com/Colorado-Startups/space-peak/actions/workflows/ci.yml). If it is not, a clean result means nothing: open a Tooling issue.
 
@@ -66,13 +59,12 @@ The [Space Peak project board](https://github.com/orgs/Colorado-Startups/project
 
 | Way | How |
 | --- | --- |
-| No code | The **Add your organisation** issue form; a maintainer writes the file |
-| Pull request | One YAML file in `data/orgs/`, named for its `id` |
-| Its rules | `site/src/lib/orgs/schema.ts`, then the checks in `site/src/lib/orgs/check.ts`; examples in `site/test/fixtures/orgs/valid/` |
+| Website PR | Regional anchor records (`sites/space-peak/pack/anchors.json`) live in `Colorado-Startups/website` |
+| YAML records | Historical per-org files remain in `data/orgs/`, named by `id` |
 
 ## 7. Where checks run
 
-One checker, one test file or the dev server runs on your machine, briefly. Everything else runs in CI: [RUNNING-CHECKS.md](RUNNING-CHECKS.md) says which block runs when.
+One checker runs on your machine, briefly. Everything else runs in CI: [RUNNING-CHECKS.md](RUNNING-CHECKS.md) says which checks run.
 
 ## 8. Make your first contribution
 

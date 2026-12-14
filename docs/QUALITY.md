@@ -12,21 +12,9 @@ flowchart LR
   W --> A["The map, at /map/"]
 ```
 
-## Space Peak's own metrics
-
-Five metrics on the Pages tab are Space Peak's own. `quality/collectors/space-peak.mjs` reads them against the goals in `quality/targets/space-peak.json`.
-
-- Sourced orgs
-- Figures shown with their status
-- Orgs per kind
-- Valid open data files
-- MCP conformance checks passed
-
-The MCP share comes from a notice that `ci.yml`'s standard job leaves on itself after the Playwright specs, read back through GitHub's Checks API.
-
 ## Metrics from this Mac
 
-Some metrics need this Mac's own data: deploys through Wrangler, the Claude tabs from Claude Code transcripts, and credits. CI cannot read them. So a session runs Bastion's local collect and commits `quality/data/local.json` by pull request ([Bastion's Quality README](https://github.com/SoulCraft-Org/bastion/blob/feedd40e028a73d4eca485d455bdd20b8fa21a5a/quality/README.md)).
+Some metrics need this Mac's own data: the Claude tabs from Claude Code transcripts, and credits. CI cannot read them. So a session runs Bastion's local collect and commits `quality/data/local.json` by pull request ([Bastion's Quality README](https://github.com/SoulCraft-Org/bastion/blob/feedd40e028a73d4eca485d455bdd20b8fa21a5a/quality/README.md)).
 
 | Step | What happens |
 | --- | --- |

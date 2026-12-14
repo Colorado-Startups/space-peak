@@ -6,24 +6,12 @@ name: ci
 # plus DCO. One short job runs every Space Peak check in under a second: the claims checker (claim
 # labels; it only warns), the voice lint (blocks only on dashes), the self-tests, the
 # contract test, the map --check, the card pictures --check and the check of quality/data/local.json
-# (quality/local-check.test.mjs).
+# (quality/local-check.test.mjs). Live site builds moved to the shared website repository.
 # The map check reads the website's regions.geojson at the commit
 # 04_tools/space_peak_map.py pins as WEBSITE_COMMIT; --region-url prints that URL, so the pin lives
 # only in the tool. It runs when a file it reads changes (paths below): every Markdown file, the tools, the
-# Quality files, the register and map, the card pictures and the colour tokens they read, the data, the org
-# rules, the MCP spec and the lockfile. A change to
-# .github/workflows/ always runs it (ci-standard.yml). Anything else, such as a page component, runs only the
-# standard job.
-# The standard job (npm ci, then astro check, astro build, vitest with v8 coverage, then Chromium and the
-# Playwright axe spec over the built dist/) runs when the site's files change, or its data: the org schema and
-# checks in site/src/lib/orgs/ run only there, and /about/ says CI checks every listing. Its paths also name
-# each file outside site/ and data/ that the build or a vitest file reads: the claims register, the map
-# GeoJSON, the rules file, and the claims checker, whose rows claims-parse.test.ts compares; brand.lock.json and
-# scripts/ (brand.test.ts and resources.test.ts import the pulls); README.md's License section; and each repo
-# file /about/ links, which about.test.ts checks exists (CONTRIBUTING.md, the Code of Conduct, the licences,
-# the ruleset, two issue forms and scripts/check-sources.mjs).
-# Its last line leaves the MCP conformance tally as a notice on the job, which the Quality page reads back as
-# ai.mcp_conformance_share (quality/collectors/space-peak.mjs). It warns, and never fails, when no results exist.
+# Quality files, the register and map, the card pictures and tokens, and the data. A change to
+# .github/workflows/ always runs it (ci-standard.yml).
 # Dependabot's github-actions entry bumps the pin.
 on:
   pull_request:
@@ -50,12 +38,8 @@ jobs:
         02_substance/**
         03_deliverables/**
         docs/cards/**
-        site/src/styles/tokens.css
+        01_doctrine/tokens.css
         data/**
-        site/src/lib/orgs/**
-        site/e2e/mcp.spec.ts
-        package.json
-        package-lock.json
       short: |
         python3 -I 04_tools/space_peak_claims.py --self-test
         python3 -I 04_tools/space_peak_lint.py --self-test
@@ -63,36 +47,8 @@ jobs:
         python3 -I 04_tools/space_peak_cards.py --self-test
         python3 -I 04_tools/space_peak_cards.py --check
         python3 -I 04_tools/space_peak_contract_test.py
-        node --test quality/collectors/space-peak.test.mjs
         node --test quality/local-check.test.mjs
         curl -fsSL "$(python3 -I 04_tools/space_peak_map.py --region-url)" -o "$RUNNER_TEMP/regions.geojson"
         python3 -I 04_tools/space_peak_map.py --check --region-geojson "$RUNNER_TEMP/regions.geojson"
         git ls-files -z '*.md' | xargs -0 python3 -I 04_tools/space_peak_claims.py --register 02_substance/claims_register.md
         git ls-files -z '*.md' | xargs -0 python3 -I 04_tools/space_peak_lint.py
-      standard-paths: |
-        site/**
-        data/**
-        02_substance/claims_register.md
-        03_deliverables/map/space_peak_map.geojson
-        04_tools/space_peak_rules.json
-        04_tools/space_peak_claims.py
-        brand.lock.json
-        scripts/**
-        README.md
-        CONTRIBUTING.md
-        CODE_OF_CONDUCT.md
-        LICENSE
-        LICENSES/**
-        .github/rulesets/**
-        .github/ISSUE_TEMPLATE/**
-        package.json
-        package-lock.json
-        .nvmrc
-        wrangler.jsonc
-      standard: |
-        npm run check
-        npm run build
-        npm test
-        npm run -w @spacepeak/site e2e:install
-        npm run -w @spacepeak/site test:e2e
-        node quality/collectors/space-peak.mjs --mcp-notice site/test-results

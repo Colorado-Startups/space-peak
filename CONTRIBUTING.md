@@ -8,7 +8,7 @@ flowchart LR
   K -- red --> C
   K -- green --> R["A maintainer reads the whole diff"]
   R --> M["Squash merge"]
-  M --> W["Workers Builds deploys spacepeak.co"]
+  M --> W["Colorado-Startups/website deploys spacepeak.co"]
 ```
 
 Space Peak is open to everyone. Corrections, sources, organisations, tooling fixes and good questions all count. You do not need to be an engineer to help.
@@ -38,7 +38,7 @@ Issues labelled `good first issue` are a good place to start.
 
 | Rule | Checked by |
 | --- | --- |
-| Every source is an `https` URL with its publisher | `site/src/lib/orgs/schema.ts` |
+| Every source is an `https` URL with its publisher | Maintained in `Colorado-Startups/website` (`sites/space-peak/pack/anchors.json`) |
 | `read` is the ISO date you read it, never a future one | The same schema |
 | A quote is 15 words or fewer | The same schema |
 | Each fact and location names its source by `id` | The same schema |

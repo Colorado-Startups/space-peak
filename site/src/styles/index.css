@@ -1,6 +1,0 @@
-/* The stylesheet Base.astro imports: the tokens, Space Peak's brand layer and the base rules, then the shared button. */
-@import "./tokens.css";
-@import "./space-peak.css";
-@import "./base.css";
-
-.button { display: inline-flex; align-items: center; min-height: var(--size-tap); padding-inline: var(--s-5); border-radius: var(--r-chisel); background: var(--c-region-space-peak); color: var(--c-on-region-space-peak); font-weight: 700; text-decoration: none; }

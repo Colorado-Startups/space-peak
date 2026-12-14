@@ -2,22 +2,17 @@
 
 | Data | File | Code |
 | --- | --- | --- |
-| Organisations | `data/orgs/`, one YAML file each | Read by `site/src/content.config.ts` |
-| Mountain claims | `02_substance/claims_register.md` | Read by `site/src/lib/claims/parse.ts` |
-| Claims the site serves | The register rows minus Blanca Peak and the Crestones (#199) | Filtered by `site/src/lib/claims/served.ts`; `site/test/unit/unshown-places.test.ts` pins it |
+| Organisations | `data/orgs/`, one YAML file each | Migrated into `sites/space-peak/pack/anchors.json` in `Colorado-Startups/website` |
+| Mountain claims | `02_substance/claims_register.md` | Checked by `04_tools/space_peak_claims.py` |
 | Map summits and roads | `03_deliverables/map/` | Built by `04_tools/space_peak_map.py` |
-| Brand art and tokens | `site/public/art/`, `site/src/styles/tokens.css` | Pulled by `scripts/brand/pull.mjs` |
-| Startup credits | `data/resources.json`, pinned by `data/resources.lock.json` | Read by `site/src/sections/guide/20-resources.astro`, written by `scripts/resources/pull.mjs` |
+| Brand tokens | `01_doctrine/tokens.css` | Read by `04_tools/space_peak_cards.py` |
 
 ```mermaid
 flowchart LR
-  O["data/orgs/"] -- "read by" --> C["site/src/content.config.ts"]
-  R["02_substance/claims_register.md"] -- "read by" --> P["site/src/lib/claims/parse.ts"]
+  O["data/orgs/"] -- "migrated to" --> W["Colorado-Startups/website<br/>sites/space-peak/pack/anchors.json"]
+  R["02_substance/claims_register.md"] -- "checked by" --> P["04_tools/space_peak_claims.py"]
   M["04_tools/space_peak_map.py"] -- builds --> MD["03_deliverables/map/"]
-  B["scripts/brand/pull.mjs"] -- pulls --> A["site/public/art/<br/>site/src/styles/tokens.css"]
-  W["scripts/resources/pull.mjs"] -- writes --> J["data/resources.json"]
-  L["data/resources.lock.json"] -- pins --> J
-  J -- "read by" --> G["site/src/sections/guide/20-resources.astro"]
+  T["01_doctrine/tokens.css"] -- "read by" --> C["04_tools/space_peak_cards.py"]
 ```
 
-The [README](../README.md) draws how this data becomes the site.
+The [README](../README.md) draws how this data feeds the shared regional build.

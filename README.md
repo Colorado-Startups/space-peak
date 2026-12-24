@@ -1,5 +1,7 @@
 # Space Peak
 
+<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.10.0/dist/crests/space-peak-512.png" alt="Space Peak crest" width="72">
+
 | | |
 | --- | --- |
 | What | [spacepeak.co](https://spacepeak.co) and its speculative thesis: the Satellite Sling, an electromagnetic mass driver bored through a Colorado peak to cut cost-to-orbit |
@@ -8,7 +10,8 @@
 | Where it stands | The [project board](https://github.com/orgs/Colorado-Startups/projects/11) (start at Next) and [Wiki](https://github.com/Colorado-Startups/space-peak/wiki) |
 | Start | [docs/START-HERE.md](docs/START-HERE.md), then [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Contribute | Corrections, sources, organisations, questions and tooling welcome via [Discussions](https://github.com/Colorado-Startups/space-peak/discussions) under the [Code of Conduct](CODE_OF_CONDUCT.md) |
-| Whose | Southern Colorado region, built jointly by [Colorado Startups](https://coloradostartups.org) and [Colorado Compute](https://coloradoai.us). Siblings: Photon Mountain, Fusion Canyon, Genome Basin, Aero Plateau, Therma Caldera, Helios Mesa. [Brand guide](https://colorado-startups.github.io/brand/) |
+| Whose | Southern Colorado region, built jointly by [Colorado Startups](https://coloradostartups.org) and [Colorado Compute](https://coloradoai.us). Siblings: Photon Mountain, Fusion Canyon, Genome Basin, Aero Plateau, Therma Caldera, Helios Mesa. [Brand guide (`v5.10.0`)](https://colorado-startups.github.io/brand/) |
+| Hero Agents | Keepers and Colympus teammates on `spacepeak.co` are Hero Agents powered by AI and run by Colorado Startups, with human review (Brand Decision 147, [`brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0)). Coding-agent governance docs stay separate. |
 
 **A speculative venture thesis, not an engineering proposal.** The physics is sound. The engineering is 2040s-hard. Every fact about a specific mountain in this repository is a starting point for real diligence, not a verified site assessment.
 

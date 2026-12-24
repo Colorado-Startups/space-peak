@@ -9,7 +9,7 @@ Instructions for every coding agent in this repo. OpenCode reads this file, and 
 | Mountain facts | Claims about a peak live in `02_substance/claims_register.md`, each with its status |
 | Before writing prose | Read `01_doctrine/voice.md` |
 | Publication | `spacepeak.co` is live (2026-11-28, #212), built and deployed from `Colorado-Startups/website` (`region/`). Public copy changes here run the publish gate before merge |
-| Build | Retired from this repo in #315; `spacepeak.co` builds in `Colorado-Startups/website` (`region/`). This repo keeps `01_doctrine/tokens.css`, substance, claims, and Python gates |
+| Build | Retired from this repo in #315; `spacepeak.co` builds in `Colorado-Startups/website` (`region/`). This repo keeps `01_doctrine/tokens.css` (synced to `Colorado-Startups/brand@v5.10.0`, Decision 147: Hero Agents terminology for Colorado Startups characters, leaving coding-agent governance untouched), substance, claims, and Python gates |
 | Live-site setup | Live-site reference, the Quality runner and local-only metrics: [docs/RUNNING-CHECKS.md](docs/RUNNING-CHECKS.md#live-site-setup). A fix merged without an issue still gets one, closed with "Fixed by #N" |
 | Test locally | Light only: one Python checker or contract test (under 30s) |
 | Test in CI | `.github/workflows/ci.yml` runs self-tests, card and map checks, contract test, local run check (`quality/local-check.test.mjs`), claims and voice checkers. Never run the whole suite here |
